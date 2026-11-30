@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Build the bilingual home page.  Usage: build.py <out_dir> <asset_prefix>
+   e.g. build.py preview ../     (preview copy)   |   build.py . ""   (site root)"""
+import sys, os, html
+
+def T(ko, en):
+    return f'<span class="ko" lang="ko">{ko}</span><span class="en" lang="en">{en}</span>'
+
+CATS = [("all", "전체", "All"), ("puzzle", "퍼즐·추리", "Puzzle"), ("idle", "방치·육성", "Idle"), ("defense", "디펜스·액션", "Defense"), ("adventure", "모험·RPG", "Adventure")]
+
+# id, dir, ko, en, icon, card, cat, tags(ko,en), desc(ko,en), scene(img,pos,tag_ko,tag_en,alt_ko,alt_en)|None
+G = [
+ ("bakery","inky-bakery","먹물 탐정의 베이커리 클리커","Bakery Clicker","inky-icon-s","bakery-card","idle",
+  (["방치형","클리커","육성 시뮬레이션","베이킹"],["Idle","Clicker","Tycoon","Baking"]),
+  ("검은 고양이 셰프 먹물과 함께 작은 빵집을 키워 보세요. 반죽을 두드려 코인을 모으고, 오븐과 직원을 늘려 4개의 지점을 완성합니다.",
+   "Grow a little bakery with Mukmul, the black cat chef. Tap the dough to earn coins, add ovens and staff, and complete all four branches."),
+  ("inky-party","50% 40%","고양이 셰프 먹물의 작은 빵집 키우기","Grow a little bakery with Chef Mukmul","동물 친구들에게 둘러싸여 케이크 앞에서 축하하는 고양이 셰프 먹물","Chef Mukmul celebrating around a cake with animal friends")),
+ ("cat","cat-detective","먹물 탐정의 숨은그림찾기","Mukmul the Black Cat: Hidden Objects","cat-icon","cat-banner","puzzle",
+  (["숨은 그림 찾기","추리","모험","동화"],["Hidden objects","Mystery","Adventure","Storybook"]),
+  ("검은 고양이 먹물 탐정과 먹보 조수 보리가 동물 마을의 수상한 사건을 쫓아요. 아름다운 그림 속에 숨은 단서를 찾으며 4개의 챕터, 48개의 에피소드, 240개의 스테이지를 풀어 가는 숨은그림찾기 추리 게임. 광고가 포함되어 있어요.",
+   "Detective Mukmul the black cat and his hungry assistant Bori chase strange cases in an animal village. Find clues hidden in beautiful scenes across 4 chapters, 48 episodes and 240 stages. Contains ads."),
+  ("chapter1","22% 62%","동물 마을의 사건을 쫓는 숨은그림찾기 추리","A hidden-object mystery in an animal village","노을 진 동물 마을 언덕에 선 먹물 탐정과 조수 보리","Detective Mukmul and Bori on a hill above the village at sunset")),
+ ("catapult","catapult-idle","투석기 키우기","Catapult Idle: Siege","catapult-icon-s","catapult-card","idle",
+  (["투석기 공성전","복셀","방치형"],["Siege","Voxel","Idle"]),
+  ("투석기를 쏘아 요새와 적 투석기를 무너뜨리는 복셀 공성 게임. 땅을 파고 성벽을 부수고, 화염·독·냉기·번개 탄으로 300개 스테이지를 공략하세요.",
+   "A voxel siege game where you fire a catapult to bring down forts and enemy catapults. Dig the ground, smash walls, and clear 300 stages with fire, poison, frost and lightning shots."),
+  ("catapult-banner","50% 50%","요새를 무너뜨리는 복셀 공성전","Voxel sieges that bring forts down","복셀 투석기가 강 건너 적 요새를 조준하는 게임 화면","A voxel catapult aiming at a fort across the river")),
+ ("drone-storm","drone-storm-defense","드론 스톰 디펜스","Drone Storm Defense","drone-storm-icon-s","drone-card","defense",
+  (["타워 디펜스","전략","SF"],["Tower defense","Strategy","Sci-fi"]),
+  ("몰려오는 적을 포탑과 드론으로 막아 내는 세로형 디펜스 게임. 포탑 트리를 키우고 영웅과 장비를 모아 스테이지를 공략하세요.",
+   "A portrait defense game where turrets and drones hold back waves of enemies. Grow your turret tree and collect heroes and gear to clear the stages."),
+  ("drone-banner","50% 50%","포탑과 드론으로 막아 내는 SF 디펜스","Sci-fi defense with turrets and drones","전투 로봇 영웅과 포탑이 적 로봇을 막아 내는 게임 화면","A robot hero and turrets holding off enemy robots")),
+ ("silver-route","silver-route","은빛 항로","The Silver Route","silver-route-icon-s","silver-route-card","adventure",
+  (["무역","항해","퍼즐 해전","육성"],["Trading","Sailing","Puzzle battles","Growth"]),
+  ("항구에서 시세를 살펴 짐을 싣고 바다를 건너는 대항해 무역 게임. 해적을 만나면 퍼즐 해전으로 맞서고, 상인·해적·왕실 함대·탐험가·밀수업자 중 원하는 길로 선장을 키워 보세요.",
+   "An age-of-sail trading game: check prices in port, load cargo and cross the sea. Fight pirates in puzzle battles and raise your captain as a merchant, pirate, royal officer, explorer or smuggler."),
+  ("silver-route-card","50% 50%","바다를 건너 무역하는 대항해 모험","A trading adventure across the sea","노을 진 바다 위 범선 뱃머리에 선 선장","A captain on the bow of a sailing ship at sunset")),
+ ("match","mukmul-match","먹물 사천성","Mukmul Match","match-icon-s","match-card","puzzle",
+  (["사천성","퍼즐","힐링","숨은 그림 찾기"],["Tile matching","Puzzle","Cozy","Hidden objects"]),
+  ("먹물 탐정 마을의 이웃들을 짝지어 이어 주는 힐링 사천성. 판을 클리어할 때마다 사건 장면 속 숨은 물건을 찾아 이야기를 완성합니다.",
+   "A cozy tile-matching game that pairs up the neighbors of Detective Mukmul's village. Each cleared board lets you find a hidden object and complete the story."),
+  ("match-card","50% 50%","마을 이웃들을 이어 주는 힐링 사천성","Cozy tile matching with the village neighbors","마을 광장에 모인 먹물 탐정과 동물 이웃들","Detective Mukmul and animal neighbors in the village square")),
+ ("storm-arrow","storm-arrow","스톰 애로우","Storm Arrow","storm-arrow-icon-s","storm-arrow-card","defense",
+  (["디펜스","액션","픽셀"],["Defense","Action","Pixel art"]),
+  ("영웅의 활을 직접 조준해 성벽으로 몰려오는 적을 막아 내는 픽셀 디펜스 게임. 강화를 골라 무기와 보조 무기, 함정을 키우고 챕터와 무한 모드에 도전하세요.",
+   "A pixel defense game where you aim the hero's bow yourself to stop enemies rushing the wall. Pick upgrades for weapons, sub-weapons and traps, then take on chapters and endless mode."),
+  ("storm-arrow-card","50% 50%","활을 직접 조준하는 픽셀 디펜스","Pixel defense where you aim the bow","보랏빛 하늘 아래 성과 스톰 애로우 로고","A castle under a purple sky with the Storm Arrow logo")),
+ ("drone-idle","drone-idle","드론 키우기","The Age of Drone Ops","drone-idle-icon-s","drone-idle-card","idle",
+  (["방치형","육성","픽셀","드론"],["Idle","Growth","Pixel art","Drones"]),
+  ("작은 배송 드론에서 시작해 세계 곳곳의 도시로 임무를 넓혀 가는 픽셀 드론 육성 게임. 부품과 무기를 연구하고 드론을 조립해 더 어려운 작전에 나서 보세요.",
+   "A pixel drone game that starts with a small delivery drone and expands to missions in cities around the world. Research parts and weapons and build drones for tougher operations."),
+  ("drone-idle-card","50% 50%","세계 도시를 누비는 픽셀 드론 육성","Raise pixel drones across world cities","항구 마을 위를 나는 픽셀 아트 배송 드론","A pixel-art delivery drone flying over a harbor town")),
+ ("mars","mars-escape","화성 탈출기","Mars Escape","mars-icon-s","mars-card","adventure",
+  (["탈출 어드벤처","SF 생존","1인칭"],["Escape adventure","Sci-fi survival","First person"]),
+  ("모래폭풍 사고 뒤 화성 기지 '마르스 7'에 홀로 남은 정비 엔지니어가 되어 보세요. 산소와 전력이 줄어드는 기지를 수리하고, 상승선을 발사해 화성을 탈출하는 1인칭 생존 어드벤처.",
+   "You are the maintenance engineer left alone at Mars base 'Mars 7' after a dust storm. Repair a base that is running out of oxygen and power, then launch the ascent vehicle in this first-person survival adventure."),
+  None),
+ ("fireworks","fireworks-idle","폭죽 키우기","Fireworks Idle","fireworks-icon-s","fireworks-card","idle",
+  (["방치형","불꽃놀이","픽셀"],["Idle","Fireworks","Pixel art"]),
+  ("셸과 별, 터짐 패턴을 조합해 나만의 폭죽을 만들고 밤하늘에 쏘아 올리는 방치형 게임. 공연을 키우고 불꽃 대회에서 심사위원의 마음을 사로잡아 보세요.",
+   "An idle game where you combine shells, stars and burst patterns to design your own fireworks and launch them into the night sky. Grow your show and win over the judges at contests."),
+  None),
+ ("fantasy-arena","fantasy-arena","판타지 아레나","Fantasy Arena","fantasy-arena-icon-s","fantasy-arena-card","adventure",
+  (["수집형 RPG","자동 전투","해적 모험"],["Collection RPG","Auto battle","Pirate adventure"]),
+  ("보물선을 찾아 떠난 해적 선장의 항해. 선박 텔레그래프 레버를 당겨 카드를 뽑고, 항해 중 만난 동료들을 전장에 세우는 자동 전투 수집형 RPG.",
+   "The voyage of a pirate captain in search of a treasure ship. Pull the ship's telegraph lever to draw cards and send the companions you meet into auto battles."),
+  ("fantasy-arena-card","50% 30%","레버를 당겨 동료를 부르는 해적 RPG","A pirate RPG where a lever calls your crew","권총을 든 해적 선장 일러스트","Illustration of a pirate captain holding a pistol")),
+]
+ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","fantasy-arena"]
+EMAIL = "strophicgames@gmail.com"
+
+ICON = {
+ "art": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .9-1.9 2-1.9h2.2A3.8 3.8 0 0 0 21 10.800C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7.3" r="1.2"/><circle cx="14.5" cy="7.3" r="1.2"/><circle cx="17" cy="10.8" r="1.2"/></svg>',
+ "play": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.500h3"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="13.5" r=".9"/></svg>',
+ "mail": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>',
+}
+
+
+def build(prefix):
+    by = {g[0]: g for g in G}
+    slides = thumbs = ""
+    for n, i in enumerate(ORDER):
+        g = by[i]; img, pos, tko, ten, ako, aen = g[9]
+        lazy = "" if n == 0 else ' loading="lazy"'
+        slides += f'''        <figure class="slide"><img src="{prefix}images/{img}.webp" alt="{ako} · {aen}" style="object-position:{pos}"{lazy}><figcaption><div><b>{T(g[2], g[3])}</b><span>{T(tko, ten)}</span></div><a href="#g-{i}">{T("게임 소개", "View game")}</a></figcaption></figure>\n'''
+        thumbs += f'''<button type="button" aria-label="{g[2]} · {g[3]}"><img src="{prefix}images/{img}.webp" alt="" style="object-position:{pos}" loading="lazy"></button>'''
+    cards = ""
+    for i, d, ko, en, ic, card, cat, tags, desc, sc in G:
+        icon = f'<img class="gi" src="{prefix}images/{ic}.webp" alt="" width="48" height="48" loading="lazy">' if ic else ""
+        tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*tags))
+        cards += f'''    <article class="game" id="g-{i}" data-cat="{cat}">
+      <div class="pic"><img src="{prefix}images/{card}.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3>{icon}<span>{T(ko, en)}<small>{T(en, ko)}</small></span></h3>
+        <div class="tags">{tg}</div>
+        <p>{T(desc[0], desc[1])}</p>
+        <div class="links"><a href="{prefix}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{prefix}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete account &amp; data")}</a></div>
+      </div>
+    </article>
+'''
+    filt = "".join(f'<button type="button" data-cat="{c}"{" class=\"on\"" if c == "all" else ""} aria-pressed="{"true" if c == "all" else "false"}">{T(k, e)}<i>{len(G) if c == "all" else sum(1 for g in G if g[6] == c)}</i></button>' for c, k, e in CATS)
+    home = prefix or "./"
+    return f'''<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="qZT_7Kr7-ZET0MWVyPE2yGwUlXHmtmTPAj5OZq5aGUo" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>strophicgames — 쉽고 가볍게 즐기는 모바일 게임</title>
+<meta name="description" content="strophicgames — 쉽고 가볍게 즐기는 모바일 게임을 만드는 인디 게임 스튜디오 · Indie studio making easy, cozy mobile games">
+<meta property="og:type" content="website">
+<meta property="og:title" content="strophicgames">
+<meta property="og:description" content="쉽고 가볍게 즐기는 포근한 모바일 게임 · Easy, cozy mobile games">
+<meta property="og:image" content="https://geminipia.github.io/strophicgames/images/chapter1.webp">
+<meta name="theme-color" content="#fbf1dc">
+{"<meta name=\"robots\" content=\"noindex\">" if prefix else ""}
+<link rel="icon" href="{prefix}images/mukmul-icon.webp">
+<link rel="stylesheet" href="{prefix}site.css">
+<link rel="stylesheet" href="{prefix}home.css">
+</head>
+<body class="home">
+<a class="skip" href="#games">{T("게임 목록으로 건너뛰기", "Skip to games")}</a>
+<header class="top"><div class="in">
+  <a class="brand" href="{home}"><img src="{prefix}images/mukmul-icon.webp" alt="">strophicgames</a>
+  <nav><a href="#games">{T("게임", "Games")}</a><a href="#about">{T("소개", "About")}</a><a href="#contact">{T("문의", "Contact")}</a></nav>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-l="ko" lang="ko">한국어</button><button type="button" data-l="en" lang="en">EN</button></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="say">
+    <span class="pill">{T("인디 게임 스튜디오", "Indie game studio")}</span>
+    <h1>{T("쉽고 가볍게 즐기는<br><em>포근한 모바일 게임</em>", "Easy to pick up,<br><em>cozy mobile games</em>")}</h1>
+    <p>{T("귀여운 캐릭터부터 드론, 로봇 메카닉까지.<br>아기자기한 손맛, 짬짬이 가볍게 즐기는 게임을 만들어요.", "From cute characters to drones and robot mechs.<br>We make charming games you can enjoy in short breaks.")}</p>
+    <div class="btns"><a class="btn main" href="#games">{T("게임 보기", "See the games")}</a><a class="btn" href="#about">{T("스튜디오 소개", "About the studio")}</a></div>
+  </div>
+  <div class="show">
+    <div class="reel" id="reel" role="region" aria-roledescription="carousel" aria-label="게임 주요 장면 · Game scenes">
+      <div class="track" tabindex="0">
+{slides}      </div>
+      <button class="nav prev" type="button" aria-label="이전 장면 · Previous">‹</button>
+      <button class="nav next" type="button" aria-label="다음 장면 · Next">›</button>
+    </div>
+    <div class="thumbs" id="thumbs">{thumbs}</div>
+  </div>
+</div></section>
+
+<section class="sec" id="games">
+  <div class="sechead">
+    <div><h2>{T("게임", "Games")}</h2>
+    <p class="lead">{T("지금 만들고 있는 게임들이에요.", "The games we are making now.")}</p></div>
+    <div class="filter" id="filter" role="group" aria-label="장르 · Genre">{filt}</div>
+  </div>
+  <div class="games">
+{cards}  </div>
+</section>
+
+<section class="about" id="about"><div class="in">
+  <h2>{T("스튜디오 소개", "About the studio")}</h2>
+  <p class="lead">{T("strophicgames는 누구나 쉽게 시작하고, 잠깐만 해도 즐거운 게임을 목표로 해요.", "strophicgames aims for games anyone can start easily and enjoy even in a few minutes.")}</p>
+  <div class="cols">
+    <div><span class="ic">{ICON["art"]}</span><h3>{T("아기자기한 그림", "Charming art")}</h3><p>{T("수채화처럼 부드러운 먹물 탐정의 이야기부터 픽셀 도트의 중독성 있는 재미, 전략이 필요한 SF 세계까지 담아요.", "From the soft, watercolor-like stories of Detective Mukmul to addictive pixel art and strategic sci-fi worlds.")}</p></div>
+    <div><span class="ic">{ICON["play"]}</span><h3>{T("짬짬이 즐기는 재미", "Fun in short breaks")}</h3><p>{T("복잡한 설명 없이 바로 시작하고, 잠깐만 해도 성장이 느껴지는 게임을 만들어요.", "Games you can start without long explanations and feel progress in even after a short session.")}</p></div>
+    <div><span class="ic">{ICON["mail"]}</span><h3>{T("귀 기울이는 개발", "We listen")}</h3><p>{T("플레이해 주신 분들의 의견을 읽고 더 재미있는 게임으로 다듬어 갈게요.", "We read what players tell us and keep polishing the games.")}</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="in">
+  <div><h2>{T("문의", "Contact")}</h2><p>{T("게임에 대한 의견, 오류 제보, 제휴 문의 모두 환영이에요.", "Feedback, bug reports and business inquiries are all welcome.")}</p></div>
+  <a class="btn main" href="mailto:{EMAIL}">{EMAIL}</a>
+</div></section>
+
+<footer class="site"><span>© strophicgames</span><nav><a href="#games">{T("게임", "Games")}</a><a href="#about">{T("소개", "About")}</a><a href="mailto:{EMAIL}">{T("문의", "Contact")}</a></nav></footer>
+<script>
+(function () {{
+  var KEY = 'site-lang', root = document.documentElement, btns = document.querySelectorAll('.langs button');
+  function apply(l, save) {{
+    root.setAttribute('data-lang', l); root.lang = l;
+    btns.forEach(function (b) {{ b.setAttribute('aria-pressed', b.dataset.l === l); }});
+    document.title = l === 'en' ? 'strophicgames — Easy, cozy mobile games' : 'strophicgames — 쉽고 가볍게 즐기는 모바일 게임';
+    document.querySelectorAll('.game .links a').forEach(function (a) {{ a.hash = l; }});
+    if (save) try {{ localStorage.setItem(KEY, l); }} catch (e) {{}}
+  }}
+  var l = null; try {{ l = localStorage.getItem(KEY); }} catch (e) {{}}
+  if (l !== 'ko' && l !== 'en') l = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+  btns.forEach(function (b) {{ b.addEventListener('click', function () {{ apply(b.dataset.l, true); }}); }});
+  apply(l, false);
+}})();
+(function () {{
+  var reel = document.getElementById('reel'); if (!reel) return;
+  var track = reel.querySelector('.track'), slides = reel.querySelectorAll('.slide'), thumbs = document.querySelectorAll('#thumbs button');
+  var i = 0, timer = null, calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(n) {{
+    i = n;
+    thumbs.forEach(function (t, k) {{ t.classList.toggle('on', k === n); t.setAttribute('aria-current', k === n); }});
+    var t = thumbs[n], box = t && t.parentNode;
+    if (box && box.scrollWidth > box.clientWidth) box.scrollTo({{ left: t.offsetLeft - (box.clientWidth - t.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }});
+  }}
+  function go(n) {{ n = (n + slides.length) % slides.length; track.scrollTo({{ left: n * track.clientWidth, behavior: calm ? 'auto' : 'smooth' }}); mark(n); }}
+  function start() {{ stop(); if (!calm) timer = setInterval(function () {{ go(i + 1); }}, 5000); }}
+  function stop() {{ if (timer) {{ clearInterval(timer); timer = null; }} }}
+  var raf = 0;
+  track.addEventListener('scroll', function () {{ cancelAnimationFrame(raf); raf = requestAnimationFrame(function () {{ var n = Math.round(track.scrollLeft / track.clientWidth); if (n !== i) mark(n); }}); }});
+  thumbs.forEach(function (t, k) {{ t.addEventListener('click', function () {{ go(k); start(); }}); }});
+  reel.querySelector('.prev').addEventListener('click', function () {{ go(i - 1); start(); }});
+  reel.querySelector('.next').addEventListener('click', function () {{ go(i + 1); start(); }});
+  track.addEventListener('keydown', function (e) {{
+    if (e.key === 'ArrowLeft') {{ go(i - 1); start(); e.preventDefault(); }}
+    if (e.key === 'ArrowRight') {{ go(i + 1); start(); e.preventDefault(); }}
+  }});
+  var show = reel.parentNode;
+  ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {{ show.addEventListener(ev, stop, {{ passive: true }}); }});
+  ['mouseleave', 'focusout', 'touchend'].forEach(function (ev) {{ show.addEventListener(ev, start, {{ passive: true }}); }});
+  document.addEventListener('visibilitychange', function () {{ document.hidden ? stop() : start(); }});
+  window.addEventListener('resize', function () {{ track.scrollTo({{ left: i * track.clientWidth }}); }});
+  mark(0); start();
+}})();
+(function () {{
+  var box = document.getElementById('filter'); if (!box) return;
+  var btns = box.querySelectorAll('button'), cards = document.querySelectorAll('.games .game');
+  btns.forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      var c = b.dataset.cat;
+      btns.forEach(function (x) {{ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }});
+      cards.forEach(function (g) {{ g.hidden = c !== 'all' && g.dataset.cat !== c; }});
+    }});
+  }});
+  document.querySelectorAll('.reel figcaption a').forEach(function (a) {{ a.addEventListener('click', function () {{ btns[0].click(); }}); }});
+}})();
+</script>
+</body>
+</html>
+'''
+
+
+if __name__ == "__main__":
+    out, prefix = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(build(prefix))
+    print("built", os.path.join(out, "index.html"))
