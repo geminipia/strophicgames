@@ -1,0 +1,154 @@
+/* 홈페이지 디자인 시안 A~D (site.css, home.css 다음에 불러온다) */
+
+/* 시안 전환 막대 */
+body.home{padding-bottom:76px}
+.vswitch{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.35);font:700 .85rem/1 "Noto Sans KR",sans-serif}
+.vswitch a{color:#fff !important;text-decoration:none;min-width:40px;height:40px;padding:0 12px;border-radius:99px;display:grid;place-items:center}
+.vswitch a:first-child{color:#bbb !important;font-weight:500}
+.vswitch a[aria-current]{background:#fff;color:#111 !important}
+
+/* ───────── B. 다크 게임 스튜디오 ───────── */
+body.v-b{--bg:#0d0f15;--bg2:#161a24;--card:#141821;--ink:#f3f5f9;--sub:#a6aec0;--line:#272d3b;--brand:#ff6b4a;--brand2:#ffc24b;--teal:#4fd1c5;--brand-ink:#ff8f73;--ring:#2f3647;--shadow:0 18px 40px rgba(0,0,0,.5);background:var(--bg);color:var(--ink)}
+.v-b .top{background:rgba(13,15,21,.82);border-bottom-color:var(--line)}
+.v-b .brand{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.01em}
+.v-b .langs{border:1px solid var(--line)}
+.v-b .langs button[aria-pressed=true]{background:var(--brand);color:#14080a}
+.v-b .hero{background:radial-gradient(900px 420px at 50% -8%,rgba(255,107,74,.22),transparent 65%),radial-gradient(700px 400px at 90% 20%,rgba(79,209,197,.10),transparent 60%),var(--bg);padding:56px 0 60px}
+.v-b .hero .wrap{grid-template-columns:1fr;gap:34px;text-align:center}
+.v-b .say{max-width:760px;margin:0 auto}
+.v-b .say p{margin-inline:auto}
+.v-b .btns{justify-content:center}
+.v-b .pill{background:transparent;border-color:var(--brand);color:var(--brand-ink);letter-spacing:.04em}
+.v-b .say h1{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(2.2rem,5.6vw,4.2rem);line-height:1.12}
+.v-b .say h1 em{background:linear-gradient(90deg,#ff6b4a,#ffc24b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v-b .btn{border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--ink);box-shadow:none}
+.v-b .btn.main,.v-b .contact .btn.main{background:linear-gradient(90deg,#ff6b4a,#ff9a3d);border-color:transparent;color:#190a06;box-shadow:0 8px 24px rgba(255,107,74,.35)}
+.v-b .reel{border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04) inset}
+.v-b .reel .slide{aspect-ratio:21/9}
+.v-b .thumbs{justify-content:center}
+.v-b .thumbs button{border:1px solid var(--line);border-radius:10px;flex:0 0 84px}
+.v-b .thumbs button.on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(255,107,74,.45);transform:none}
+.v-b .sec h2,.v-b .about h2,.v-b .contact h2{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.03em;font-size:2rem}
+.v-b .filter button{border:1px solid var(--line);background:var(--bg2);color:var(--sub)}
+.v-b .filter button i{background:#232938;color:var(--sub)}
+.v-b .filter button.on{background:var(--ink);color:#0d0f15;border-color:var(--ink)}
+.v-b .filter button.on i{background:var(--brand);color:#190a06}
+.v-b .game{border:1px solid var(--line);border-radius:18px;box-shadow:none;background:linear-gradient(180deg,#171b26,#12151d)}
+.v-b .game:hover{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 20px 50px rgba(255,107,74,.16)}
+.v-b .game .pic{border-bottom:1px solid var(--line)}
+.v-b .game h3{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.02em;font-size:1.15rem}
+.v-b .game h3 .gi{border:1px solid var(--line)}
+.v-b .tags span{background:#1e2330;border-color:transparent;color:var(--sub)}
+.v-b .about{background:#10131a;border-color:var(--line)}
+.v-b .about .cols>div{background:var(--card);border-color:var(--line)}
+.v-b .about .ic{background:#1e2330;border:1px solid var(--line)}
+.v-b .about .ic svg{stroke:var(--brand2)} .v-b .about .ic svg circle{fill:var(--brand2)}
+
+/* ───────── C. 미니멀 매거진 ───────── */
+body.v-c{--bg:#ffffff;--bg2:#f3f3ef;--card:#ffffff;--ink:#111111;--sub:#5e5e58;--line:#deded8;--brand:#d6452b;--brand2:#111111;--teal:#1f6f6b;--brand-ink:#c2391f;--ring:#111111;--shadow:none;background:#fff;color:var(--ink)}
+.v-c .top{background:rgba(255,255,255,.9);border-bottom:1px solid var(--ink)}
+.v-c .brand{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.02em}
+.v-c .langs{border:1px solid var(--ink);border-radius:0}
+.v-c .hero{background:#fff;padding:64px 0 56px}
+.v-c .hero .wrap{grid-template-columns:1fr;gap:40px}
+.v-c .pill{background:none;border:0;padding:0;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink);font-weight:700}
+.v-c .say{display:grid;grid-template-columns:1.5fr 1fr;gap:10px 56px;align-items:end}
+.v-c .say .pill{grid-column:1/-1}
+.v-c .say h1{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.045em;font-size:clamp(2.5rem,7vw,5.4rem);line-height:1.04;margin:0;grid-row:2/4}
+.v-c .say h1 em{color:var(--ink);box-shadow:inset 0 -.28em 0 #ffd9cf}
+.v-c .say p{margin:0 0 1em;font-size:1.02rem}
+.v-c .btn{border:1px solid var(--ink);border-radius:0;box-shadow:none;background:#fff;color:var(--ink);padding:.75em 1.4em}
+.v-c .btn.main,.v-c .contact .btn.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.v-c .reel{border:0;border-radius:4px;box-shadow:none}
+.v-c .reel .slide{aspect-ratio:21/9}
+.v-c .reel figcaption b{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.02em}
+.v-c .thumbs button{border:1px solid var(--line);border-radius:2px;opacity:.5;flex:1 0 64px;max-width:none}
+.v-c .thumbs button.on{border-color:var(--ink);box-shadow:none;transform:none;opacity:1}
+.v-c .sec h2,.v-c .about h2,.v-c .contact h2{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.04em;font-size:2.4rem}
+.v-c .sechead{border-top:2px solid var(--ink);padding-top:22px}
+.v-c .filter button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--sub);padding:.4em .2em;margin-right:14px}
+.v-c .filter button i{background:none;padding:0;min-width:0;color:var(--sub)}
+.v-c .filter button.on{background:none;color:var(--ink);border-bottom-color:var(--ink)}
+.v-c .filter button.on i{background:none;color:var(--brand-ink)}
+.v-c .games{display:block}
+.v-c .game{display:grid;grid-template-columns:300px 1fr 190px;gap:0 32px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none;padding:22px 0;overflow:visible}
+.v-c .game:hover{transform:none;box-shadow:none}
+.v-c .game .pic{border:0;border-radius:4px}
+.v-c .game .txt{display:contents}
+.v-c .game h3{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.03em;font-size:1.4rem;grid-column:2}
+.v-c .game h3 .gi{border:0;border-radius:10px}
+.v-c .game .tags,.v-c .game p{grid-column:2}
+.v-c .game .tags{margin:8px 0}
+.v-c .tags span{background:none;border:1px solid var(--line);border-radius:2px;color:var(--sub)}
+.v-c .game .links{grid-column:3;grid-row:1/4;margin:0;border:0;display:flex;flex-direction:column;gap:8px}
+.v-c .game .links a{border:1px solid var(--line);justify-content:flex-start;padding:10px 14px;color:var(--ink)}
+.v-c .game .links a + a{border-left:1px solid var(--line)}
+.v-c .game .links a:hover{border-color:var(--ink);background:none;color:var(--ink)}
+.v-c .about{background:var(--bg2);border:0}
+.v-c .about .cols>div{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:18px 0 0}
+.v-c .about .ic{border:0;background:none;width:auto;height:auto;place-items:start}
+.v-c .about .ic svg{width:30px;height:30px}
+.v-c .contact .in{border-top:2px solid var(--ink)}
+
+/* ───────── D. 플레이풀 팝 ───────── */
+body.v-d{--bg:#fff7e3;--bg2:#ffe27a;--card:#ffffff;--ink:#1a1a1a;--sub:#454545;--line:#1a1a1a;--brand:#ff5a3c;--brand2:#ffd23f;--teal:#00a6a6;--brand-ink:#d5381c;--ring:#1a1a1a;--shadow:6px 6px 0 #1a1a1a;background:var(--bg);color:var(--ink)}
+.v-d .top{background:var(--brand2);border-bottom:3px solid var(--ink);backdrop-filter:none}
+.v-d .top nav a{color:var(--ink);font-weight:700}
+.v-d .langs{border:3px solid var(--ink);background:#fff}
+.v-d .hero{background:linear-gradient(180deg,var(--brand2) 0 62%,var(--bg) 62%);border-bottom:0;padding:48px 0 56px}
+.v-d .pill{background:#fff;border:3px solid var(--ink);color:var(--ink);font-weight:700;box-shadow:3px 3px 0 var(--ink);rotate:-2deg}
+.v-d .say h1{font-size:clamp(2rem,3.6vw,3.2rem)}
+.v-d .say h1 em{color:#fff;background:var(--brand);padding:0 .16em;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);display:inline-block;rotate:-1.5deg;margin-top:.12em;white-space:nowrap}
+.v-d .say p{color:var(--ink)}
+.v-d .btn{border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);background:#fff;color:var(--ink)}
+.v-d .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.v-d .btn.main,.v-d .contact .btn.main{background:var(--brand);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.v-d .reel{border:3px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);rotate:1.2deg}
+.v-d .thumbs{margin-top:22px}
+.v-d .thumbs button{border:3px solid var(--ink);opacity:.75}
+.v-d .thumbs button.on{box-shadow:3px 3px 0 var(--ink);transform:translate(-2px,-2px)}
+.v-d .sec h2,.v-d .about h2,.v-d .contact h2{font-size:2.3rem}
+.v-d .sec h2{display:inline-block;background:var(--teal);color:#fff;padding:.05em .5em;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);rotate:-1.5deg;margin-bottom:.5em}
+.v-d .filter button{border:3px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.v-d .filter button i{background:var(--bg2);color:var(--ink)}
+.v-d .filter button.on{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--brand)}
+.v-d .game{--c:#ffd23f;border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);background:#fff}
+.v-d .game[data-cat=puzzle]{--c:#ffb3c7}.v-d .game[data-cat=idle]{--c:#ffd23f}.v-d .game[data-cat=defense]{--c:#9ad1ff}.v-d .game[data-cat=adventure]{--c:#a8e6a1}
+.v-d .game:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+.v-d .game .pic{border-bottom:3px solid var(--ink)}
+.v-d .game .txt{background:linear-gradient(var(--c),var(--c)) top/100% 10px no-repeat;padding-top:26px}
+.v-d .game h3 .gi{border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.v-d .tags span{background:var(--c);border:2px solid var(--ink);color:var(--ink);font-weight:700}
+.v-d .game .links{border-top:3px solid var(--ink)}
+.v-d .game .links a{color:var(--ink);font-weight:700}
+.v-d .game .links a + a{border-left:3px solid var(--ink)}
+.v-d .game .links a:hover{background:var(--c);color:var(--ink)}
+.v-d .about{background:var(--teal);border-block:3px solid var(--ink)}
+.v-d .about h2,.v-d .about .lead{color:#fff}
+.v-d .about .cols>div{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:20px}
+.v-d .about .ic{background:var(--brand2);border:3px solid var(--ink)}
+.v-d .contact{background:#ffb3c7;border-bottom:3px solid var(--ink)}
+.v-d .contact p{color:var(--ink)}
+.v-d footer.site{border-top:0}
+
+@media (max-width:900px){
+.v-c .say{grid-template-columns:1fr}
+.v-c .say h1{grid-row:auto}
+.v-c .game{grid-template-columns:200px 1fr;gap:0 20px}
+.v-c .game .links{grid-column:1/-1;grid-row:auto;flex-direction:row;margin-top:14px}
+.v-c .game .links a{flex:1}
+}
+@media (max-width:760px){
+.v-b .reel .slide,.v-c .reel .slide{aspect-ratio:16/11}
+.v-b .thumbs{justify-content:flex-start}
+.v-b .hero .wrap{text-align:left}
+.v-b .btns{justify-content:flex-start}
+.v-c .game{display:block;padding:18px 0}
+.v-c .game .txt{display:flex;padding:0}
+.v-c .game .links{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr}
+.v-c .game .links a{justify-content:center}
+.v-c .sec h2,.v-c .about h2,.v-c .contact h2{font-size:1.9rem}
+.v-d .hero{background:linear-gradient(180deg,var(--brand2) 0 52%,var(--bg) 52%)}
+.v-d .reel{rotate:0deg;box-shadow:6px 6px 0 var(--ink)}
+.v-d .game{box-shadow:5px 5px 0 var(--ink)}
+}

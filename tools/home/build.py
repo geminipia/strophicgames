@@ -76,7 +76,10 @@ ICON = {
 }
 
 
-def build(prefix):
+VARIANTS = [("a", "포근한 동화", "Cozy storybook"), ("b", "다크 게임 스튜디오", "Dark game studio"), ("c", "미니멀 매거진", "Minimal magazine"), ("d", "플레이풀 팝", "Playful pop")]
+
+
+def build(prefix, variant=None):
     by = {g[0]: g for g in G}
     slides = thumbs = ""
     for n, i in enumerate(ORDER):
@@ -100,6 +103,11 @@ def build(prefix):
 '''
     filt = "".join(f'<button type="button" data-cat="{c}"{" class=\"on\"" if c == "all" else ""} aria-pressed="{"true" if c == "all" else "false"}">{T(k, e)}<i>{len(G) if c == "all" else sum(1 for g in G if g[6] == c)}</i></button>' for c, k, e in CATS)
     home = prefix or "./"
+    vcss = vclass = switch = ""
+    if variant:
+        vcss = '\n<link rel="stylesheet" href="../variants.css">'
+        vclass = f" v-{variant}"
+        switch = '\n<nav class="vswitch" aria-label="시안 선택"><a href="../">시안</a>' + "".join(f'<a href="../{v}/"{" aria-current=\"page\"" if v == variant else ""}>{v.upper()}</a>' for v, _, _ in VARIANTS) + "</nav>"
     return f'''<!doctype html>
 <html lang="ko" data-lang="ko">
 <head>
@@ -116,9 +124,9 @@ def build(prefix):
 {"<meta name=\"robots\" content=\"noindex\">" if prefix else ""}
 <link rel="icon" href="{prefix}images/mukmul-icon.webp">
 <link rel="stylesheet" href="{prefix}site.css">
-<link rel="stylesheet" href="{prefix}home.css">
+<link rel="stylesheet" href="{prefix}home.css">{vcss}
 </head>
-<body class="home">
+<body class="home{vclass}">
 <a class="skip" href="#games">{T("게임 목록으로 건너뛰기", "Skip to games")}</a>
 <header class="top"><div class="in">
   <a class="brand" href="{home}"><img src="{prefix}images/mukmul-icon.webp" alt="">strophicgames</a>
@@ -226,7 +234,7 @@ def build(prefix):
   }});
   document.querySelectorAll('.reel figcaption a').forEach(function (a) {{ a.addEventListener('click', function () {{ btns[0].click(); }}); }});
 }})();
-</script>
+</script>{switch}
 </body>
 </html>
 '''
@@ -234,7 +242,8 @@ def build(prefix):
 
 if __name__ == "__main__":
     out, prefix = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "")
+    variant = sys.argv[3] if len(sys.argv) > 3 else None
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build(prefix))
+        f.write(build(prefix, variant))
     print("built", os.path.join(out, "index.html"))
