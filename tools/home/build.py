@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Build the bilingual home page.  Usage: build.py <out_dir> <asset_prefix>
-   e.g. build.py preview ../     (preview copy)   |   build.py . ""   (site root)"""
+"""Build the bilingual home page (index.html).  Usage: python3 tools/home/build.py ."""
 import sys, os, html
 
 def T(ko, en):
@@ -76,10 +75,7 @@ ICON = {
 }
 
 
-VARIANTS = [("a", "포근한 동화", "Cozy storybook"), ("b", "다크 게임 스튜디오", "Dark game studio"), ("c", "미니멀 매거진", "Minimal magazine"), ("d", "플레이풀 팝", "Playful pop")]
-
-
-def build(prefix, variant=None):
+def build(prefix):
     by = {g[0]: g for g in G}
     slides = thumbs = ""
     for n, i in enumerate(ORDER):
@@ -97,17 +93,12 @@ def build(prefix, variant=None):
         <h3>{icon}<span>{T(ko, en)}<small>{T(en, ko)}</small></span></h3>
         <div class="tags">{tg}</div>
         <p>{T(desc[0], desc[1])}</p>
-        <div class="links"><a href="{prefix}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{prefix}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete account &amp; data")}</a></div>
+        <div class="links"><a href="{prefix}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{prefix}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a></div>
       </div>
     </article>
 '''
     filt = "".join(f'<button type="button" data-cat="{c}"{" class=\"on\"" if c == "all" else ""} aria-pressed="{"true" if c == "all" else "false"}">{T(k, e)}<i>{len(G) if c == "all" else sum(1 for g in G if g[6] == c)}</i></button>' for c, k, e in CATS)
     home = prefix or "./"
-    vcss = vclass = switch = ""
-    if variant:
-        vcss = '\n<link rel="stylesheet" href="../variants.css">'
-        vclass = f" v-{variant}"
-        switch = '\n<nav class="vswitch" aria-label="시안 선택"><a href="../">시안</a>' + "".join(f'<a href="../{v}/"{" aria-current=\"page\"" if v == variant else ""}>{v.upper()}</a>' for v, _, _ in VARIANTS) + "</nav>"
     return f'''<!doctype html>
 <html lang="ko" data-lang="ko">
 <head>
@@ -120,13 +111,12 @@ def build(prefix, variant=None):
 <meta property="og:title" content="strophicgames">
 <meta property="og:description" content="쉽고 가볍게 즐기는 포근한 모바일 게임 · Easy, cozy mobile games">
 <meta property="og:image" content="https://geminipia.github.io/strophicgames/images/chapter1.webp">
-<meta name="theme-color" content="#fbf1dc">
+<meta name="theme-color" content="#ffffff">
 {"<meta name=\"robots\" content=\"noindex\">" if prefix else ""}
 <link rel="icon" href="{prefix}images/mukmul-icon.webp">
 <link rel="stylesheet" href="{prefix}site.css">
-<link rel="stylesheet" href="{prefix}home.css">{vcss}
 </head>
-<body class="home{vclass}">
+<body class="home">
 <a class="skip" href="#games">{T("게임 목록으로 건너뛰기", "Skip to games")}</a>
 <header class="top"><div class="in">
   <a class="brand" href="{home}"><img src="{prefix}images/mukmul-icon.webp" alt="">strophicgames</a>
@@ -136,10 +126,10 @@ def build(prefix, variant=None):
 
 <section class="hero"><div class="wrap">
   <div class="say">
-    <span class="pill">{T("인디 게임 스튜디오", "Indie game studio")}</span>
+    <span class="kicker">{T("인디 게임 스튜디오", "Indie game studio")}</span>
     <h1>{T("쉽고 가볍게 즐기는<br><em>포근한 모바일 게임</em>", "Easy to pick up,<br><em>cozy mobile games</em>")}</h1>
-    <p>{T("귀여운 캐릭터부터 드론, 로봇 메카닉까지.<br>아기자기한 손맛, 짬짬이 가볍게 즐기는 게임을 만들어요.", "From cute characters to drones and robot mechs.<br>We make charming games you can enjoy in short breaks.")}</p>
-    <div class="btns"><a class="btn main" href="#games">{T("게임 보기", "See the games")}</a><a class="btn" href="#about">{T("스튜디오 소개", "About the studio")}</a></div>
+    <div class="side"><p>{T("귀여운 캐릭터부터 드론, 로봇 메카닉까지.<br>아기자기한 손맛, 짬짬이 가볍게 즐기는 게임을 만들어요.", "From cute characters to drones and robot mechs.<br>We make charming games you can enjoy in short breaks.")}</p>
+    <div class="btns"><a class="btn main" href="#games">{T("게임 보기", "See the games")}</a><a class="btn" href="#about">{T("스튜디오 소개", "About the studio")}</a></div></div>
   </div>
   <div class="show">
     <div class="reel" id="reel" role="region" aria-roledescription="carousel" aria-label="게임 주요 장면 · Game scenes">
@@ -154,7 +144,7 @@ def build(prefix, variant=None):
 
 <section class="sec" id="games">
   <div class="sechead">
-    <div><h2>{T("게임", "Games")}</h2>
+    <div><h2 class="title">{T("게임", "Games")}</h2>
     <p class="lead">{T("지금 만들고 있는 게임들이에요.", "The games we are making now.")}</p></div>
     <div class="filter" id="filter" role="group" aria-label="장르 · Genre">{filt}</div>
   </div>
@@ -163,7 +153,7 @@ def build(prefix, variant=None):
 </section>
 
 <section class="about" id="about"><div class="in">
-  <h2>{T("스튜디오 소개", "About the studio")}</h2>
+  <h2 class="title">{T("스튜디오 소개", "About the studio")}</h2>
   <p class="lead">{T("strophicgames는 누구나 쉽게 시작하고, 잠깐만 해도 즐거운 게임을 목표로 해요.", "strophicgames aims for games anyone can start easily and enjoy even in a few minutes.")}</p>
   <div class="cols">
     <div><span class="ic">{ICON["art"]}</span><h3>{T("아기자기한 그림", "Charming art")}</h3><p>{T("수채화처럼 부드러운 먹물 탐정의 이야기부터 픽셀 도트의 중독성 있는 재미, 전략이 필요한 SF 세계까지 담아요.", "From the soft, watercolor-like stories of Detective Mukmul to addictive pixel art and strategic sci-fi worlds.")}</p></div>
@@ -173,7 +163,7 @@ def build(prefix, variant=None):
 </div></section>
 
 <section class="contact" id="contact"><div class="in">
-  <div><h2>{T("문의", "Contact")}</h2><p>{T("게임에 대한 의견, 오류 제보, 제휴 문의 모두 환영이에요.", "Feedback, bug reports and business inquiries are all welcome.")}</p></div>
+  <div><h2 class="title">{T("문의", "Contact")}</h2><p>{T("게임에 대한 의견, 오류 제보, 제휴 문의 모두 환영이에요.", "Feedback, bug reports and business inquiries are all welcome.")}</p></div>
   <a class="btn main" href="mailto:{EMAIL}">{EMAIL}</a>
 </div></section>
 
@@ -234,7 +224,7 @@ def build(prefix, variant=None):
   }});
   document.querySelectorAll('.reel figcaption a').forEach(function (a) {{ a.addEventListener('click', function () {{ btns[0].click(); }}); }});
 }})();
-</script>{switch}
+</script>
 </body>
 </html>
 '''
@@ -242,8 +232,7 @@ def build(prefix, variant=None):
 
 if __name__ == "__main__":
     out, prefix = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "")
-    variant = sys.argv[3] if len(sys.argv) > 3 else None
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build(prefix, variant))
+        f.write(build(prefix))
     print("built", os.path.join(out, "index.html"))

@@ -26,9 +26,18 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 python3 tools/policy/build.py .
 ```
 
-## 올리는 방법
-기존 사이트 저장소(`cat-detective-site`)의 루트에 이 폴더 안의 파일을 그대로 복사해 커밋·푸시합니다. `.nojekyll` 파일도 같이 복사하세요.
+## 메인 페이지 (한국어·영어)
+`index.html` 은 `tools/home/build.py` 로 생성합니다. 게임 추가·문구 수정은 그 파일의 게임 목록에서 고친 뒤 아래처럼 다시 생성하세요.
+
+```bash
+python3 tools/home/build.py .
+```
 
 ## 디자인 파일
-- `site.css` : 모든 페이지 공통 스타일(밝은/어두운 모드 자동). 기존 사이트의 `style.css`와 이름이 달라 서로 덮어쓰지 않습니다.
-- `images/` : 앱 아이콘과 장면 그림. 먹물 탐정의 숨은그림찾기 (Mukmul the Black Cat: Hidden Objects) 카드는 그림이 오면 `images/` 에 넣고 `index.html` 의 `.pic.cat` 을 이미지로 바꾸면 됩니다.
+- `site.css` : 메인 페이지와 방침·삭제 안내 페이지가 함께 쓰는 공통 스타일(흰 배경의 미니멀 매거진 디자인).
+- `images/` : 앱 아이콘, 카드 그림, 장면 그림.
+
+## 바꾸면 안 되는 주소
+Play Console 과 AdMob 에 등록된 주소이므로 폴더·파일 이름을 그대로 둡니다.
+- 사이트 주소 `/strophicgames/`, 게임별 `privacy.html`, `delete-data.html`, `fireworks-idle/delete-account.html`, 루트 `privacy.html`
+- AdMob 이 읽는 `app-ads.txt` 는 별도 저장소 `geminipia.github.io` 의 루트에 있습니다. 이 저장소의 `app-ads.txt` 는 사본입니다.
