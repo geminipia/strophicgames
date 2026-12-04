@@ -13,7 +13,7 @@ G = [
   (["방치형","클리커","육성 시뮬레이션","베이킹"],["Idle","Clicker","Tycoon","Baking"]),
   ("검은 고양이 셰프 먹물과 함께 작은 빵집을 키워 보세요. 반죽을 두드려 코인을 모으고, 오븐과 직원을 늘려 4개의 지점을 완성합니다.",
    "Grow a little bakery with Mukmul, the black cat chef. Tap the dough to earn coins, add ovens and staff, and complete all four branches."),
-  ("inky-party","50% 40%","고양이 셰프 먹물의 작은 빵집 키우기","Grow a little bakery with Chef Mukmul","동물 친구들에게 둘러싸여 케이크 앞에서 축하하는 고양이 셰프 먹물","Chef Mukmul celebrating around a cake with animal friends")),
+  ("bakery-card","50% 50%","고양이 셰프 먹물의 작은 빵집 키우기","Grow a little bakery with Chef Mukmul","고양이 베이커리 클리커 스토어 배너","Bakery Clicker store banner")),
  ("cat","cat-detective","먹물 탐정의 숨은그림찾기","Mukmul the Black Cat: Hidden Objects","cat-icon","cat-banner","puzzle",
   (["숨은 그림 찾기","추리","모험","동화"],["Hidden objects","Mystery","Adventure","Storybook"]),
   ("검은 고양이 먹물 탐정과 먹보 조수 보리가 동물 마을의 수상한 사건을 쫓아요. 아름다운 그림 속에 숨은 단서를 찾으며 4개의 챕터, 48개의 에피소드, 240개의 스테이지를 풀어 가는 숨은그림찾기 추리 게임. 광고가 포함되어 있어요.",
@@ -23,17 +23,17 @@ G = [
   (["투석기 공성전","복셀","방치형"],["Siege","Voxel","Idle"]),
   ("투석기를 쏘아 요새와 적 투석기를 무너뜨리는 복셀 공성 게임. 땅을 파고 성벽을 부수고, 화염·독·냉기·번개 탄으로 300개 스테이지를 공략하세요.",
    "A voxel siege game where you fire a catapult to bring down forts and enemy catapults. Dig the ground, smash walls, and clear 300 stages with fire, poison, frost and lightning shots."),
-  ("catapult-banner","50% 50%","요새를 무너뜨리는 복셀 공성전","Voxel sieges that bring forts down","복셀 투석기가 강 건너 적 요새를 조준하는 게임 화면","A voxel catapult aiming at a fort across the river")),
+  ("catapult-card|catapult-feature-en","50% 50%","요새를 무너뜨리는 복셀 공성전","Voxel sieges that bring forts down","투석기 키우기 스토어 배너","Catapult Idle: Siege store banner")),
  ("drone-storm","drone-storm-defense","드론 스톰 디펜스","Drone Storm Defense","drone-storm-icon-s","drone-card","defense",
   (["타워 디펜스","전략","SF"],["Tower defense","Strategy","Sci-fi"]),
   ("몰려오는 적을 포탑과 드론으로 막아 내는 세로형 디펜스 게임. 포탑 트리를 키우고 영웅과 장비를 모아 스테이지를 공략하세요.",
    "A portrait defense game where turrets and drones hold back waves of enemies. Grow your turret tree and collect heroes and gear to clear the stages."),
-  ("drone-banner","50% 50%","포탑과 드론으로 막아 내는 SF 디펜스","Sci-fi defense with turrets and drones","전투 로봇 영웅과 포탑이 적 로봇을 막아 내는 게임 화면","A robot hero and turrets holding off enemy robots")),
- ("silver-route","silver-route","은빛 항로","The Silver Route","silver-route-icon-s","silver-route-card","adventure",
+  ("drone-card","50% 50%","포탑과 드론으로 막아 내는 SF 디펜스","Sci-fi defense with turrets and drones","드론 스톰 디펜스 스토어 배너","Drone Storm Defense store banner")),
+ ("silver-route","silver-route","은빛 항로","The Silver Route","silver-route-icon-s","silver-route-feature","adventure",
   (["무역","항해","퍼즐 해전","육성"],["Trading","Sailing","Puzzle battles","Growth"]),
   ("항구에서 시세를 살펴 짐을 싣고 바다를 건너는 대항해 무역 게임. 해적을 만나면 퍼즐 해전으로 맞서고, 상인·해적·왕실 함대·탐험가·밀수업자 중 원하는 길로 선장을 키워 보세요.",
    "An age-of-sail trading game: check prices in port, load cargo and cross the sea. Fight pirates in puzzle battles and raise your captain as a merchant, pirate, royal officer, explorer or smuggler."),
-  ("silver-route-card","50% 50%","바다를 건너 무역하는 대항해 모험","A trading adventure across the sea","노을 진 바다 위 범선 뱃머리에 선 선장","A captain on the bow of a sailing ship at sunset")),
+  ("silver-route-feature","50% 50%","바다를 건너 무역하는 대항해 모험","A trading adventure across the sea","은빛 항로 스토어 배너","The Silver Route store banner")),
  ("match","mukmul-match","먹물 사천성","Mukmul Match","match-icon-s","match-card","puzzle",
   (["사천성","퍼즐","힐링","숨은 그림 찾기"],["Tile matching","Puzzle","Cozy","Hidden objects"]),
   ("먹물 탐정 마을의 이웃들을 짝지어 이어 주는 힐링 사천성. 판을 클리어할 때마다 사건 장면 속 숨은 물건을 찾아 이야기를 완성합니다.",
@@ -44,28 +44,28 @@ G = [
   ("영웅의 활을 직접 조준해 성벽으로 몰려오는 적을 막아 내는 픽셀 디펜스 게임. 강화를 골라 무기와 보조 무기, 함정을 키우고 챕터와 무한 모드에 도전하세요.",
    "A pixel defense game where you aim the hero's bow yourself to stop enemies rushing the wall. Pick upgrades for weapons, sub-weapons and traps, then take on chapters and endless mode."),
   ("storm-arrow-card","50% 50%","활을 직접 조준하는 픽셀 디펜스","Pixel defense where you aim the bow","보랏빛 하늘 아래 성과 스톰 애로우 로고","A castle under a purple sky with the Storm Arrow logo")),
- ("drone-idle","drone-idle","드론 키우기","The Age of Drone Ops","drone-idle-icon-s","drone-idle-card","idle",
+ ("drone-idle","drone-idle","드론 키우기","The Age of Drone Ops","drone-idle-icon-s","drone-idle-feature","idle",
   (["방치형","육성","픽셀","드론"],["Idle","Growth","Pixel art","Drones"]),
   ("작은 배송 드론에서 시작해 세계 곳곳의 도시로 임무를 넓혀 가는 픽셀 드론 육성 게임. 부품과 무기를 연구하고 드론을 조립해 더 어려운 작전에 나서 보세요.",
    "A pixel drone game that starts with a small delivery drone and expands to missions in cities around the world. Research parts and weapons and build drones for tougher operations."),
-  ("drone-idle-card","50% 50%","세계 도시를 누비는 픽셀 드론 육성","Raise pixel drones across world cities","항구 마을 위를 나는 픽셀 아트 배송 드론","A pixel-art delivery drone flying over a harbor town")),
- ("mars","mars-escape","화성 탈출기","Mars Escape","mars-icon-s","mars-card","adventure",
+  ("drone-idle-feature","50% 50%","세계 도시를 누비는 픽셀 드론 육성","Raise pixel drones across world cities","드론 키우기 스토어 배너","The Age of Drone Ops store banner")),
+ ("mars","mars-escape","화성 탈출기","Mars Escape","mars-icon-s","mars-feature","adventure",
   (["탈출 어드벤처","SF 생존","1인칭"],["Escape adventure","Sci-fi survival","First person"]),
   ("모래폭풍 사고 뒤 화성 기지 '마르스 7'에 홀로 남은 정비 엔지니어가 되어 보세요. 산소와 전력이 줄어드는 기지를 수리하고, 상승선을 발사해 화성을 탈출하는 1인칭 생존 어드벤처.",
    "You are the maintenance engineer left alone at Mars base 'Mars 7' after a dust storm. Repair a base that is running out of oxygen and power, then launch the ascent vehicle in this first-person survival adventure."),
-  None),
- ("fireworks","fireworks-idle","폭죽 키우기","Fireworks Idle","fireworks-icon-s","fireworks-card","idle",
+  ("mars-feature","50% 50%","홀로 남은 화성 기지에서 살아남기","Survive alone on a Mars base","화성 탈출기 스토어 배너","Mars Escape store banner")),
+ ("fireworks","fireworks-idle","폭죽 키우기","Fireworks Idle","fireworks-icon-s","fireworks-feature","idle",
   (["방치형","불꽃놀이","픽셀"],["Idle","Fireworks","Pixel art"]),
   ("셸과 별, 터짐 패턴을 조합해 나만의 폭죽을 만들고 밤하늘에 쏘아 올리는 방치형 게임. 공연을 키우고 불꽃 대회에서 심사위원의 마음을 사로잡아 보세요.",
    "An idle game where you combine shells, stars and burst patterns to design your own fireworks and launch them into the night sky. Grow your show and win over the judges at contests."),
-  None),
+  ("fireworks-feature","50% 50%","나만의 폭죽을 만들어 쏘아 올리기","Design and launch your own fireworks","폭죽 키우기 스토어 배너","Fireworks Idle store banner")),
  ("fantasy-arena","fantasy-arena","판타지 아레나","Fantasy Arena","fantasy-arena-icon-s","fantasy-arena-card","adventure",
   (["수집형 RPG","자동 전투","해적 모험"],["Collection RPG","Auto battle","Pirate adventure"]),
   ("보물선을 찾아 떠난 해적 선장의 항해. 선박 텔레그래프 레버를 당겨 카드를 뽑고, 항해 중 만난 동료들을 전장에 세우는 자동 전투 수집형 RPG.",
    "The voyage of a pirate captain in search of a treasure ship. Pull the ship's telegraph lever to draw cards and send the companions you meet into auto battles."),
   ("fantasy-arena-card","50% 30%","레버를 당겨 동료를 부르는 해적 RPG","A pirate RPG where a lever calls your crew","권총을 든 해적 선장 일러스트","Illustration of a pirate captain holding a pistol")),
 ]
-ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","fantasy-arena"]
+ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
 EMAIL = "strophicgames@gmail.com"
 
 ICON = {
@@ -81,7 +81,13 @@ def build(prefix):
     for n, i in enumerate(ORDER):
         g = by[i]; img, pos, tko, ten, ako, aen = g[9]
         lazy = "" if n == 0 else ' loading="lazy"'
-        slides += f'''        <figure class="slide"><img src="{prefix}images/{img}.webp" alt="{ako} · {aen}" style="object-position:{pos}"{lazy}><figcaption><div><b>{T(g[2], g[3])}</b><span>{T(tko, ten)}</span></div><a href="#g-{i}">{T("게임 소개", "View game")}</a></figcaption></figure>\n'''
+        ko_img, _, en_img = img.partition("|")
+        if en_img:
+            pic = f'<img class="ko" src="{prefix}images/{ko_img}.webp" alt="{ako}" style="object-position:{pos}"{lazy}><img class="en" src="{prefix}images/{en_img}.webp" alt="{aen}" style="object-position:{pos}" loading="lazy">'
+        else:
+            pic = f'<img src="{prefix}images/{ko_img}.webp" alt="{ako} · {aen}" style="object-position:{pos}"{lazy}>'
+        img = ko_img
+        slides += f'''        <figure class="slide"><div class="shot">{pic}</div><figcaption><div><b>{T(g[2], g[3])}</b><span>{T(tko, ten)}</span></div><a href="#g-{i}">{T("게임 소개", "View game")}</a></figcaption></figure>\n'''
         thumbs += f'''<button type="button" aria-label="{g[2]} · {g[3]}"><img src="{prefix}images/{img}.webp" alt="" style="object-position:{pos}" loading="lazy"></button>'''
     cards = ""
     for i, d, ko, en, ic, card, cat, tags, desc, sc in G:
