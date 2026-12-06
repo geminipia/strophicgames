@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""몰입형(3D 스크롤) 시안 페이지 생성.  Usage: python3 tools/home/immersive.py preview
+   게임 목록과 문구는 build.py 의 것을 그대로 쓴다."""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from build import G, ORDER, CATS, ICON, EMAIL, T
+
+ACCENT = {"cat": "#f2a24a", "bakery": "#ff8f5a", "catapult": "#6cc36a", "drone-storm": "#f0b03c", "silver-route": "#f3a58a", "match": "#ffb347",
+          "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff"}
+P = "../"
+
+
+def page():
+    by = {g[0]: g for g in G}
+    n = len(ORDER)
+    scenes = rail = ""
+    for k, i in enumerate(ORDER):
+        g = by[i]
+        img, pos, tko, ten, ako, aen = g[9]
+        ko_img, _, en_img = img.partition("|")
+        en_attr = f' data-img-en="{P}images/{en_img}.webp"' if en_img else ""
+        ic_attr = f' data-icon="{P}images/{g[4]}.webp"' if g[4] else ""
+        tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*g[7]))
+        scenes += f'''    <article class="scene" data-color="{ACCENT[i]}" data-img="{P}images/{ko_img}.webp"{en_attr}{ic_attr} data-en="{g[3]}" style="--c:{ACCENT[i]}">
+      <img class="still" src="{P}images/{ko_img}.webp" alt="{ako}" loading="lazy">
+      <p class="no"><b>{k + 1:02d}</b><i>/ {n:02d}</i></p>
+      <h2>{T(g[2], g[3])}</h2>
+      <p class="sub">{T(g[3], g[2])}</p>
+      <p class="tagline">{T(tko, ten)}</p>
+      <div class="tags">{tg}</div>
+      <a class="cta" href="#g-{i}">{T("게임 소개", "View game")}<span aria-hidden="true">→</span></a>
+    </article>
+'''
+        rail += f'<button type="button" style="--c:{ACCENT[i]}" aria-label="{k + 1}. {g[2]} · {g[3]}"><i>{k + 1:02d}</i></button>'
+    cards = ""
+    for i, d, ko, en, ic, card, cat, tags, desc, sc in G:
+        icon = f'<img class="gi" src="{P}images/{ic}.webp" alt="" width="48" height="48" loading="lazy">' if ic else ""
+        tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*tags))
+        cards += f'''    <article class="game" id="g-{i}" data-cat="{cat}" style="--c:{ACCENT[i]}">
+      <div class="pic"><img src="{P}images/{card}.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3>{icon}<span>{T(ko, en)}<small>{T(en, ko)}</small></span></h3>
+        <div class="tags">{tg}</div>
+        <p>{T(desc[0], desc[1])}</p>
+        <div class="links"><a href="{P}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{P}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a></div>
+      </div>
+    </article>
+'''
+    filt = "".join(f'<button type="button" data-cat="{c}"{" class=\"on\"" if c == "all" else ""} aria-pressed="{"true" if c == "all" else "false"}">{T(k, e)}<i>{len(G) if c == "all" else sum(1 for g in G if g[6] == c)}</i></button>' for c, k, e in CATS)
+    return f'''<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>strophicgames — 몰입형 시안</title>
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="{P}images/mukmul-icon.webp">
+<link rel="stylesheet" href="immersive.css">
+</head>
+<body>
+<a class="skip" href="#games">{T("게임 목록으로 건너뛰기", "Skip to games")}</a>
+<header class="top">
+  <a class="brand" href="./"><img src="{P}images/mukmul-icon.webp" alt="">strophicgames</a>
+  <nav><a href="#games">{T("게임", "Games")}</a><a href="#about">{T("소개", "About")}</a><a href="#contact">{T("문의", "Contact")}</a></nav>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-l="ko" lang="ko">한국어</button><button type="button" data-l="en" lang="en">EN</button></div>
+</header>
+
+<section class="stage" id="stage" style="--n:{n}" aria-label="게임 주요 장면 · Game scenes">
+  <div class="pin" id="pin">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="ghost" id="ghost" aria-hidden="true">strophicgames</div>
+    <div class="fx" aria-hidden="true"></div>
+    <div class="intro">
+      <p class="kicker">{T("인디 게임 스튜디오", "Indie game studio")}</p>
+      <h1>{T("쉽고 가볍게 즐기는<br><em>포근한 모바일 게임</em>", "Easy to pick up,<br><em>cozy mobile games</em>")}</h1>
+      <p class="lede">{T("귀여운 캐릭터부터 드론, 로봇 메카닉까지.<br>아기자기한 손맛, 짬짬이 가볍게 즐기는 게임을 만들어요.", "From cute characters to drones and robot mechs.<br>We make charming games you can enjoy in short breaks.")}</p>
+      <button type="button" class="hint" id="hint"><span>{T("스크롤해서 둘러보기", "Scroll to explore")}</span><i aria-hidden="true"></i></button>
+    </div>
+{scenes}    <nav class="rail" id="rail" aria-label="장면 이동 · Scenes">{rail}</nav>
+    <a class="jump" href="#games">{T("게임 목록", "All games")}<span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<main class="rest">
+<section class="sec" id="games">
+  <div class="sechead">
+    <div><h2 class="title">{T("게임", "Games")}</h2><p class="lead">{T("지금 만들고 있는 게임들이에요.", "The games we are making now.")}</p></div>
+    <div class="filter" id="filter" role="group" aria-label="장르 · Genre">{filt}</div>
+  </div>
+  <div class="games">
+{cards}  </div>
+</section>
+<section class="about" id="about"><div class="in">
+  <h2 class="title">{T("스튜디오 소개", "About the studio")}</h2>
+  <p class="lead">{T("strophicgames는 누구나 쉽게 시작하고, 잠깐만 해도 즐거운 게임을 목표로 해요.", "strophicgames aims for games anyone can start easily and enjoy even in a few minutes.")}</p>
+  <div class="cols">
+    <div><span class="ic">{ICON["art"]}</span><h3>{T("아기자기한 그림", "Charming art")}</h3><p>{T("수채화처럼 부드러운 먹물 탐정의 이야기부터 픽셀 도트의 중독성 있는 재미, 전략이 필요한 SF 세계까지 담아요.", "From the soft, watercolor-like stories of Detective Mukmul to addictive pixel art and strategic sci-fi worlds.")}</p></div>
+    <div><span class="ic">{ICON["play"]}</span><h3>{T("짬짬이 즐기는 재미", "Fun in short breaks")}</h3><p>{T("복잡한 설명 없이 바로 시작하고, 잠깐만 해도 성장이 느껴지는 게임을 만들어요.", "Games you can start without long explanations and feel progress in even after a short session.")}</p></div>
+    <div><span class="ic">{ICON["mail"]}</span><h3>{T("귀 기울이는 개발", "We listen")}</h3><p>{T("플레이해 주신 분들의 의견을 읽고 더 재미있는 게임으로 다듬어 갈게요.", "We read what players tell us and keep polishing the games.")}</p></div>
+  </div>
+</div></section>
+<section class="contact" id="contact"><div class="in">
+  <div><h2 class="title">{T("문의", "Contact")}</h2><p>{T("게임에 대한 의견, 오류 제보, 제휴 문의 모두 환영이에요.", "Feedback, bug reports and business inquiries are all welcome.")}</p></div>
+  <a class="btn" href="mailto:{EMAIL}">{EMAIL}</a>
+</div></section>
+<footer class="site"><span>© strophicgames</span><nav><a href="#games">{T("게임", "Games")}</a><a href="#about">{T("소개", "About")}</a><a href="mailto:{EMAIL}">{T("문의", "Contact")}</a></nav></footer>
+</main>
+<script src="immersive.js"></script>
+</body>
+</html>
+'''
+
+
+if __name__ == "__main__":
+    out = sys.argv[1] if len(sys.argv) > 1 else "preview"
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page())
+    print("built", os.path.join(out, "index.html"))

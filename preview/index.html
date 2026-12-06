@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>strophicgames — 몰입형 시안</title>
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="../images/mukmul-icon.webp">
+<link rel="stylesheet" href="immersive.css">
+</head>
+<body>
+<a class="skip" href="#games"><span class="ko" lang="ko">게임 목록으로 건너뛰기</span><span class="en" lang="en">Skip to games</span></a>
+<header class="top">
+  <a class="brand" href="./"><img src="../images/mukmul-icon.webp" alt="">strophicgames</a>
+  <nav><a href="#games"><span class="ko" lang="ko">게임</span><span class="en" lang="en">Games</span></a><a href="#about"><span class="ko" lang="ko">소개</span><span class="en" lang="en">About</span></a><a href="#contact"><span class="ko" lang="ko">문의</span><span class="en" lang="en">Contact</span></a></nav>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-l="ko" lang="ko">한국어</button><button type="button" data-l="en" lang="en">EN</button></div>
+</header>
+
+<section class="stage" id="stage" style="--n:11" aria-label="게임 주요 장면 · Game scenes">
+  <div class="pin" id="pin">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="ghost" id="ghost" aria-hidden="true">strophicgames</div>
+    <div class="fx" aria-hidden="true"></div>
+    <div class="intro">
+      <p class="kicker"><span class="ko" lang="ko">인디 게임 스튜디오</span><span class="en" lang="en">Indie game studio</span></p>
+      <h1><span class="ko" lang="ko">쉽고 가볍게 즐기는<br><em>포근한 모바일 게임</em></span><span class="en" lang="en">Easy to pick up,<br><em>cozy mobile games</em></span></h1>
+      <p class="lede"><span class="ko" lang="ko">귀여운 캐릭터부터 드론, 로봇 메카닉까지.<br>아기자기한 손맛, 짬짬이 가볍게 즐기는 게임을 만들어요.</span><span class="en" lang="en">From cute characters to drones and robot mechs.<br>We make charming games you can enjoy in short breaks.</span></p>
+      <button type="button" class="hint" id="hint"><span><span class="ko" lang="ko">스크롤해서 둘러보기</span><span class="en" lang="en">Scroll to explore</span></span><i aria-hidden="true"></i></button>
+    </div>
+    <article class="scene" data-color="#f2a24a" data-img="../images/cat-feature.webp" data-img-en="../images/cat-feature-en.webp" data-icon="../images/cat-icon.webp" data-en="Mukmul the Black Cat: Hidden Objects" style="--c:#f2a24a">
+      <img class="still" src="../images/cat-feature.webp" alt="먹물 탐정의 숨은그림찾기 스토어 배너" loading="lazy">
+      <p class="no"><b>01</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">먹물 탐정의 숨은그림찾기</span><span class="en" lang="en">Mukmul the Black Cat: Hidden Objects</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Mukmul the Black Cat: Hidden Objects</span><span class="en" lang="en">먹물 탐정의 숨은그림찾기</span></p>
+      <p class="tagline"><span class="ko" lang="ko">동물 마을의 사건을 쫓는 숨은그림찾기 추리</span><span class="en" lang="en">A hidden-object mystery in an animal village</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">숨은 그림 찾기</span><span class="en" lang="en">Hidden objects</span></span><span><span class="ko" lang="ko">추리</span><span class="en" lang="en">Mystery</span></span><span><span class="ko" lang="ko">모험</span><span class="en" lang="en">Adventure</span></span><span><span class="ko" lang="ko">동화</span><span class="en" lang="en">Storybook</span></span></div>
+      <a class="cta" href="#g-cat"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#ff8f5a" data-img="../images/bakery-card.webp" data-icon="../images/inky-icon-s.webp" data-en="Bakery Clicker" style="--c:#ff8f5a">
+      <img class="still" src="../images/bakery-card.webp" alt="고양이 베이커리 클리커 스토어 배너" loading="lazy">
+      <p class="no"><b>02</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">먹물 탐정의 베이커리 클리커</span><span class="en" lang="en">Bakery Clicker</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Bakery Clicker</span><span class="en" lang="en">먹물 탐정의 베이커리 클리커</span></p>
+      <p class="tagline"><span class="ko" lang="ko">고양이 셰프 먹물의 작은 빵집 키우기</span><span class="en" lang="en">Grow a little bakery with Chef Mukmul</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">방치형</span><span class="en" lang="en">Idle</span></span><span><span class="ko" lang="ko">클리커</span><span class="en" lang="en">Clicker</span></span><span><span class="ko" lang="ko">육성 시뮬레이션</span><span class="en" lang="en">Tycoon</span></span><span><span class="ko" lang="ko">베이킹</span><span class="en" lang="en">Baking</span></span></div>
+      <a class="cta" href="#g-bakery"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#6cc36a" data-img="../images/catapult-card.webp" data-img-en="../images/catapult-feature-en.webp" data-icon="../images/catapult-icon-s.webp" data-en="Catapult Idle: Siege" style="--c:#6cc36a">
+      <img class="still" src="../images/catapult-card.webp" alt="투석기 키우기 스토어 배너" loading="lazy">
+      <p class="no"><b>03</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">투석기 키우기</span><span class="en" lang="en">Catapult Idle: Siege</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Catapult Idle: Siege</span><span class="en" lang="en">투석기 키우기</span></p>
+      <p class="tagline"><span class="ko" lang="ko">요새를 무너뜨리는 복셀 공성전</span><span class="en" lang="en">Voxel sieges that bring forts down</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">투석기 공성전</span><span class="en" lang="en">Siege</span></span><span><span class="ko" lang="ko">복셀</span><span class="en" lang="en">Voxel</span></span><span><span class="ko" lang="ko">방치형</span><span class="en" lang="en">Idle</span></span></div>
+      <a class="cta" href="#g-catapult"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#f0b03c" data-img="../images/drone-card.webp" data-icon="../images/drone-storm-icon-s.webp" data-en="Drone Storm Defense" style="--c:#f0b03c">
+      <img class="still" src="../images/drone-card.webp" alt="드론 스톰 디펜스 스토어 배너" loading="lazy">
+      <p class="no"><b>04</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">드론 스톰 디펜스</span><span class="en" lang="en">Drone Storm Defense</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Drone Storm Defense</span><span class="en" lang="en">드론 스톰 디펜스</span></p>
+      <p class="tagline"><span class="ko" lang="ko">포탑과 드론으로 막아 내는 SF 디펜스</span><span class="en" lang="en">Sci-fi defense with turrets and drones</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">타워 디펜스</span><span class="en" lang="en">Tower defense</span></span><span><span class="ko" lang="ko">전략</span><span class="en" lang="en">Strategy</span></span><span><span class="ko" lang="ko">SF</span><span class="en" lang="en">Sci-fi</span></span></div>
+      <a class="cta" href="#g-drone-storm"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#f3a58a" data-img="../images/silver-route-feature.webp" data-icon="../images/silver-route-icon-s.webp" data-en="The Silver Route" style="--c:#f3a58a">
+      <img class="still" src="../images/silver-route-feature.webp" alt="은빛 항로 스토어 배너" loading="lazy">
+      <p class="no"><b>05</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">은빛 항로</span><span class="en" lang="en">The Silver Route</span></h2>
+      <p class="sub"><span class="ko" lang="ko">The Silver Route</span><span class="en" lang="en">은빛 항로</span></p>
+      <p class="tagline"><span class="ko" lang="ko">바다를 건너 무역하는 대항해 모험</span><span class="en" lang="en">A trading adventure across the sea</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">무역</span><span class="en" lang="en">Trading</span></span><span><span class="ko" lang="ko">항해</span><span class="en" lang="en">Sailing</span></span><span><span class="ko" lang="ko">퍼즐 해전</span><span class="en" lang="en">Puzzle battles</span></span><span><span class="ko" lang="ko">육성</span><span class="en" lang="en">Growth</span></span></div>
+      <a class="cta" href="#g-silver-route"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#ffb347" data-img="../images/match-card.webp" data-icon="../images/match-icon-s.webp" data-en="Mukmul Match" style="--c:#ffb347">
+      <img class="still" src="../images/match-card.webp" alt="마을 광장에 모인 먹물 탐정과 동물 이웃들" loading="lazy">
+      <p class="no"><b>06</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">먹물 사천성</span><span class="en" lang="en">Mukmul Match</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Mukmul Match</span><span class="en" lang="en">먹물 사천성</span></p>
+      <p class="tagline"><span class="ko" lang="ko">마을 이웃들을 이어 주는 힐링 사천성</span><span class="en" lang="en">Cozy tile matching with the village neighbors</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">사천성</span><span class="en" lang="en">Tile matching</span></span><span><span class="ko" lang="ko">퍼즐</span><span class="en" lang="en">Puzzle</span></span><span><span class="ko" lang="ko">힐링</span><span class="en" lang="en">Cozy</span></span><span><span class="ko" lang="ko">숨은 그림 찾기</span><span class="en" lang="en">Hidden objects</span></span></div>
+      <a class="cta" href="#g-match"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#a56bff" data-img="../images/storm-arrow-feature.webp" data-img-en="../images/storm-arrow-feature-en.webp" data-icon="../images/storm-arrow-icon-s.webp" data-en="Storm Arrow" style="--c:#a56bff">
+      <img class="still" src="../images/storm-arrow-feature.webp" alt="스톰 애로우 스토어 배너" loading="lazy">
+      <p class="no"><b>07</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">스톰 애로우</span><span class="en" lang="en">Storm Arrow</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Storm Arrow</span><span class="en" lang="en">스톰 애로우</span></p>
+      <p class="tagline"><span class="ko" lang="ko">활을 직접 조준하는 픽셀 디펜스</span><span class="en" lang="en">Pixel defense where you aim the bow</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">디펜스</span><span class="en" lang="en">Defense</span></span><span><span class="ko" lang="ko">액션</span><span class="en" lang="en">Action</span></span><span><span class="ko" lang="ko">픽셀</span><span class="en" lang="en">Pixel art</span></span></div>
+      <a class="cta" href="#g-storm-arrow"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#3fd0e0" data-img="../images/drone-idle-feature.webp" data-icon="../images/drone-idle-icon-s.webp" data-en="The Age of Drone Ops" style="--c:#3fd0e0">
+      <img class="still" src="../images/drone-idle-feature.webp" alt="드론 키우기 스토어 배너" loading="lazy">
+      <p class="no"><b>08</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">드론 키우기</span><span class="en" lang="en">The Age of Drone Ops</span></h2>
+      <p class="sub"><span class="ko" lang="ko">The Age of Drone Ops</span><span class="en" lang="en">드론 키우기</span></p>
+      <p class="tagline"><span class="ko" lang="ko">세계 도시를 누비는 픽셀 드론 육성</span><span class="en" lang="en">Raise pixel drones across world cities</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">방치형</span><span class="en" lang="en">Idle</span></span><span><span class="ko" lang="ko">육성</span><span class="en" lang="en">Growth</span></span><span><span class="ko" lang="ko">픽셀</span><span class="en" lang="en">Pixel art</span></span><span><span class="ko" lang="ko">드론</span><span class="en" lang="en">Drones</span></span></div>
+      <a class="cta" href="#g-drone-idle"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#ff5a36" data-img="../images/mars-feature.webp" data-icon="../images/mars-icon-s.webp" data-en="Mars Escape" style="--c:#ff5a36">
+      <img class="still" src="../images/mars-feature.webp" alt="화성 탈출기 스토어 배너" loading="lazy">
+      <p class="no"><b>09</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">화성 탈출기</span><span class="en" lang="en">Mars Escape</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Mars Escape</span><span class="en" lang="en">화성 탈출기</span></p>
+      <p class="tagline"><span class="ko" lang="ko">홀로 남은 화성 기지에서 살아남기</span><span class="en" lang="en">Survive alone on a Mars base</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">탈출 어드벤처</span><span class="en" lang="en">Escape adventure</span></span><span><span class="ko" lang="ko">SF 생존</span><span class="en" lang="en">Sci-fi survival</span></span><span><span class="ko" lang="ko">1인칭</span><span class="en" lang="en">First person</span></span></div>
+      <a class="cta" href="#g-mars"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#ffd447" data-img="../images/fireworks-feature.webp" data-icon="../images/fireworks-icon-s.webp" data-en="Fireworks Idle" style="--c:#ffd447">
+      <img class="still" src="../images/fireworks-feature.webp" alt="폭죽 키우기 스토어 배너" loading="lazy">
+      <p class="no"><b>10</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">폭죽 키우기</span><span class="en" lang="en">Fireworks Idle</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Fireworks Idle</span><span class="en" lang="en">폭죽 키우기</span></p>
+      <p class="tagline"><span class="ko" lang="ko">나만의 폭죽을 만들어 쏘아 올리기</span><span class="en" lang="en">Design and launch your own fireworks</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">방치형</span><span class="en" lang="en">Idle</span></span><span><span class="ko" lang="ko">불꽃놀이</span><span class="en" lang="en">Fireworks</span></span><span><span class="ko" lang="ko">픽셀</span><span class="en" lang="en">Pixel art</span></span></div>
+      <a class="cta" href="#g-fireworks"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <article class="scene" data-color="#4f8dff" data-img="../images/fantasy-arena-card.webp" data-icon="../images/fantasy-arena-icon-s.webp" data-en="Fantasy Arena" style="--c:#4f8dff">
+      <img class="still" src="../images/fantasy-arena-card.webp" alt="권총을 든 해적 선장 일러스트" loading="lazy">
+      <p class="no"><b>11</b><i>/ 11</i></p>
+      <h2><span class="ko" lang="ko">판타지 아레나</span><span class="en" lang="en">Fantasy Arena</span></h2>
+      <p class="sub"><span class="ko" lang="ko">Fantasy Arena</span><span class="en" lang="en">판타지 아레나</span></p>
+      <p class="tagline"><span class="ko" lang="ko">레버를 당겨 동료를 부르는 해적 RPG</span><span class="en" lang="en">A pirate RPG where a lever calls your crew</span></p>
+      <div class="tags"><span><span class="ko" lang="ko">수집형 RPG</span><span class="en" lang="en">Collection RPG</span></span><span><span class="ko" lang="ko">자동 전투</span><span class="en" lang="en">Auto battle</span></span><span><span class="ko" lang="ko">해적 모험</span><span class="en" lang="en">Pirate adventure</span></span></div>
+      <a class="cta" href="#g-fantasy-arena"><span class="ko" lang="ko">게임 소개</span><span class="en" lang="en">View game</span><span aria-hidden="true">→</span></a>
+    </article>
+    <nav class="rail" id="rail" aria-label="장면 이동 · Scenes"><button type="button" style="--c:#f2a24a" aria-label="1. 먹물 탐정의 숨은그림찾기 · Mukmul the Black Cat: Hidden Objects"><i>01</i></button><button type="button" style="--c:#ff8f5a" aria-label="2. 먹물 탐정의 베이커리 클리커 · Bakery Clicker"><i>02</i></button><button type="button" style="--c:#6cc36a" aria-label="3. 투석기 키우기 · Catapult Idle: Siege"><i>03</i></button><button type="button" style="--c:#f0b03c" aria-label="4. 드론 스톰 디펜스 · Drone Storm Defense"><i>04</i></button><button type="button" style="--c:#f3a58a" aria-label="5. 은빛 항로 · The Silver Route"><i>05</i></button><button type="button" style="--c:#ffb347" aria-label="6. 먹물 사천성 · Mukmul Match"><i>06</i></button><button type="button" style="--c:#a56bff" aria-label="7. 스톰 애로우 · Storm Arrow"><i>07</i></button><button type="button" style="--c:#3fd0e0" aria-label="8. 드론 키우기 · The Age of Drone Ops"><i>08</i></button><button type="button" style="--c:#ff5a36" aria-label="9. 화성 탈출기 · Mars Escape"><i>09</i></button><button type="button" style="--c:#ffd447" aria-label="10. 폭죽 키우기 · Fireworks Idle"><i>10</i></button><button type="button" style="--c:#4f8dff" aria-label="11. 판타지 아레나 · Fantasy Arena"><i>11</i></button></nav>
+    <a class="jump" href="#games"><span class="ko" lang="ko">게임 목록</span><span class="en" lang="en">All games</span><span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<main class="rest">
+<section class="sec" id="games">
+  <div class="sechead">
+    <div><h2 class="title"><span class="ko" lang="ko">게임</span><span class="en" lang="en">Games</span></h2><p class="lead"><span class="ko" lang="ko">지금 만들고 있는 게임들이에요.</span><span class="en" lang="en">The games we are making now.</span></p></div>
+    <div class="filter" id="filter" role="group" aria-label="장르 · Genre"><button type="button" data-cat="all" class="on" aria-pressed="true"><span class="ko" lang="ko">전체</span><span class="en" lang="en">All</span><i>11</i></button><button type="button" data-cat="puzzle" aria-pressed="false"><span class="ko" lang="ko">퍼즐·추리</span><span class="en" lang="en">Puzzle</span><i>2</i></button><button type="button" data-cat="idle" aria-pressed="false"><span class="ko" lang="ko">방치·육성</span><span class="en" lang="en">Idle</span><i>4</i></button><button type="button" data-cat="defense" aria-pressed="false"><span class="ko" lang="ko">디펜스·액션</span><span class="en" lang="en">Defense</span><i>2</i></button><button type="button" data-cat="adventure" aria-pressed="false"><span class="ko" lang="ko">모험·RPG</span><span class="en" lang="en">Adventure</span><i>3</i></button></div>
+  </div>
+  <div class="games">
+    <article class="game" id="g-bakery" data-cat="idle" style="--c:#ff8f5a">
+      <div class="pic"><img src="../images/bakery-card.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/inky-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">먹물 탐정의 베이커리 클리커</span><span class="en" lang="en">Bakery Clicker</span><small><span class="ko" lang="ko">Bakery Clicker</span><span class="en" lang="en">먹물 탐정의 베이커리 클리커</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">방치형</span><span class="en" lang="en">Idle</span></span><span><span class="ko" lang="ko">클리커</span><span class="en" lang="en">Clicker</span></span><span><span class="ko" lang="ko">육성 시뮬레이션</span><span class="en" lang="en">Tycoon</span></span><span><span class="ko" lang="ko">베이킹</span><span class="en" lang="en">Baking</span></span></div>
+        <p><span class="ko" lang="ko">검은 고양이 셰프 먹물과 함께 작은 빵집을 키워 보세요. 반죽을 두드려 코인을 모으고, 오븐과 직원을 늘려 4개의 지점을 완성합니다.</span><span class="en" lang="en">Grow a little bakery with Mukmul, the black cat chef. Tap the dough to earn coins, add ovens and staff, and complete all four branches.</span></p>
+        <div class="links"><a href="../inky-bakery/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../inky-bakery/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-cat" data-cat="puzzle" style="--c:#f2a24a">
+      <div class="pic"><img src="../images/cat-feature.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/cat-icon.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">먹물 탐정의 숨은그림찾기</span><span class="en" lang="en">Mukmul the Black Cat: Hidden Objects</span><small><span class="ko" lang="ko">Mukmul the Black Cat: Hidden Objects</span><span class="en" lang="en">먹물 탐정의 숨은그림찾기</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">숨은 그림 찾기</span><span class="en" lang="en">Hidden objects</span></span><span><span class="ko" lang="ko">추리</span><span class="en" lang="en">Mystery</span></span><span><span class="ko" lang="ko">모험</span><span class="en" lang="en">Adventure</span></span><span><span class="ko" lang="ko">동화</span><span class="en" lang="en">Storybook</span></span></div>
+        <p><span class="ko" lang="ko">검은 고양이 먹물 탐정과 먹보 조수 보리가 동물 마을의 수상한 사건을 쫓아요. 아름다운 그림 속에 숨은 단서를 찾으며 4개의 챕터, 48개의 에피소드, 240개의 스테이지를 풀어 가는 숨은그림찾기 추리 게임. 광고가 포함되어 있어요.</span><span class="en" lang="en">Detective Mukmul the black cat and his hungry assistant Bori chase strange cases in an animal village. Find clues hidden in beautiful scenes across 4 chapters, 48 episodes and 240 stages. Contains ads.</span></p>
+        <div class="links"><a href="../cat-detective/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../cat-detective/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-catapult" data-cat="idle" style="--c:#6cc36a">
+      <div class="pic"><img src="../images/catapult-card.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/catapult-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">투석기 키우기</span><span class="en" lang="en">Catapult Idle: Siege</span><small><span class="ko" lang="ko">Catapult Idle: Siege</span><span class="en" lang="en">투석기 키우기</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">투석기 공성전</span><span class="en" lang="en">Siege</span></span><span><span class="ko" lang="ko">복셀</span><span class="en" lang="en">Voxel</span></span><span><span class="ko" lang="ko">방치형</span><span class="en" lang="en">Idle</span></span></div>
+        <p><span class="ko" lang="ko">투석기를 쏘아 요새와 적 투석기를 무너뜨리는 복셀 공성 게임. 땅을 파고 성벽을 부수고, 화염·독·냉기·번개 탄으로 300개 스테이지를 공략하세요.</span><span class="en" lang="en">A voxel siege game where you fire a catapult to bring down forts and enemy catapults. Dig the ground, smash walls, and clear 300 stages with fire, poison, frost and lightning shots.</span></p>
+        <div class="links"><a href="../catapult-idle/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../catapult-idle/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-drone-storm" data-cat="defense" style="--c:#f0b03c">
+      <div class="pic"><img src="../images/drone-card.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/drone-storm-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">드론 스톰 디펜스</span><span class="en" lang="en">Drone Storm Defense</span><small><span class="ko" lang="ko">Drone Storm Defense</span><span class="en" lang="en">드론 스톰 디펜스</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">타워 디펜스</span><span class="en" lang="en">Tower defense</span></span><span><span class="ko" lang="ko">전략</span><span class="en" lang="en">Strategy</span></span><span><span class="ko" lang="ko">SF</span><span class="en" lang="en">Sci-fi</span></span></div>
+        <p><span class="ko" lang="ko">몰려오는 적을 포탑과 드론으로 막아 내는 세로형 디펜스 게임. 포탑 트리를 키우고 영웅과 장비를 모아 스테이지를 공략하세요.</span><span class="en" lang="en">A portrait defense game where turrets and drones hold back waves of enemies. Grow your turret tree and collect heroes and gear to clear the stages.</span></p>
+        <div class="links"><a href="../drone-storm-defense/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../drone-storm-defense/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-silver-route" data-cat="adventure" style="--c:#f3a58a">
+      <div class="pic"><img src="../images/silver-route-feature.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/silver-route-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">은빛 항로</span><span class="en" lang="en">The Silver Route</span><small><span class="ko" lang="ko">The Silver Route</span><span class="en" lang="en">은빛 항로</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">무역</span><span class="en" lang="en">Trading</span></span><span><span class="ko" lang="ko">항해</span><span class="en" lang="en">Sailing</span></span><span><span class="ko" lang="ko">퍼즐 해전</span><span class="en" lang="en">Puzzle battles</span></span><span><span class="ko" lang="ko">육성</span><span class="en" lang="en">Growth</span></span></div>
+        <p><span class="ko" lang="ko">항구에서 시세를 살펴 짐을 싣고 바다를 건너는 대항해 무역 게임. 해적을 만나면 퍼즐 해전으로 맞서고, 상인·해적·왕실 함대·탐험가·밀수업자 중 원하는 길로 선장을 키워 보세요.</span><span class="en" lang="en">An age-of-sail trading game: check prices in port, load cargo and cross the sea. Fight pirates in puzzle battles and raise your captain as a merchant, pirate, royal officer, explorer or smuggler.</span></p>
+        <div class="links"><a href="../silver-route/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../silver-route/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-match" data-cat="puzzle" style="--c:#ffb347">
+      <div class="pic"><img src="../images/match-card.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/match-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">먹물 사천성</span><span class="en" lang="en">Mukmul Match</span><small><span class="ko" lang="ko">Mukmul Match</span><span class="en" lang="en">먹물 사천성</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">사천성</span><span class="en" lang="en">Tile matching</span></span><span><span class="ko" lang="ko">퍼즐</span><span class="en" lang="en">Puzzle</span></span><span><span class="ko" lang="ko">힐링</span><span class="en" lang="en">Cozy</span></span><span><span class="ko" lang="ko">숨은 그림 찾기</span><span class="en" lang="en">Hidden objects</span></span></div>
+        <p><span class="ko" lang="ko">먹물 탐정 마을의 이웃들을 짝지어 이어 주는 힐링 사천성. 판을 클리어할 때마다 사건 장면 속 숨은 물건을 찾아 이야기를 완성합니다.</span><span class="en" lang="en">A cozy tile-matching game that pairs up the neighbors of Detective Mukmul's village. Each cleared board lets you find a hidden object and complete the story.</span></p>
+        <div class="links"><a href="../mukmul-match/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../mukmul-match/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-storm-arrow" data-cat="defense" style="--c:#a56bff">
+      <div class="pic"><img src="../images/storm-arrow-feature.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/storm-arrow-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">스톰 애로우</span><span class="en" lang="en">Storm Arrow</span><small><span class="ko" lang="ko">Storm Arrow</span><span class="en" lang="en">스톰 애로우</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">디펜스</span><span class="en" lang="en">Defense</span></span><span><span class="ko" lang="ko">액션</span><span class="en" lang="en">Action</span></span><span><span class="ko" lang="ko">픽셀</span><span class="en" lang="en">Pixel art</span></span></div>
+        <p><span class="ko" lang="ko">영웅의 활을 직접 조준해 성벽으로 몰려오는 적을 막아 내는 픽셀 디펜스 게임. 강화를 골라 무기와 보조 무기, 함정을 키우고 챕터와 무한 모드에 도전하세요.</span><span class="en" lang="en">A pixel defense game where you aim the hero's bow yourself to stop enemies rushing the wall. Pick upgrades for weapons, sub-weapons and traps, then take on chapters and endless mode.</span></p>
+        <div class="links"><a href="../storm-arrow/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../storm-arrow/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-drone-idle" data-cat="idle" style="--c:#3fd0e0">
+      <div class="pic"><img src="../images/drone-idle-feature.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/drone-idle-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">드론 키우기</span><span class="en" lang="en">The Age of Drone Ops</span><small><span class="ko" lang="ko">The Age of Drone Ops</span><span class="en" lang="en">드론 키우기</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">방치형</span><span class="en" lang="en">Idle</span></span><span><span class="ko" lang="ko">육성</span><span class="en" lang="en">Growth</span></span><span><span class="ko" lang="ko">픽셀</span><span class="en" lang="en">Pixel art</span></span><span><span class="ko" lang="ko">드론</span><span class="en" lang="en">Drones</span></span></div>
+        <p><span class="ko" lang="ko">작은 배송 드론에서 시작해 세계 곳곳의 도시로 임무를 넓혀 가는 픽셀 드론 육성 게임. 부품과 무기를 연구하고 드론을 조립해 더 어려운 작전에 나서 보세요.</span><span class="en" lang="en">A pixel drone game that starts with a small delivery drone and expands to missions in cities around the world. Research parts and weapons and build drones for tougher operations.</span></p>
+        <div class="links"><a href="../drone-idle/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../drone-idle/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-mars" data-cat="adventure" style="--c:#ff5a36">
+      <div class="pic"><img src="../images/mars-feature.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/mars-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">화성 탈출기</span><span class="en" lang="en">Mars Escape</span><small><span class="ko" lang="ko">Mars Escape</span><span class="en" lang="en">화성 탈출기</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">탈출 어드벤처</span><span class="en" lang="en">Escape adventure</span></span><span><span class="ko" lang="ko">SF 생존</span><span class="en" lang="en">Sci-fi survival</span></span><span><span class="ko" lang="ko">1인칭</span><span class="en" lang="en">First person</span></span></div>
+        <p><span class="ko" lang="ko">모래폭풍 사고 뒤 화성 기지 '마르스 7'에 홀로 남은 정비 엔지니어가 되어 보세요. 산소와 전력이 줄어드는 기지를 수리하고, 상승선을 발사해 화성을 탈출하는 1인칭 생존 어드벤처.</span><span class="en" lang="en">You are the maintenance engineer left alone at Mars base 'Mars 7' after a dust storm. Repair a base that is running out of oxygen and power, then launch the ascent vehicle in this first-person survival adventure.</span></p>
+        <div class="links"><a href="../mars-escape/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../mars-escape/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-fireworks" data-cat="idle" style="--c:#ffd447">
+      <div class="pic"><img src="../images/fireworks-feature.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/fireworks-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">폭죽 키우기</span><span class="en" lang="en">Fireworks Idle</span><small><span class="ko" lang="ko">Fireworks Idle</span><span class="en" lang="en">폭죽 키우기</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">방치형</span><span class="en" lang="en">Idle</span></span><span><span class="ko" lang="ko">불꽃놀이</span><span class="en" lang="en">Fireworks</span></span><span><span class="ko" lang="ko">픽셀</span><span class="en" lang="en">Pixel art</span></span></div>
+        <p><span class="ko" lang="ko">셸과 별, 터짐 패턴을 조합해 나만의 폭죽을 만들고 밤하늘에 쏘아 올리는 방치형 게임. 공연을 키우고 불꽃 대회에서 심사위원의 마음을 사로잡아 보세요.</span><span class="en" lang="en">An idle game where you combine shells, stars and burst patterns to design your own fireworks and launch them into the night sky. Grow your show and win over the judges at contests.</span></p>
+        <div class="links"><a href="../fireworks-idle/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../fireworks-idle/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+    <article class="game" id="g-fantasy-arena" data-cat="adventure" style="--c:#4f8dff">
+      <div class="pic"><img src="../images/fantasy-arena-card.webp" alt="" loading="lazy"></div>
+      <div class="txt">
+        <h3><img class="gi" src="../images/fantasy-arena-icon-s.webp" alt="" width="48" height="48" loading="lazy"><span><span class="ko" lang="ko">판타지 아레나</span><span class="en" lang="en">Fantasy Arena</span><small><span class="ko" lang="ko">Fantasy Arena</span><span class="en" lang="en">판타지 아레나</span></small></span></h3>
+        <div class="tags"><span><span class="ko" lang="ko">수집형 RPG</span><span class="en" lang="en">Collection RPG</span></span><span><span class="ko" lang="ko">자동 전투</span><span class="en" lang="en">Auto battle</span></span><span><span class="ko" lang="ko">해적 모험</span><span class="en" lang="en">Pirate adventure</span></span></div>
+        <p><span class="ko" lang="ko">보물선을 찾아 떠난 해적 선장의 항해. 선박 텔레그래프 레버를 당겨 카드를 뽑고, 항해 중 만난 동료들을 전장에 세우는 자동 전투 수집형 RPG.</span><span class="en" lang="en">The voyage of a pirate captain in search of a treasure ship. Pull the ship's telegraph lever to draw cards and send the companions you meet into auto battles.</span></p>
+        <div class="links"><a href="../fantasy-arena/privacy.html"><span class="ko" lang="ko">개인정보처리방침</span><span class="en" lang="en">Privacy Policy</span></a><a href="../fantasy-arena/delete-data.html"><span class="ko" lang="ko">계정·데이터 삭제</span><span class="en" lang="en">Delete data</span></a></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="about" id="about"><div class="in">
+  <h2 class="title"><span class="ko" lang="ko">스튜디오 소개</span><span class="en" lang="en">About the studio</span></h2>
+  <p class="lead"><span class="ko" lang="ko">strophicgames는 누구나 쉽게 시작하고, 잠깐만 해도 즐거운 게임을 목표로 해요.</span><span class="en" lang="en">strophicgames aims for games anyone can start easily and enjoy even in a few minutes.</span></p>
+  <div class="cols">
+    <div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .9-1.9 2-1.9h2.2A3.8 3.8 0 0 0 21 10.800C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7.3" r="1.2"/><circle cx="14.5" cy="7.3" r="1.2"/><circle cx="17" cy="10.8" r="1.2"/></svg></span><h3><span class="ko" lang="ko">아기자기한 그림</span><span class="en" lang="en">Charming art</span></h3><p><span class="ko" lang="ko">수채화처럼 부드러운 먹물 탐정의 이야기부터 픽셀 도트의 중독성 있는 재미, 전략이 필요한 SF 세계까지 담아요.</span><span class="en" lang="en">From the soft, watercolor-like stories of Detective Mukmul to addictive pixel art and strategic sci-fi worlds.</span></p></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.500h3"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="13.5" r=".9"/></svg></span><h3><span class="ko" lang="ko">짬짬이 즐기는 재미</span><span class="en" lang="en">Fun in short breaks</span></h3><p><span class="ko" lang="ko">복잡한 설명 없이 바로 시작하고, 잠깐만 해도 성장이 느껴지는 게임을 만들어요.</span><span class="en" lang="en">Games you can start without long explanations and feel progress in even after a short session.</span></p></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></span><h3><span class="ko" lang="ko">귀 기울이는 개발</span><span class="en" lang="en">We listen</span></h3><p><span class="ko" lang="ko">플레이해 주신 분들의 의견을 읽고 더 재미있는 게임으로 다듬어 갈게요.</span><span class="en" lang="en">We read what players tell us and keep polishing the games.</span></p></div>
+  </div>
+</div></section>
+<section class="contact" id="contact"><div class="in">
+  <div><h2 class="title"><span class="ko" lang="ko">문의</span><span class="en" lang="en">Contact</span></h2><p><span class="ko" lang="ko">게임에 대한 의견, 오류 제보, 제휴 문의 모두 환영이에요.</span><span class="en" lang="en">Feedback, bug reports and business inquiries are all welcome.</span></p></div>
+  <a class="btn" href="mailto:strophicgames@gmail.com">strophicgames@gmail.com</a>
+</div></section>
+<footer class="site"><span>© strophicgames</span><nav><a href="#games"><span class="ko" lang="ko">게임</span><span class="en" lang="en">Games</span></a><a href="#about"><span class="ko" lang="ko">소개</span><span class="en" lang="en">About</span></a><a href="mailto:strophicgames@gmail.com"><span class="ko" lang="ko">문의</span><span class="en" lang="en">Contact</span></a></nav></footer>
+</main>
+<script src="immersive.js"></script>
+</body>
+</html>
