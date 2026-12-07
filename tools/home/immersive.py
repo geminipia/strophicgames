@@ -1,13 +1,48 @@
 #!/usr/bin/env python3
 """몰입형(3D 스크롤) 시안 페이지 생성.  Usage: python3 tools/home/immersive.py preview
    게임 목록과 문구는 build.py 의 것을 그대로 쓴다."""
-import os, sys
+import os, sys, json, html
 sys.path.insert(0, os.path.dirname(__file__))
 from build import G, ORDER, CATS, ICON, EMAIL, T
 
 ACCENT = {"cat": "#f2a24a", "bakery": "#ff8f5a", "catapult": "#6cc36a", "drone-storm": "#f0b03c", "silver-route": "#f3a58a", "match": "#ffb347",
           "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff"}
 P = "../"
+ASSETS = json.load(open(os.path.join(os.path.dirname(__file__), "scene_assets.json"), encoding="utf-8"))
+PIX = {"storm-arrow", "drone-idle", "fireworks", "catapult"}        # 도트 그림은 또렷하게 확대
+DROP = {"silver-route-s2", "bakery-main"}                            # 쓰지 않는 그림
+MAIN = {"bakery": "bakery-s2"}                                       # 대표 캐릭터를 따로 지정
+OPAQUE = {"fireworks-s3", "fireworks-s4", "fireworks-s5", "fireworks-s6"}   # 배경이 있는 그림은 판으로 보여 준다
+SLOTS = [(2.6, -1.3, 1.3, 1.4), (-1.6, 1.6, -0.7, 1.2), (2.0, 1.7, -2.4, 1.3), (-3.3, -1.5, 1.7, 1.1), (4.2, 1.2, -0.9, 1.05), (-0.8, -1.9, 1.0, 0.9), (-4.4, 1.3, -3.0, 1.15)]
+
+
+def layers(gid):
+    """장면에 놓을 물체 목록: 게임 화면(판)과 캐릭터·스프라이트를 깊이가 다른 자리에 배치한다."""
+    a = ASSETS[gid]
+    src = lambda n: f"{P}images/scene/{n}.webp"
+    out = []
+    sprites = [x for x in a["sprites"] if x[0] not in DROP]
+    main = a["main"] if a["main"] and a["main"][0] not in DROP else None
+    if gid in MAIN:
+        k = next(i for i, x in enumerate(sprites) if x[0] == MAIN[gid]); main = sprites.pop(k)
+    screens = list(a["screens"])
+    def plate(x, y, z, h, ry, s):
+        land = s[1] > s[2]
+        out.append({"t": "plate", "src": src(s[0]), "a": round(s[1] / s[2], 3), "x": x, "y": y, "z": z, "h": round(h * (0.62 if land else 1), 2), "ry": ry})
+    if main:
+        asp = main[1] / main[2]
+        out.append({"t": "spr", "src": src(main[0]), "a": round(asp, 3), "x": 0.4, "y": -0.15, "z": 0, "h": round(min(4.3, 4.6 / asp), 2), "pix": gid in PIX})
+        spots = [(-2.9, 0.15, -1.9, 3.9, 0.3), (3.5, 0.25, -3.3, 3.4, -0.32)]
+    else:
+        spots = [(0.3, 0.0, 0, 4.4, -0.12), (-3.0, 0.3, -2.3, 3.7, 0.32), (3.4, -0.2, -3.5, 3.3, -0.3)]
+    for s, sp in zip(screens, spots):
+        plate(*sp, s)
+    for s, (x, y, z, h) in zip(sprites, SLOTS):
+        if s[0] in OPAQUE:
+            out.append({"t": "plate", "src": src(s[0]), "a": round(s[1] / s[2], 3), "x": x, "y": y, "z": z, "h": h, "ry": -0.15 if x > 0 else 0.15})
+        else:
+            out.append({"t": "spr", "src": src(s[0]), "a": round(s[1] / s[2], 3), "x": x, "y": y, "z": z, "h": h, "pix": gid in PIX})
+    return html.escape(json.dumps(out, separators=(",", ":")), quote=True)
 
 
 def page():
@@ -21,7 +56,7 @@ def page():
         en_attr = f' data-img-en="{P}images/{en_img}.webp"' if en_img else ""
         ic_attr = f' data-icon="{P}images/{g[4]}.webp"' if g[4] else ""
         tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*g[7]))
-        scenes += f'''    <article class="scene" data-color="{ACCENT[i]}" data-img="{P}images/{ko_img}.webp"{en_attr}{ic_attr} data-en="{g[3]}" style="--c:{ACCENT[i]}">
+        scenes += f'''    <article class="scene" data-color="{ACCENT[i]}" data-img="{P}images/{ko_img}.webp"{en_attr}{ic_attr} data-en="{g[3]}" data-layers="{layers(i)}" style="--c:{ACCENT[i]}">
       <img class="still" src="{P}images/{ko_img}.webp" alt="{ako}" loading="lazy">
       <p class="no"><b>{k + 1:02d}</b><i>/ {n:02d}</i></p>
       <h2>{T(g[2], g[3])}</h2>
