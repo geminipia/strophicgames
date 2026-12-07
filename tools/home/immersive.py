@@ -9,8 +9,8 @@ ACCENT = {"cat": "#f2a24a", "bakery": "#ff8f5a", "catapult": "#6cc36a", "drone-s
           "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff"}
 P = "../"
 ASSETS = json.load(open(os.path.join(os.path.dirname(__file__), "scene_assets.json"), encoding="utf-8"))
-PIX = {"storm-arrow", "drone-idle", "fireworks", "catapult"}        # 도트 그림은 또렷하게 확대
-DROP = {"silver-route-s2", "bakery-main"}                            # 쓰지 않는 그림
+PIX = {"storm-arrow", "drone-idle", "fireworks", "catapult", "mars", "silver-route", "fantasy-arena"}        # 도트 그림은 또렷하게 확대
+DROP = {"bakery-main"}                            # 쓰지 않는 그림
 MAIN = {"bakery": "bakery-s2"}                                       # 대표 캐릭터를 따로 지정
 OPAQUE = {"fireworks-s3", "fireworks-s4", "fireworks-s5", "fireworks-s6"}   # 배경이 있는 그림은 판으로 보여 준다
 SLOTS = [(2.6, -1.3, 1.3, 1.4), (-1.6, 1.6, -0.7, 1.2), (2.0, 1.7, -2.4, 1.3), (-3.3, -1.5, 1.7, 1.1), (4.2, 1.2, -0.9, 1.05), (-0.8, -1.9, 1.0, 0.9), (-4.4, 1.3, -3.0, 1.15)]

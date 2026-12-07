@@ -158,8 +158,8 @@
   "sprites": [
    [
     "drone-storm-s1",
-    480,
-    479
+    383,
+    480
    ],
    [
     "drone-storm-s2",
@@ -183,8 +183,8 @@
    ],
    [
     "drone-storm-s6",
-    480,
-    427
+    320,
+    297
    ]
   ]
  },
@@ -192,8 +192,8 @@
   "screens": [
    [
     "silver-route-screen1",
-    540,
-    960
+    640,
+    700
    ],
    [
     "silver-route-screen2",
@@ -203,39 +203,39 @@
   ],
   "main": [
    "silver-route-main",
-   292,
-   760
+   410,
+   378
   ],
   "sprites": [
    [
     "silver-route-s1",
-    480,
-    300
+    456,
+    308
    ],
    [
     "silver-route-s2",
-    480,
-    234
+    364,
+    244
    ],
    [
     "silver-route-s3",
-    320,
-    350
+    412,
+    314
    ],
    [
     "silver-route-s4",
-    320,
-    319
+    446,
+    380
    ],
    [
     "silver-route-s5",
-    448,
-    448
+    412,
+    306
    ],
    [
     "silver-route-s6",
-    448,
-    456
+    300,
+    410
    ]
   ]
  },
@@ -385,12 +385,12 @@
    [
     "mars-screen2",
     960,
-    540
+    541
    ],
    [
     "mars-screen3",
     960,
-    540
+    480
    ]
   ],
   "main": null,
@@ -402,17 +402,32 @@
    ],
    [
     "mars-s2",
+    400,
+    394
+   ],
+   [
+    "mars-s3",
     384,
     356
    ],
    [
-    "mars-s3",
-    450,
+    "mars-s4",
+    400,
+    388
+   ],
+   [
+    "mars-s5",
+    438,
     480
    ],
    [
-    "mars-s4",
-    465,
+    "mars-s6",
+    400,
+    396
+   ],
+   [
+    "mars-s7",
+    456,
     480
    ]
   ]
@@ -465,37 +480,53 @@
   ]
  },
  "fantasy-arena": {
-  "screens": [],
+  "screens": [
+   [
+    "fantasy-arena-screen1",
+    960,
+    440
+   ]
+  ],
   "main": [
    "fantasy-arena-main",
-   453,
-   760
+   420,
+   420
   ],
   "sprites": [
    [
     "fantasy-arena-s1",
-    231,
-    480
+    406,
+    350
    ],
    [
     "fantasy-arena-s2",
-    322,
-    480
+    384,
+    432
    ],
    [
     "fantasy-arena-s3",
-    322,
-    480
+    420,
+    360
    ],
    [
     "fantasy-arena-s4",
-    294,
-    480
+    408,
+    425
    ],
    [
     "fantasy-arena-s5",
-    480,
-    245
+    453,
+    294
+   ],
+   [
+    "fantasy-arena-s6",
+    416,
+    400
+   ],
+   [
+    "fantasy-arena-s7",
+    420,
+    322
    ]
   ]
  }
