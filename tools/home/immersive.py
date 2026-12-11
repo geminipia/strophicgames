@@ -19,12 +19,6 @@ EXTRA = [
  ("runner", "런 아이들", "Run Idle", "idle", (["라이딩", "복셀", "힐링"], ["Riding", "Voxel", "Relaxing"]),
   ("퇴근길 도심부터 새벽 해안까지, 복셀로 그린 밤거리를 혼자 달리는 바이크 라이딩 게임.", "Ride alone through voxel night streets, from the downtown commute to the coast at dawn."),
   ("밤거리를 달리는 솔로 바이크 라이딩", "Solo night rides on a voxel bike"), "#35d0c0"),
- ("simdefense", "심디펜스", "SimDefense", "defense", (["타워 디펜스", "전략", "SF"], ["Tower defense", "Strategy", "Sci-fi"]),
-  ("기관총과 대포부터 레일건, 궤도 포격까지. 몰려오는 물량을 막아 내는 탑다운 타워 디펜스.", "From machine guns and cannons to railguns and orbital strikes: a top-down tower defense against massive waves."),
-  ("몰려오는 물량을 막는 타워 디펜스", "Tower defense against massive waves"), "#7bd04a"),
- ("prime", "프라임 온라인", "Prime Online", "defense", (["SF 방어전", "전략", "영토 점령"], ["Sci-fi defense", "Strategy", "Territory"]),
-  ("영웅을 직접 움직이며 육각 칸에 포탑과 채굴기를 세우고, 거점을 점령해 영토를 넓혀 가는 SF 방어전.", "Move your hero, build turrets and miners on hex tiles and capture bases to expand your territory in this sci-fi defense game."),
-  ("영웅과 함께 영토를 넓히는 SF 방어전", "Expand your territory with a hero"), "#4aa8ff"),
 ]
 LAST = "fantasy-arena"   # 개발 중인 판타지 아레나는 항상 맨 뒤
 ASSETS = json.load(open(os.path.join(os.path.dirname(__file__), "scene_assets.json"), encoding="utf-8"))

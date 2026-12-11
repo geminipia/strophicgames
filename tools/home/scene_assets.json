@@ -623,37 +623,5 @@
   ],
   "main": null,
   "sprites": []
- },
- "simdefense": {
-  "screens": [
-   [
-    "simdefense-screen1",
-    540,
-    1169
-   ],
-   [
-    "simdefense-screen2",
-    540,
-    1169
-   ]
-  ],
-  "main": null,
-  "sprites": []
- },
- "prime": {
-  "screens": [
-   [
-    "prime-screen1",
-    540,
-    1169
-   ],
-   [
-    "prime-screen2",
-    540,
-    1169
-   ]
-  ],
-  "main": null,
-  "sprites": []
  }
 }
