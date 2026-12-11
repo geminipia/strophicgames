@@ -8,8 +8,27 @@ from build import G, ORDER, CATS, ICON, EMAIL, T
 ACCENT = {"cat": "#f2a24a", "bakery": "#ff8f5a", "catapult": "#6cc36a", "drone-storm": "#f0b03c", "silver-route": "#f3a58a", "match": "#ffb347",
           "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff"}
 P = "../"
+# 메인 페이지에는 아직 없고 시안에만 넣는 새 게임: (id, 한글, 영문, 장르, 태그, 소개, 한 줄 소개, 대표 색)
+EXTRA = [
+ ("hamdoku", "냥도쿠", "Nyangdoku", "puzzle", (["스도쿠", "퍼즐", "고양이"], ["Sudoku", "Puzzle", "Cats"]),
+  ("고양이들과 함께 푸는 숫자 스도쿠. 방을 하나씩 풀어 가며 냥냥 하우스를 꾸며 보세요.", "Number sudoku with a house full of cats. Clear rooms one by one and decorate the cat house."),
+  ("고양이와 함께 푸는 숫자 스도쿠", "Sudoku with a house full of cats"), "#ff8fb8"),
+ ("gears", "기어즈", "Gears", "puzzle", (["메카 대전", "퍼즐", "픽셀"], ["Mecha duel", "Puzzle", "Pixel art"]),
+  ("바람과 거리, 지형을 읽고 변수를 조율해 마지막 한 발로 승부하는 픽셀 메카 대전 퍼즐.", "A pixel mecha duel puzzle: read the wind, range and terrain, tune the variables and settle it with one last shot."),
+  ("한 발로 끝내는 메카 대전 퍼즐", "A mecha duel decided by one shot"), "#ffb23e"),
+ ("runner", "런 아이들", "Run Idle", "idle", (["라이딩", "복셀", "힐링"], ["Riding", "Voxel", "Relaxing"]),
+  ("퇴근길 도심부터 새벽 해안까지, 복셀로 그린 밤거리를 혼자 달리는 바이크 라이딩 게임.", "Ride alone through voxel night streets, from the downtown commute to the coast at dawn."),
+  ("밤거리를 달리는 솔로 바이크 라이딩", "Solo night rides on a voxel bike"), "#35d0c0"),
+ ("simdefense", "심디펜스", "SimDefense", "defense", (["타워 디펜스", "전략", "SF"], ["Tower defense", "Strategy", "Sci-fi"]),
+  ("기관총과 대포부터 레일건, 궤도 포격까지. 몰려오는 물량을 막아 내는 탑다운 타워 디펜스.", "From machine guns and cannons to railguns and orbital strikes: a top-down tower defense against massive waves."),
+  ("몰려오는 물량을 막는 타워 디펜스", "Tower defense against massive waves"), "#7bd04a"),
+ ("prime", "프라임 온라인", "Prime Online", "defense", (["SF 방어전", "전략", "영토 점령"], ["Sci-fi defense", "Strategy", "Territory"]),
+  ("영웅을 직접 움직이며 육각 칸에 포탑과 채굴기를 세우고, 거점을 점령해 영토를 넓혀 가는 SF 방어전.", "Move your hero, build turrets and miners on hex tiles and capture bases to expand your territory in this sci-fi defense game."),
+  ("영웅과 함께 영토를 넓히는 SF 방어전", "Expand your territory with a hero"), "#4aa8ff"),
+]
+LAST = "fantasy-arena"   # 개발 중인 판타지 아레나는 항상 맨 뒤
 ASSETS = json.load(open(os.path.join(os.path.dirname(__file__), "scene_assets.json"), encoding="utf-8"))
-PIX = {"storm-arrow", "drone-idle", "fireworks", "catapult", "mars", "silver-route", "fantasy-arena"}        # 도트 그림은 또렷하게 확대
+PIX = {"gears", "storm-arrow", "drone-idle", "fireworks", "catapult", "mars", "silver-route", "fantasy-arena"}        # 도트 그림은 또렷하게 확대
 DROP = {"bakery-main"}                            # 쓰지 않는 그림
 MAIN = {"bakery": "bakery-s2"}                                       # 대표 캐릭터를 따로 지정
 OPAQUE = {"fireworks-s3", "fireworks-s4", "fireworks-s5", "fireworks-s6"}   # 배경이 있는 그림은 판으로 보여 준다
@@ -48,40 +67,52 @@ def layers(gid):
 def page():
     by = {g[0]: g for g in G}
     n = len(ORDER)
-    scenes = rail = ""
-    for k, i in enumerate(ORDER):
+    items = []
+    for i in ORDER:
         g = by[i]
         img, pos, tko, ten, ako, aen = g[9]
-        ko_img, _, en_img = img.partition("|")
-        en_attr = f' data-img-en="{P}images/{en_img}.webp"' if en_img else ""
-        ic_attr = f' data-icon="{P}images/{g[4]}.webp"' if g[4] else ""
-        tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*g[7]))
-        scenes += f'''    <article class="scene" data-color="{ACCENT[i]}" data-img="{P}images/{ko_img}.webp"{en_attr}{ic_attr} data-en="{g[3]}" data-layers="{layers(i)}" style="--c:{ACCENT[i]}">
-      <img class="still" src="{P}images/{ko_img}.webp" alt="{ako}" loading="lazy">
+        items.append({"id": i, "ko": g[2], "en": g[3], "tko": tko, "ten": ten, "tags": g[7], "still": img.partition("|")[0], "alt": ako, "color": ACCENT[i]})
+    extras = [{"id": e[0], "ko": e[1], "en": e[2], "tko": e[6][0], "ten": e[6][1], "tags": e[4], "still": f"scene/{e[0]}-card", "alt": e[1], "color": e[7]} for e in EXTRA]
+    k = next(n for n, x in enumerate(items) if x["id"] == LAST)
+    items[k:k] = extras
+    n = len(items)
+    scenes = rail = ""
+    for k, it in enumerate(items):
+        tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*it["tags"]))
+        scenes += f'''    <article class="scene" data-color="{it["color"]}" data-en="{it["en"]}" data-layers="{layers(it["id"])}" style="--c:{it["color"]}">
+      <img class="still" src="{P}images/{it["still"]}.webp" alt="{it["alt"]}" loading="lazy">
       <p class="no"><b>{k + 1:02d}</b><i>/ {n:02d}</i></p>
-      <h2>{T(g[2], g[3])}</h2>
-      <p class="sub">{T(g[3], g[2])}</p>
-      <p class="tagline">{T(tko, ten)}</p>
+      <h2>{T(it["ko"], it["en"])}</h2>
+      <p class="sub">{T(it["en"], it["ko"])}</p>
+      <p class="tagline">{T(it["tko"], it["ten"])}</p>
       <div class="tags">{tg}</div>
-      <a class="cta" href="#g-{i}">{T("게임 소개", "View game")}<span aria-hidden="true">→</span></a>
+      <a class="cta" href="#g-{it["id"]}">{T("게임 소개", "View game")}<span aria-hidden="true">→</span></a>
     </article>
 '''
-        rail += f'<button type="button" style="--c:{ACCENT[i]}" aria-label="{k + 1}. {g[2]} · {g[3]}"><i>{k + 1:02d}</i></button>'
+        rail += f'<button type="button" style="--c:{it["color"]}" aria-label="{k + 1}. {it["ko"]} · {it["en"]}"><i>{k + 1:02d}</i></button>'
     cards = ""
-    for i, d, ko, en, ic, card, cat, tags, desc, sc in G:
+    rows = [(i, d, ko, en, ic, card, cat, tags, desc, True) for i, d, ko, en, ic, card, cat, tags, desc, sc in G]
+    k = next(n for n, x in enumerate(rows) if x[0] == LAST)
+    rows[k:k] = [(e[0], None, e[1], e[2], None, f"scene/{e[0]}-card", e[3], e[4], e[5], False) for e in EXTRA]
+    for i, d, ko, en, ic, card, cat, tags, desc, pol in rows:
+        color = ACCENT.get(i) or next(e[7] for e in EXTRA if e[0] == i)
+        if pol:
+            links = f'<div class="links"><a href="{P}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{P}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a></div>'
+        else:
+            links = f'<div class="links soon"><span>{T("개발 중", "In development")}</span></div>'
         icon = f'<img class="gi" src="{P}images/{ic}.webp" alt="" width="48" height="48" loading="lazy">' if ic else ""
         tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*tags))
-        cards += f'''    <article class="game" id="g-{i}" data-cat="{cat}" style="--c:{ACCENT[i]}">
+        cards += f'''    <article class="game" id="g-{i}" data-cat="{cat}" style="--c:{color}">
       <div class="pic"><img src="{P}images/{card}.webp" alt="" loading="lazy"></div>
       <div class="txt">
         <h3>{icon}<span>{T(ko, en)}<small>{T(en, ko)}</small></span></h3>
         <div class="tags">{tg}</div>
         <p>{T(desc[0], desc[1])}</p>
-        <div class="links"><a href="{P}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{P}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a></div>
+        {links}
       </div>
     </article>
 '''
-    filt = "".join(f'<button type="button" data-cat="{c}"{" class=\"on\"" if c == "all" else ""} aria-pressed="{"true" if c == "all" else "false"}">{T(k, e)}<i>{len(G) if c == "all" else sum(1 for g in G if g[6] == c)}</i></button>' for c, k, e in CATS)
+    filt = "".join(f'<button type="button" data-cat="{c}"{" class=\"on\"" if c == "all" else ""} aria-pressed="{"true" if c == "all" else "false"}">{T(k, e)}<i>{len(G) + len(EXTRA) if c == "all" else sum(1 for g in G if g[6] == c) + sum(1 for e in EXTRA if e[3] == c)}</i></button>' for c, k, e in CATS)
     return f'''<!doctype html>
 <html lang="ko" data-lang="ko">
 <head>

@@ -529,5 +529,131 @@
     322
    ]
   ]
+ },
+ "hamdoku": {
+  "screens": [
+   [
+    "hamdoku-screen1",
+    540,
+    1169
+   ],
+   [
+    "hamdoku-screen2",
+    540,
+    1169
+   ]
+  ],
+  "main": [
+   "hamdoku-main",
+   272,
+   435
+  ],
+  "sprites": [
+   [
+    "hamdoku-s1",
+    435,
+    284
+   ],
+   [
+    "hamdoku-s2",
+    414,
+    435
+   ],
+   [
+    "hamdoku-s3",
+    305,
+    435
+   ],
+   [
+    "hamdoku-s4",
+    435,
+    420
+   ],
+   [
+    "hamdoku-s5",
+    349,
+    435
+   ],
+   [
+    "hamdoku-s6",
+    313,
+    435
+   ],
+   [
+    "hamdoku-s7",
+    435,
+    395
+   ]
+  ]
+ },
+ "gears": {
+  "screens": [
+   [
+    "gears-screen1",
+    540,
+    1169
+   ]
+  ],
+  "main": null,
+  "sprites": [
+   [
+    "gears-s1",
+    282,
+    390
+   ],
+   [
+    "gears-s2",
+    300,
+    420
+   ]
+  ]
+ },
+ "runner": {
+  "screens": [
+   [
+    "runner-screen1",
+    540,
+    1102
+   ],
+   [
+    "runner-screen2",
+    540,
+    1169
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "simdefense": {
+  "screens": [
+   [
+    "simdefense-screen1",
+    540,
+    1169
+   ],
+   [
+    "simdefense-screen2",
+    540,
+    1169
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "prime": {
+  "screens": [
+   [
+    "prime-screen1",
+    540,
+    1169
+   ],
+   [
+    "prime-screen2",
+    540,
+    1169
+   ]
+  ],
+  "main": null,
+  "sprites": []
  }
 }
