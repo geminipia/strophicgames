@@ -498,7 +498,7 @@ def legacy_root(root):
 
 
 PAY_EFFECTIVE = (2026, 12, 14)
-BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-2956", "sales": "제2021-화성봉담-0002호"}   # 사업자 정보
+BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}   # 사업자 정보
 
 
 def payment_ko():

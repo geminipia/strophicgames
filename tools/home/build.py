@@ -68,7 +68,7 @@ G = [
 # 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
 IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena"}
 # 사업자 정보 (하단 표시)
-BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-2956", "sales": "제2021-화성봉담-0002호"}
+BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}
 ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
 EMAIL = "strophicgames@gmail.com"
 
