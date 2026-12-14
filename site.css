@@ -109,6 +109,7 @@ h2.title{font-weight:700;letter-spacing:-.04em;font-size:clamp(1.9rem,4vw,2.4rem
 .contact .btn{overflow-wrap:anywhere}
 footer.site{max-width:var(--w);margin:0 auto;padding:22px var(--pad) 48px;border-top:1px solid var(--ink);color:var(--sub);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 footer.site a{color:var(--sub)}
+footer.site .biz{flex-basis:100%;margin:6px 0 0;font-size:.82rem;line-height:1.7;overflow-wrap:anywhere}
 footer.site nav{display:flex;flex-wrap:wrap;gap:6px}
 footer.site nav a{padding:10px;text-decoration:none}
 

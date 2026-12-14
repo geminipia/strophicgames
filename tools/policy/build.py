@@ -498,6 +498,7 @@ def legacy_root(root):
 
 
 PAY_EFFECTIVE = (2026, 12, 14)
+BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-2956", "sales": "제2021-화성봉담-0002호"}   # 사업자 정보
 
 
 def payment_ko():
@@ -543,6 +544,8 @@ def payment_ko():
         "<p>이 안내는 게임의 상품 구성이나 법령이 바뀌면 수정될 수 있으며, 수정 시 이 페이지에 최종 수정일과 함께 게시합니다.</p>",
         "<h2>6. 문의</h2>",
         f"<p>결제·환불과 관련한 문의는 아래로 연락해 주세요.<br>{MAIL}</p>",
+        "<h2>7. 사업자 정보</h2>",
+        f'<table><tr><th>상호</th><td>{BIZ["name"]}</td></tr><tr><th>대표자</th><td>{BIZ["owner"]}</td></tr><tr><th>사업자등록번호</th><td>{BIZ["reg"]}</td></tr><tr><th>통신판매업 신고번호</th><td>{BIZ["sales"]}</td></tr><tr><th>이메일</th><td>{MAIL}</td></tr></table>',
     ])
 
 
@@ -589,6 +592,8 @@ def payment_en():
         "<p>This page may be updated when the items on sale or applicable laws change. Updates will be posted here together with the last updated date.</p>",
         "<h2>6. Contact</h2>",
         f"<p>For questions about payments and refunds, please contact:<br>{MAIL}</p>",
+        "<h2>7. Business information</h2>",
+        f'<table><tr><th>Company</th><td>{BIZ["name"]}</td></tr><tr><th>Representative</th><td>{BIZ["owner"]}</td></tr><tr><th>Business registration no.</th><td>{BIZ["reg"]}</td></tr><tr><th>Mail-order business report no.</th><td>{BIZ["sales"]}</td></tr><tr><th>Email</th><td>{MAIL}</td></tr></table>',
     ])
 
 
