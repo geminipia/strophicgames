@@ -65,6 +65,8 @@ G = [
    "The voyage of a pirate captain in search of a treasure ship. Pull the ship's telegraph lever to draw cards and send the companions you meet into auto battles."),
   ("fantasy-arena-card","50% 30%","레버를 당겨 동료를 부르는 해적 RPG","A pirate RPG where a lever calls your crew","권총을 든 해적 선장 일러스트","Illustration of a pirate captain holding a pistol")),
 ]
+# 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
+IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena"}
 ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
 EMAIL = "strophicgames@gmail.com"
 
@@ -93,13 +95,14 @@ def build(prefix):
     for i, d, ko, en, ic, card, cat, tags, desc, sc in G:
         icon = f'<img class="gi" src="{prefix}images/{ic}.webp" alt="" width="48" height="48" loading="lazy">' if ic else ""
         tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*tags))
+        pay = f'<a href="{prefix}payment.html">{T("결제·환불 안내", "Payments &amp; refunds")}</a>' if d in IAP else ""
         cards += f'''    <article class="game" id="g-{i}" data-cat="{cat}">
       <div class="pic"><img src="{prefix}images/{card}.webp" alt="" loading="lazy"></div>
       <div class="txt">
         <h3>{icon}<span>{T(ko, en)}<small>{T(en, ko)}</small></span></h3>
         <div class="tags">{tg}</div>
         <p>{T(desc[0], desc[1])}</p>
-        <div class="links"><a href="{prefix}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{prefix}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a></div>
+        <div class="links"><a href="{prefix}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{prefix}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a>{pay}</div>
       </div>
     </article>
 '''
@@ -173,7 +176,7 @@ def build(prefix):
   <a class="btn main" href="mailto:{EMAIL}">{EMAIL}</a>
 </div></section>
 
-<footer class="site"><span>© strophicgames</span><nav><a href="#games">{T("게임", "Games")}</a><a href="#about">{T("소개", "About")}</a><a href="mailto:{EMAIL}">{T("문의", "Contact")}</a></nav></footer>
+<footer class="site"><span>© strophicgames</span><nav><a href="#games">{T("게임", "Games")}</a><a href="#about">{T("소개", "About")}</a><a href="{prefix}payment.html">{T("결제·환불 안내", "Payments &amp; refunds")}</a><a href="mailto:{EMAIL}">{T("문의", "Contact")}</a></nav></footer>
 <script>
 (function () {{
   var KEY = 'site-lang', root = document.documentElement, btns = document.querySelectorAll('.langs button');

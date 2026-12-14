@@ -17,6 +17,7 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/mars-escape/privacy.html`, `/mars-escape/delete-data.html` | 화성 탈출기 (Mars Escape) |
 | `/fireworks-idle/privacy.html`, `/fireworks-idle/delete-data.html` | 폭죽 키우기 (Fireworks Idle) |
 | `/fantasy-arena/privacy.html`, `/fantasy-arena/delete-data.html` | 판타지 아레나 (Fantasy Arena) |
+| `/payment.html` | 유료 상품 결제·환불 안내 (청약철회 기준, 부정 이용 조치). 인앱결제가 있는 게임 카드와 방침에서 연결 |
 | `/privacy.html` | 예전 주소 유지용(먹물 탐정의 숨은그림찾기 (Mukmul the Black Cat: Hidden Objects) 방침과 같은 내용) |
 
 ## 개인정보처리방침·삭제 안내 (한국어·영어)
