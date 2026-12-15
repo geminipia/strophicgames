@@ -3,7 +3,7 @@
    게임 목록과 문구는 build.py 의 것을 그대로 쓴다."""
 import os, sys, json, html
 sys.path.insert(0, os.path.dirname(__file__))
-from build import G, ORDER, CATS, ICON, EMAIL, T
+from build import G, ORDER, CATS, ICON, EMAIL, T, STORE
 
 ACCENT = {"cat": "#f2a24a", "bakery": "#ff8f5a", "catapult": "#6cc36a", "drone-storm": "#f0b03c", "silver-route": "#f3a58a", "match": "#ffb347",
           "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff"}
@@ -80,7 +80,7 @@ def page():
       <p class="sub">{T(it["en"], it["ko"])}</p>
       <p class="tagline">{T(it["tko"], it["ten"])}</p>
       <div class="tags">{tg}</div>
-      <a class="cta" href="#g-{it["id"]}">{T("게임 소개", "View game")}<span aria-hidden="true">→</span></a>
+      <a class="cta" href="#g-{it["id"]}">{T("게임 소개", "View game")}<span aria-hidden="true">→</span></a>{f' <a class="cta ghost" href="{STORE[it["id"]]}" target="_blank" rel="noopener">Google Play</a>' if it["id"] in STORE else ""}
     </article>
 '''
         rail += f'<button type="button" style="--c:{it["color"]}" aria-label="{k + 1}. {it["ko"]} · {it["en"]}"><i>{k + 1:02d}</i></button>'
@@ -91,7 +91,8 @@ def page():
     for i, d, ko, en, ic, card, cat, tags, desc, pol in rows:
         color = ACCENT.get(i) or next(e[7] for e in EXTRA if e[0] == i)
         if pol:
-            links = f'<div class="links"><a href="{P}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{P}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a></div>'
+            st = f'<a class="store" href="{STORE[i]}" target="_blank" rel="noopener">{T("Google Play에서 받기", "Get it on Google Play")}</a>' if i in STORE else ""
+            links = f'<div class="links">{st}<a href="{P}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{P}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a></div>'
         else:
             links = f'<div class="links soon"><span>{T("개발 중", "In development")}</span></div>'
         icon = f'<img class="gi" src="{P}images/{ic}.webp" alt="" width="48" height="48" loading="lazy">' if ic else ""
@@ -145,7 +146,7 @@ def page():
 <main class="rest">
 <section class="sec" id="games">
   <div class="sechead">
-    <div><h2 class="title">{T("게임", "Games")}</h2><p class="lead">{T("지금 만들고 있는 게임들이에요.", "The games we are making now.")}</p></div>
+    <div><h2 class="title">{T("게임", "Games")}</h2><p class="lead">{T("출시한 게임과 지금 만들고 있는 게임들이에요.", "Games we have released and games we are making now.")}</p></div>
     <div class="filter" id="filter" role="group" aria-label="장르 · Genre">{filt}</div>
   </div>
   <div class="games">

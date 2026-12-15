@@ -93,6 +93,8 @@ h2.title{font-weight:700;letter-spacing:-.04em;font-size:clamp(1.9rem,4vw,2.4rem
 .game .links{grid-column:3;grid-row:1/4;align-self:center;display:flex;flex-direction:column;gap:8px}
 .game .links a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);color:var(--ink);font-size:.86rem;font-weight:700;text-decoration:none}
 .game .links a:hover{border-color:var(--ink)}
+.game .links a.store{background:var(--ink);border-color:var(--ink);color:#fff}
+.game .links a.store:hover{background:#333}
 
 /* ── 메인: 소개, 문의, 하단 ── */
 .about{background:var(--bg2)}
@@ -160,6 +162,7 @@ html.js .lang-block + .lang-block{margin-top:0;padding-top:0;border-top:0}
 .game p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:.92rem}
 .game .links{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:14px}
 .game .links a{flex:1 1 40%;justify-content:center}
+.game .links a.store{flex-basis:100%}
 .about .in,.contact .in{padding:40px 16px}
 }
 @media (max-width:560px){

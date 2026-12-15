@@ -16,7 +16,7 @@
   function setLang(l, save) {
     lang = l; root.setAttribute('data-lang', l); root.lang = l;
     langBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
-    document.querySelectorAll('.game .links a').forEach(function (a) { a.hash = l; });
+    document.querySelectorAll('.game .links a:not(.store)').forEach(function (a) { a.hash = l; });
     if (save) try { localStorage.setItem(KEY, l); } catch (e) {}
   }
   langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l, true); }); });

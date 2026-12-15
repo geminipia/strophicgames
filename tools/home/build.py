@@ -65,6 +65,13 @@ G = [
    "The voyage of a pirate captain in search of a treasure ship. Pull the ship's telegraph lever to draw cards and send the companions you meet into auto battles."),
   ("fantasy-arena-card","50% 30%","레버를 당겨 동료를 부르는 해적 RPG","A pirate RPG where a lever calls your crew","권총을 든 해적 선장 일러스트","Illustration of a pirate captain holding a pistol")),
 ]
+# 출시된 게임의 Google Play 주소 (게임 id 기준). 출시할 때마다 여기에 추가한다
+STORE = {
+    "drone-idle": "https://play.google.com/store/apps/details?id=com.strophic.droneops",
+    "mars": "https://play.google.com/store/apps/details?id=com.strophic.marsescape",
+    "catapult": "https://play.google.com/store/apps/details?id=com.geminipia.catapultidle",
+    "cat": "https://play.google.com/store/apps/details?id=com.geminipia.catdetective",
+}
 # 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
 IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena"}
 # 사업자 정보 (하단 표시)
@@ -97,6 +104,7 @@ def build(prefix):
     for i, d, ko, en, ic, card, cat, tags, desc, sc in G:
         icon = f'<img class="gi" src="{prefix}images/{ic}.webp" alt="" width="48" height="48" loading="lazy">' if ic else ""
         tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*tags))
+        store = f'<a class="store" href="{STORE[i]}" target="_blank" rel="noopener">{T("Google Play에서 받기", "Get it on Google Play")}</a>' if i in STORE else ""
         pay = f'<a href="{prefix}payment.html">{T("결제·환불 안내", "Payments &amp; refunds")}</a>' if d in IAP else ""
         cards += f'''    <article class="game" id="g-{i}" data-cat="{cat}">
       <div class="pic"><img src="{prefix}images/{card}.webp" alt="" loading="lazy"></div>
@@ -104,7 +112,7 @@ def build(prefix):
         <h3>{icon}<span>{T(ko, en)}<small>{T(en, ko)}</small></span></h3>
         <div class="tags">{tg}</div>
         <p>{T(desc[0], desc[1])}</p>
-        <div class="links"><a href="{prefix}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{prefix}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a>{pay}</div>
+        <div class="links">{store}<a href="{prefix}{d}/privacy.html">{T("개인정보처리방침", "Privacy Policy")}</a><a href="{prefix}{d}/delete-data.html">{T("계정·데이터 삭제", "Delete data")}</a>{pay}</div>
       </div>
     </article>
 '''
@@ -156,7 +164,7 @@ def build(prefix):
 <section class="sec" id="games">
   <div class="sechead">
     <div><h2 class="title">{T("게임", "Games")}</h2>
-    <p class="lead">{T("지금 만들고 있는 게임들이에요.", "The games we are making now.")}</p></div>
+    <p class="lead">{T("출시한 게임과 지금 만들고 있는 게임들이에요.", "Games we have released and games we are making now.")}</p></div>
     <div class="filter" id="filter" role="group" aria-label="장르 · Genre">{filt}</div>
   </div>
   <div class="games">
@@ -187,7 +195,7 @@ def build(prefix):
     root.setAttribute('data-lang', l); root.lang = l;
     btns.forEach(function (b) {{ b.setAttribute('aria-pressed', b.dataset.l === l); }});
     document.title = l === 'en' ? 'strophicgames — Easy, cozy mobile games' : 'strophicgames — 쉽고 가볍게 즐기는 모바일 게임';
-    document.querySelectorAll('.game .links a').forEach(function (a) {{ a.hash = l; }});
+    document.querySelectorAll('.game .links a:not(.store)').forEach(function (a) {{ a.hash = l; }});
     if (save) try {{ localStorage.setItem(KEY, l); }} catch (e) {{}}
   }}
   var l = null; try {{ l = localStorage.getItem(KEY); }} catch (e) {{}}
