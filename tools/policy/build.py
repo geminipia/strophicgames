@@ -475,7 +475,7 @@ def main():
     root = sys.argv[1]
     for g in GAMES:
         if g.get("iap"):
-            g["modified"] = PAY_EFFECTIVE      # 인앱결제 조항에 결제·환불 안내 연결을 추가한 날
+            g["modified"] = max(PAY_EFFECTIVE, g.get("modified", PAY_EFFECTIVE))      # 인앱결제 조항에 결제·환불 안내 연결을 추가한 날
         d = os.path.join(root, g["dir"])
         os.makedirs(d, exist_ok=True)
         for kind, fn in (("privacy", "privacy.html"), ("delete", "delete-data.html")):
