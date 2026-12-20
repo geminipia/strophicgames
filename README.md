@@ -17,6 +17,10 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/mars-escape/privacy.html`, `/mars-escape/delete-data.html` | 화성 탈출기 (Mars Escape) |
 | `/fireworks-idle/privacy.html`, `/fireworks-idle/delete-data.html` | 폭죽 키우기 (Fireworks Idle) |
 | `/fantasy-arena/privacy.html`, `/fantasy-arena/delete-data.html` | 판타지 아레나 (Fantasy Arena) |
+| `/nyangdoku/privacy.html`, `/nyangdoku/delete-data.html` | 냥도쿠 (Nyangdoku) |
+| `/gears/privacy.html`, `/gears/delete-data.html` | 기어즈 (Gears) |
+| `/sim-defense/privacy.html`, `/sim-defense/delete-data.html` | 심플 디펜스 (SimDefense) |
+| `/space-adv/privacy.html`, `/space-adv/delete-data.html` | 스페이스 어드벤처 (Space ADV) |
 | `/payment.html` | 유료 상품 결제·환불 안내 (청약철회 기준, 부정 이용 조치). 인앱결제가 있는 게임 카드와 방침에서 연결 |
 | `/privacy.html` | 예전 주소 유지용(먹물 탐정의 숨은그림찾기 (Mukmul the Black Cat: Hidden Objects) 방침과 같은 내용) |
 

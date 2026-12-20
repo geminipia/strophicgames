@@ -6,23 +6,18 @@ sys.path.insert(0, os.path.dirname(__file__))
 from build import G, ORDER, CATS, ICON, EMAIL, T, STORE
 
 ACCENT = {"cat": "#f2a24a", "bakery": "#ff8f5a", "catapult": "#6cc36a", "drone-storm": "#f0b03c", "silver-route": "#f3a58a", "match": "#ffb347",
-          "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff"}
+          "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff",
+          "hamdoku": "#ff8fb8", "gears": "#ffb23e", "simdefense": "#8fd36a", "spaceadv": "#6fa8ff"}
 P = "../"
 # 메인 페이지에는 아직 없고 시안에만 넣는 새 게임: (id, 한글, 영문, 장르, 태그, 소개, 한 줄 소개, 대표 색)
 EXTRA = [
- ("hamdoku", "냥도쿠", "Nyangdoku", "puzzle", (["스도쿠", "퍼즐", "고양이"], ["Sudoku", "Puzzle", "Cats"]),
-  ("고양이들과 함께 푸는 숫자 스도쿠. 방을 하나씩 풀어 가며 냥냥 하우스를 꾸며 보세요.", "Number sudoku with a house full of cats. Clear rooms one by one and decorate the cat house."),
-  ("고양이와 함께 푸는 숫자 스도쿠", "Sudoku with a house full of cats"), "#ff8fb8"),
- ("gears", "기어즈", "Gears", "puzzle", (["메카 대전", "퍼즐", "픽셀"], ["Mecha duel", "Puzzle", "Pixel art"]),
-  ("바람과 거리, 지형을 읽고 변수를 조율해 마지막 한 발로 승부하는 픽셀 메카 대전 퍼즐.", "A pixel mecha duel puzzle: read the wind, range and terrain, tune the variables and settle it with one last shot."),
-  ("한 발로 끝내는 메카 대전 퍼즐", "A mecha duel decided by one shot"), "#ffb23e"),
  ("runner", "런 아이들", "Run Idle", "idle", (["라이딩", "복셀", "힐링"], ["Riding", "Voxel", "Relaxing"]),
   ("퇴근길 도심부터 새벽 해안까지, 복셀로 그린 밤거리를 혼자 달리는 바이크 라이딩 게임.", "Ride alone through voxel night streets, from the downtown commute to the coast at dawn."),
   ("밤거리를 달리는 솔로 바이크 라이딩", "Solo night rides on a voxel bike"), "#35d0c0"),
 ]
 LAST = "fantasy-arena"   # 개발 중인 판타지 아레나는 항상 맨 뒤
 ASSETS = json.load(open(os.path.join(os.path.dirname(__file__), "scene_assets.json"), encoding="utf-8"))
-PIX = {"gears", "storm-arrow", "drone-idle", "fireworks", "catapult", "mars", "silver-route", "fantasy-arena"}        # 도트 그림은 또렷하게 확대
+PIX = {"gears", "simdefense", "spaceadv", "storm-arrow", "drone-idle", "fireworks", "catapult", "mars", "silver-route", "fantasy-arena"}        # 도트 그림은 또렷하게 확대
 DROP = {"bakery-main"}                            # 쓰지 않는 그림
 MAIN = {"bakery": "bakery-s2"}                                       # 대표 캐릭터를 따로 지정
 OPAQUE = {"fireworks-s3", "fireworks-s4", "fireworks-s5", "fireworks-s6"}   # 배경이 있는 그림은 판으로 보여 준다

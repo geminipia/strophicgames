@@ -503,7 +503,7 @@ BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "
 
 def payment_ko():
     paid = [g for g in GAMES if g.get("iap")]
-    free = [g for g in GAMES if not g.get("iap")]
+    free = [g for g in GAMES if not g.get("iap") and not g.get("undecided")]  # 유료 상품 여부가 정해지지 않은 개발 중 게임은 목록에서 뺀다
     rows = "".join(f'<tr><td>{g["ko"]}</td><td>{g["iap_ko"]} 등</td></tr>' for g in paid)
     return "\n".join([
         "<h1>유료 상품 결제·환불 안내</h1>",
@@ -551,7 +551,7 @@ def payment_ko():
 
 def payment_en():
     paid = [g for g in GAMES if g.get("iap")]
-    free = [g for g in GAMES if not g.get("iap")]
+    free = [g for g in GAMES if not g.get("iap") and not g.get("undecided")]  # 유료 상품 여부가 정해지지 않은 개발 중 게임은 목록에서 뺀다
     rows = "".join(f'<tr><td>{g["en"]}</td><td>{g["iap_en"][0].upper() + g["iap_en"][1:]}, etc.</td></tr>' for g in paid)
     return "\n".join([
         "<h1>Paid Items and Refunds</h1>",

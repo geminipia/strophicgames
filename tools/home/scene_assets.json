@@ -623,5 +623,57 @@
   ],
   "main": null,
   "sprites": []
+ },
+ "simdefense": {
+  "screens": [
+   [
+    "simdefense-screen1",
+    1396,
+    767
+   ],
+   [
+    "simdefense-screen2",
+    1396,
+    767
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "spaceadv": {
+  "screens": [
+   [
+    "spaceadv-screen1",
+    480,
+    670
+   ],
+   [
+    "spaceadv-screen2",
+    480,
+    670
+   ]
+  ],
+  "main": [
+   "spaceadv-s1",
+   310,
+   310
+  ],
+  "sprites": [
+   [
+    "spaceadv-s2",
+    310,
+    310
+   ],
+   [
+    "spaceadv-s3",
+    300,
+    300
+   ],
+   [
+    "spaceadv-s4",
+    310,
+    310
+   ]
+  ]
  }
 }

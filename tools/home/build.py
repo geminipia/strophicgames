@@ -59,6 +59,26 @@ G = [
   ("셸과 별, 터짐 패턴을 조합해 나만의 폭죽을 만들고 밤하늘에 쏘아 올리는 방치형 게임. 공연을 키우고 불꽃 대회에서 심사위원의 마음을 사로잡아 보세요.",
    "An idle game where you combine shells, stars and burst patterns to design your own fireworks and launch them into the night sky. Grow your show and win over the judges at contests."),
   ("fireworks-feature","50% 50%","나만의 폭죽을 만들어 쏘아 올리기","Design and launch your own fireworks","폭죽 키우기 스토어 배너","Fireworks Idle store banner")),
+ ("hamdoku","nyangdoku","냥도쿠","Nyangdoku",None,"scene/hamdoku-card","puzzle",
+  (["스도쿠","퍼즐","고양이"],["Sudoku","Puzzle","Cats"]),
+  ("고양이들과 함께 푸는 숫자 스도쿠. 방을 하나씩 풀어 가며 냥냥 하우스를 꾸며 보세요.",
+   "Number sudoku with a house full of cats. Clear rooms one by one and decorate the cat house."),
+  ("scene/hamdoku-card","50% 50%","고양이와 함께 푸는 숫자 스도쿠","Sudoku with a house full of cats","냥도쿠 콘셉트 이미지","Nyangdoku concept image")),
+ ("gears","gears","기어즈","Gears",None,"scene/gears-card","puzzle",
+  (["메카 대전","퍼즐","픽셀"],["Mecha duel","Puzzle","Pixel art"]),
+  ("바람과 거리, 지형을 읽고 변수를 조율해 마지막 한 발로 승부하는 픽셀 메카 대전 퍼즐.",
+   "A pixel mecha duel puzzle: read the wind, range and terrain, tune the variables and settle it with one last shot."),
+  ("scene/gears-card","50% 50%","한 발로 끝내는 메카 대전 퍼즐","A mecha duel decided by one shot","기어즈 콘셉트 이미지","Gears concept image")),
+ ("simdefense","sim-defense","심플 디펜스","SimDefense",None,"simdefense-card","defense",
+  (["타워 디펜스","픽셀","SF"],["Tower defense","Pixel art","Sci-fi"]),
+  ("길을 따라 대열로 밀려오는 적을 터렛으로 쓸어내는 픽셀 타워 디펜스. 15종의 SF 터렛을 키우고 승급시켜 물량을 막아 내세요.",
+   "A pixel tower defense where turrets sweep away columns of enemies marching down the road. Grow and promote 15 sci-fi turrets to hold back the swarm."),
+  ("simdefense-card","50% 50%","터렛으로 물량을 막는 픽셀 디펜스","Pixel defense against the swarm","심플 디펜스 전투 화면","SimDefense battle screen")),
+ ("spaceadv","space-adv","스페이스 어드벤처","Space ADV",None,"spaceadv-card","adventure",
+  (["우주 탐사","힐링","SF"],["Space exploration","Relaxing","Sci-fi"]),
+  ("지구 관제센터가 되어 탐사선을 태양계 너머로 보내는 우주 탐사 게임. 알림이 올 때 잠깐 접속해 스윙바이와 착륙을 지시하고, 토성 웜홀 너머의 다른 우주까지 나아가 보세요.",
+   "Run mission control on Earth and send probes beyond the solar system. Check in when an alert arrives to direct swing-bys and landings, and push on through the Saturn wormhole to another universe."),
+  ("spaceadv-card","50% 50%","관제센터에서 지휘하는 우주 탐사","Space exploration from mission control","스페이스 어드벤처의 행성들","Planets of Space ADV")),
  ("fantasy-arena","fantasy-arena","판타지 아레나","Fantasy Arena","fantasy-arena-icon-s","fantasy-arena-card","adventure",
   (["수집형 RPG","자동 전투","해적 모험"],["Collection RPG","Auto battle","Pirate adventure"]),
   ("보물선을 찾아 떠난 해적 선장의 항해. 선박 텔레그래프 레버를 당겨 카드를 뽑고, 항해 중 만난 동료들을 전장에 세우는 자동 전투 수집형 RPG.",
@@ -78,7 +98,7 @@ STORE = {
 IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena"}
 # 사업자 정보 (하단 표시)
 BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}
-ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
+ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","gears","simdefense","spaceadv","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
 # 출시된 게임(스토어 링크가 있는 게임)을 위로, 개발 중인 게임을 아래로. 같은 묶음 안에서는 기존 순서 유지
 ORDER.sort(key=lambda i: i not in STORE)
 G.sort(key=lambda g: g[0] not in STORE)
