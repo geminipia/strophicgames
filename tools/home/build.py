@@ -79,6 +79,9 @@ IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "
 # 사업자 정보 (하단 표시)
 BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}
 ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
+# 출시된 게임(스토어 링크가 있는 게임)을 위로, 개발 중인 게임을 아래로. 같은 묶음 안에서는 기존 순서 유지
+ORDER.sort(key=lambda i: i not in STORE)
+G.sort(key=lambda g: g[0] not in STORE)
 EMAIL = "strophicgames@gmail.com"
 
 ICON = {
