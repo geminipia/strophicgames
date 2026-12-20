@@ -157,7 +157,7 @@ def privacy_ko(g):
                   stored,
                   "광고 제거처럼 한 번 구매하면 계속 보유하는 상품은, 앱을 다시 설치했을 때 Google Play 계정의 구매 내역을 확인해 복원합니다.",
                   "구매 내역 확인, 결제 취소와 환불은 Google Play의 정책과 절차를 따릅니다."]),
-              '<p>청약철회(환불) 기준과 부정 이용에 대한 조치는 <a href="../payment.html#ko">유료 상품 결제·환불 안내</a>에서 확인할 수 있습니다.</p>',
+              '<p>청약철회(환불) 기준은 <a href="../payment.html#ko">결제·환불 및 이용 제한 안내</a>에서 확인할 수 있습니다.</p>',
               f'<p>Google Play의 결제 정보 처리 방식은 <a href="{G_PRIVACY}">Google 개인정보처리방침</a>과 <a href="{PLAY_TOS}">Google Play 서비스 약관</a>에서 확인할 수 있습니다.</p>')
 
     # analytics
@@ -208,6 +208,9 @@ def privacy_ko(g):
         D.add("<p>앱은 필요한 최소한의 정보만 다룹니다. 클라우드 데이터는 Google Firebase의 보안 규칙으로 본인 계정에서만 접근할 수 있고, 전송 구간은 암호화됩니다. 개발자가 별도의 서버를 운영하지 않습니다.</p>")
     else:
         D.add("<p>앱은 필요한 최소한의 정보만 다룹니다. 게임 기록은 이용자의 기기에만 저장되며, 개발자가 별도의 서버를 운영하지 않습니다.</p>")
+
+    D.h("약관 위반·부정 이용에 대한 조치")
+    D.add('<p>게임 데이터나 프로그램의 변조, 비인가 프로그램 사용, 오류(버그) 악용, 광고 보상의 부정 취득' + (", 결제 취소·환불 악용" if iap else "") + ' 등 정상적인 이용을 벗어난 행위가 확인되면 해당 재화 회수, 이용 제한, 계정 정지 조치를 할 수 있습니다. 조치 기준과 이의 제기 방법은 <a href="../payment.html#ko">결제·환불 및 이용 제한 안내</a>에서 확인할 수 있습니다.</p>')
 
     D.h("방침의 변경")
     D.add("<p>이 방침은 앱의 기능이나 법령이 바뀌면 수정될 수 있으며, 수정 시 이 페이지에 최종 수정일과 함께 게시합니다.</p>")
@@ -287,7 +290,7 @@ def privacy_en(g):
                   stored,
                   "Items that you keep once purchased, such as ad removal, are restored by checking the purchase history of your Google Play account when you reinstall the App.",
                   "Purchase history, cancellations and refunds follow Google Play's policies and procedures."]),
-              '<p>See <a href="../payment.html#en">Paid Items and Refunds</a> for withdrawal (refund) rules and measures against abuse.</p>',
+              '<p>See <a href="../payment.html#en">Payments, Refunds and Sanctions</a> for withdrawal (refund) rules.</p>',
               f'<p>You can learn how Google Play handles payment information in the <a href="{G_PRIVACY}">Google Privacy Policy</a> and the <a href="{PLAY_TOS}">Google Play Terms of Service</a>.</p>')
 
     if an:
@@ -335,6 +338,9 @@ def privacy_en(g):
         D.add("<p>The App handles only the minimum information necessary. Cloud data can be accessed only by your own account through Google Firebase security rules, and data in transit is encrypted. The Developer does not operate any separate server.</p>")
     else:
         D.add("<p>The App handles only the minimum information necessary. Game records are stored only on your device, and the Developer does not operate any separate server.</p>")
+
+    D.h("Measures against violations and abuse")
+    D.add('<p>If we confirm conduct outside normal use, such as tampering with game data or the program, using unauthorized programs, exploiting errors (bugs), obtaining ad rewards improperly' + (", or abusing payment cancellation or refunds" if iap else "") + ', we may take back the currency involved, restrict use, or suspend the account. See <a href="../payment.html#en">Payments, Refunds and Sanctions</a> for the criteria and how to object.</p>')
 
     D.h("Changes to this policy")
     D.add("<p>This policy may be updated when the App's features or applicable laws change. Updates will be posted on this page together with the last updated date.</p>")
@@ -476,6 +482,7 @@ def main():
     for g in GAMES:
         if g.get("iap"):
             g["modified"] = max(PAY_EFFECTIVE, g.get("modified", PAY_EFFECTIVE))      # 인앱결제 조항에 결제·환불 안내 연결을 추가한 날
+        g["modified"] = max(PAY_MODIFIED, g.get("modified", MODIFIED))             # 모든 게임에 약관 위반·부정 이용 조치 조항을 추가한 날
         d = os.path.join(root, g["dir"])
         os.makedirs(d, exist_ok=True)
         for kind, fn in (("privacy", "privacy.html"), ("delete", "delete-data.html")):
@@ -498,6 +505,7 @@ def legacy_root(root):
 
 
 PAY_EFFECTIVE = (2026, 12, 14)
+PAY_MODIFIED = (2026, 12, 20)    # 제재 조항을 모든 게임으로 넓힌 날
 BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}   # 사업자 정보
 
 
@@ -506,13 +514,14 @@ def payment_ko():
     free = [g for g in GAMES if not g.get("iap") and not g.get("undecided")]  # 유료 상품 여부가 정해지지 않은 개발 중 게임은 목록에서 뺀다
     rows = "".join(f'<tr><td>{g["ko"]}</td><td>{g["iap_ko"]} 등</td></tr>' for g in paid)
     return "\n".join([
-        "<h1>유료 상품 결제·환불 안내</h1>",
-        f'<p class="meta">시행일: {d_ko(PAY_EFFECTIVE)} · 최종 수정일: {d_ko(PAY_EFFECTIVE)}</p>',
-        "<p>strophicgames(이하 \"개발자\")의 게임에서 판매하는 유료 상품(인앱결제)의 구매, 청약철회(환불), 부정 이용에 대한 조치를 안내합니다. 게임 안 상점의 구매 버튼 근처에도 같은 내용을 요약해 표시합니다.</p>",
+        "<h1>결제·환불 및 이용 제한 안내</h1>",
+        f'<p class="meta">시행일: {d_ko(PAY_EFFECTIVE)} · 최종 수정일: {d_ko(PAY_MODIFIED)}</p>',
+        "<p>strophicgames(이하 \"개발자\")의 게임에서 판매하는 유료 상품(인앱결제)의 구매와 청약철회(환불), 그리고 약관 위반·부정 이용에 대한 제재를 안내합니다. 게임 안 상점의 구매 버튼 근처에도 같은 내용을 요약해 표시합니다.</p>",
         "<h2>1. 적용 대상</h2>",
-        "<p>아래 게임의 유료 상품에 적용됩니다. 판매 상품은 게임 업데이트에 따라 바뀔 수 있습니다.</p>",
+        "<p>2번과 3번(결제, 청약철회)은 아래 게임의 유료 상품에 적용됩니다. 판매 상품은 게임 업데이트에 따라 바뀔 수 있습니다.</p>",
         f"<table><tr><th>게임</th><th>유료 상품</th></tr>{rows}</table>",
         f'<p>{join_ko(g["ko"] for g in free)}에는 유료 상품이 없습니다.</p>',
+        "<p>4번(약관 위반·부정 이용에 대한 제재)은 유료 상품이 없는 게임을 포함해 <b>strophicgames의 모든 게임</b>에 적용됩니다.</p>",
         "<h2>2. 결제와 상품 지급</h2>",
         ul(["결제는 Google Play 결제 시스템으로 처리됩니다. 카드 번호 등 결제 수단 정보는 Google이 처리하며, 개발자에게 전달되거나 저장되지 않습니다.",
             "결제가 끝나면 Google Play의 구매 정보를 확인한 뒤 상품을 지급합니다. 구매가 확인되지 않은 결제 건에는 상품을 지급하지 않습니다.",
@@ -531,19 +540,26 @@ def payment_ko():
             "환불이 완료되면 해당 구매로 지급된 상품과 재화는 회수됩니다."]),
         "<h3>미성년자의 결제</h3>",
         "<p>미성년자가 법정대리인의 동의 없이 결제한 경우, 미성년자 본인 또는 법정대리인이 그 결제를 취소할 수 있습니다.</p>",
-        "<h2>4. 부정 이용에 대한 조치</h2>",
-        "<p>결제 취소·환불 악용, 영수증 위·변조, 비정상 경로 취득이 확인되면 해당 재화 회수, 이용 제한, 계정 정지 조치를 할 수 있습니다.</p>",
+        "<h2>4. 약관 위반·부정 이용에 대한 제재</h2>",
+        "<p>다음과 같이 정상적인 이용을 벗어난 행위가 확인되면 해당 재화 회수, 이용 제한, 계정 정지 조치를 할 수 있습니다.</p>",
+        ul(["게임 데이터나 프로그램을 변조하거나, 비인가 프로그램(핵, 매크로 등)을 사용하는 행위",
+            "오류(버그)를 고의로 악용해 재화나 보상을 얻는 행위",
+            "광고를 보지 않고 보상을 받는 등 광고 보상을 부정하게 얻는 행위",
+            "결제 취소·환불 악용, 영수증 위·변조, 비정상 경로로 유료 상품이나 재화를 얻는 행위",
+            "다른 사람의 계정이나 결제 수단을 도용하거나, 계정·재화를 현금 등으로 거래하는 행위",
+            "그 밖에 관련 법령이나 Google Play 정책을 위반하는 행위"]),
         "<table><tr><th>단계</th><th>조치</th></tr>"
         "<tr><td>1차</td><td>재화 회수 (부족분은 마이너스 처리)</td></tr>"
-        "<tr><td>2차</td><td>결제 기능 제한</td></tr>"
+        "<tr><td>2차</td><td>결제 기능 또는 일부 기능 이용 제한</td></tr>"
         "<tr><td>3차</td><td>계정 정지</td></tr></table>",
         ul(["부정 이용의 정도가 심하면 단계를 건너뛰어 조치할 수 있습니다.",
             "검증 실패, 중복 사용 시도, 환불 이력은 이용자별로 기록해 조치의 근거로 남깁니다.",
+            "환불로 회수할 재화를 이미 사용했다면 보유 재화가 마이너스로 표시될 수 있습니다.",
             "조치에 이의가 있으면 아래 문의처로 알려 주세요. 확인 후 회신합니다."]),
         "<h2>5. 안내의 변경</h2>",
         "<p>이 안내는 게임의 상품 구성이나 법령이 바뀌면 수정될 수 있으며, 수정 시 이 페이지에 최종 수정일과 함께 게시합니다.</p>",
         "<h2>6. 문의</h2>",
-        f"<p>결제·환불과 관련한 문의는 아래로 연락해 주세요.<br>{MAIL}</p>",
+        f"<p>결제·환불, 이용 제한과 관련한 문의는 아래로 연락해 주세요.<br>{MAIL}</p>",
         "<h2>7. 사업자 정보</h2>",
         f'<table><tr><th>상호</th><td>{BIZ["name"]}</td></tr><tr><th>대표자</th><td>{BIZ["owner"]}</td></tr><tr><th>사업자등록번호</th><td>{BIZ["reg"]}</td></tr><tr><th>통신판매업 신고번호</th><td>{BIZ["sales"]}</td></tr><tr><th>이메일</th><td>{MAIL}</td></tr></table>',
     ])
@@ -554,13 +570,14 @@ def payment_en():
     free = [g for g in GAMES if not g.get("iap") and not g.get("undecided")]  # 유료 상품 여부가 정해지지 않은 개발 중 게임은 목록에서 뺀다
     rows = "".join(f'<tr><td>{g["en"]}</td><td>{g["iap_en"][0].upper() + g["iap_en"][1:]}, etc.</td></tr>' for g in paid)
     return "\n".join([
-        "<h1>Paid Items and Refunds</h1>",
-        f'<p class="meta">Effective: {d_en(PAY_EFFECTIVE)} · Last updated: {d_en(PAY_EFFECTIVE)}</p>',
-        "<p>This page explains purchases, withdrawal (refunds) and measures against abuse for paid items (in-app purchases) sold in games by strophicgames (\"Developer\"). A summary of the same information is also shown near the purchase button in each game's shop.</p>",
+        "<h1>Payments, Refunds and Sanctions</h1>",
+        f'<p class="meta">Effective: {d_en(PAY_EFFECTIVE)} · Last updated: {d_en(PAY_MODIFIED)}</p>',
+        "<p>This page explains purchases and withdrawal (refunds) for paid items (in-app purchases), and sanctions for violations and abuse, in games by strophicgames (\"Developer\"). A summary of the same information is also shown near the purchase button in each game's shop.</p>",
         "<h2>1. Scope</h2>",
-        "<p>This applies to paid items in the games below. The items on sale may change with game updates.</p>",
+        "<p>Sections 2 and 3 (payments and withdrawal) apply to paid items in the games below. The items on sale may change with game updates.</p>",
         f"<table><tr><th>Game</th><th>Paid items</th></tr>{rows}</table>",
         f'<p>{join_en(g["en"] for g in free)} do not offer paid items.</p>',
+        "<p>Section 4 (sanctions for violations and abuse) applies to <b>all strophicgames games</b>, including those without paid items.</p>",
         "<h2>2. Payment and delivery</h2>",
         ul(["Payments are processed by the Google Play billing system. Your card number and other payment method details are handled by Google and are not sent to or stored by the Developer.",
             "After payment, the item is delivered once the purchase information from Google Play has been confirmed. Items are not delivered for purchases that cannot be confirmed.",
@@ -579,19 +596,26 @@ def payment_en():
             "When a refund is completed, the items and currency delivered for that purchase are taken back."]),
         "<h3>Purchases by minors</h3>",
         "<p>If a minor made a purchase without the consent of a legal guardian, the minor or the guardian may cancel that purchase.</p>",
-        "<h2>4. Measures against abuse</h2>",
-        "<p>If abuse of payment cancellation or refunds, forged or altered receipts, or acquisition through abnormal means is confirmed, we may take back the currency involved, restrict use, or suspend the account.</p>",
+        "<h2>4. Sanctions for violations and abuse</h2>",
+        "<p>If we confirm conduct outside normal use, such as the following, we may take back the currency involved, restrict use, or suspend the account.</p>",
+        ul(["Tampering with game data or the program, or using unauthorized programs (hacks, macros, etc.)",
+            "Deliberately exploiting errors (bugs) to obtain currency or rewards",
+            "Obtaining ad rewards improperly, such as receiving a reward without watching the ad",
+            "Abusing payment cancellation or refunds, forging or altering receipts, or obtaining paid items or currency through abnormal means",
+            "Using another person's account or payment method without permission, or trading accounts or currency for cash or similar",
+            "Any other conduct that violates applicable laws or Google Play policies"]),
         "<table><tr><th>Step</th><th>Measure</th></tr>"
         "<tr><td>1</td><td>Taking back the currency (any shortfall is recorded as a negative balance)</td></tr>"
-        "<tr><td>2</td><td>Restriction of the purchase function</td></tr>"
+        "<tr><td>2</td><td>Restriction of the purchase function or of some features</td></tr>"
         "<tr><td>3</td><td>Account suspension</td></tr></table>",
         ul(["For serious abuse, steps may be skipped.",
             "Failed verifications, attempts to reuse the same purchase and refund history are recorded per user as grounds for these measures.",
+            "If currency to be taken back after a refund has already been used, your balance may be shown as negative.",
             "If you disagree with a measure, tell us at the contact below. We will review it and reply."]),
         "<h2>5. Changes</h2>",
         "<p>This page may be updated when the items on sale or applicable laws change. Updates will be posted here together with the last updated date.</p>",
         "<h2>6. Contact</h2>",
-        f"<p>For questions about payments and refunds, please contact:<br>{MAIL}</p>",
+        f"<p>For questions about payments, refunds and sanctions, please contact:<br>{MAIL}</p>",
         "<h2>7. Business information</h2>",
         f'<table><tr><th>Company</th><td>{BIZ["name"]}</td></tr><tr><th>Representative</th><td>{BIZ["owner"]}</td></tr><tr><th>Business registration no.</th><td>{BIZ["reg"]}</td></tr><tr><th>Mail-order business report no.</th><td>{BIZ["sales"]}</td></tr><tr><th>Email</th><td>{MAIL}</td></tr></table>',
     ])
@@ -599,7 +623,7 @@ def payment_en():
 
 def payment_page(root):
     """루트의 payment.html: 유료 상품 결제·환불 안내 (한국어·영어)."""
-    tko, ten = "유료 상품 결제·환불 안내", "Paid Items and Refunds"
+    tko, ten = "결제·환불 및 이용 제한 안내", "Payments, Refunds and Sanctions"
     page_html = f"""<!doctype html>
 <html lang="ko">
 <head>

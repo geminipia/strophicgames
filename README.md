@@ -21,7 +21,7 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/gears/privacy.html`, `/gears/delete-data.html` | 기어즈 (Gears) |
 | `/sim-defense/privacy.html`, `/sim-defense/delete-data.html` | 심플 디펜스 (SimDefense) |
 | `/space-adv/privacy.html`, `/space-adv/delete-data.html` | 스페이스 어드벤처 (Space ADV) |
-| `/payment.html` | 유료 상품 결제·환불 안내 (청약철회 기준, 부정 이용 조치). 인앱결제가 있는 게임 카드와 방침에서 연결 |
+| `/payment.html` | 결제·환불 및 이용 제한 안내 (청약철회 기준, 약관 위반·부정 이용 제재). 모든 게임 카드와 방침에서 연결 |
 | `/privacy.html` | 예전 주소 유지용(먹물 탐정의 숨은그림찾기 (Mukmul the Black Cat: Hidden Objects) 방침과 같은 내용) |
 
 ## 개인정보처리방침·삭제 안내 (한국어·영어)

@@ -130,7 +130,7 @@ def build(prefix):
         icon = f'<img class="gi" src="{prefix}images/{ic}.webp" alt="" width="48" height="48" loading="lazy">' if ic else ""
         tg = "".join(f"<span>{T(a, b)}</span>" for a, b in zip(*tags))
         store = f'<a class="store" href="{STORE[i]}" target="_blank" rel="noopener">{T("Google Play에서 받기", "Get it on Google Play")}</a>' if i in STORE else ""
-        pay = f'<a href="{prefix}payment.html">{T("결제·환불 안내", "Payments &amp; refunds")}</a>' if d in IAP else ""
+        pay = f'<a href="{prefix}payment.html">{T("결제·환불·이용 제한", "Refunds &amp; sanctions") if d in IAP else T("이용 제한 안내", "Sanctions")}</a>'
         cards += f'''    <article class="game" id="g-{i}" data-cat="{cat}">
       <div class="pic"><img src="{prefix}images/{card}.webp" alt="" loading="lazy"></div>
       <div class="txt">
@@ -211,7 +211,7 @@ def build(prefix):
   <a class="btn main" href="mailto:{EMAIL}">{EMAIL}</a>
 </div></section>
 
-<footer class="site"><span>© strophicgames</span><nav><a href="#games">{T("게임", "Games")}</a><a href="#about">{T("소개", "About")}</a><a href="{prefix}payment.html">{T("결제·환불 안내", "Payments &amp; refunds")}</a><a href="mailto:{EMAIL}">{T("문의", "Contact")}</a></nav>
+<footer class="site"><span>© strophicgames</span><nav><a href="#games">{T("게임", "Games")}</a><a href="#about">{T("소개", "About")}</a><a href="{prefix}payment.html">{T("환불·이용 제한 안내", "Refunds &amp; sanctions")}</a><a href="mailto:{EMAIL}">{T("문의", "Contact")}</a></nav>
   <p class="biz">{T(f'상호 {BIZ["name"]} · 대표자 {BIZ["owner"]} · 사업자등록번호 {BIZ["reg"]} · 통신판매업 신고번호 {BIZ["sales"]}', f'Company: {BIZ["name"]} · Representative: {BIZ["owner"]} · Business registration no.: {BIZ["reg"]} · Mail-order business report no.: {BIZ["sales"]}')}<br>{T("문의", "Contact")} {EMAIL}</p></footer>
 <script>
 (function () {{
