@@ -72,6 +72,7 @@ STORE = {
     "catapult": "https://play.google.com/store/apps/details?id=com.geminipia.catapultidle",
     "cat": "https://play.google.com/store/apps/details?id=com.geminipia.catdetective",
     "drone-storm": "https://play.google.com/store/apps/details?id=com.geminipia.dronestorm",
+    "fireworks": "https://play.google.com/store/apps/details?id=com.strophic.fireworks",
 }
 # 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
 IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena"}
