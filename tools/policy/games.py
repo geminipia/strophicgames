@@ -242,3 +242,23 @@ GAMES = [
         "local_del_ko": "앱 삭제 또는 기기의 앱 데이터 삭제로 제거", "local_del_en": "Removed by uninstalling the App or clearing its data on your device",
     },
 ]
+
+# 2026-12-24 추가: 개발 중인 게임. 광고·결제·로그인은 계획 기준(코드 확인 전)이며 스페이스 어드벤처 항목을 틀로 쓴다.
+def _planned(d, ko, en):
+    g = dict(next(x for x in GAMES if x["dir"] == "space-adv"))
+    g.update({"dir": d, "ko": ko, "en": en, "effective": (2026, 12, 24), "modified": (2026, 12, 24),
+              "local_ko": ["게임 진행 기록(진행 단계, 재화, 보유 항목, 알림 설정, 광고 시청 횟수, 광고 제거 구매 여부 등)", "설정 값(소리 등)"],
+              "local_en": ["Game progress (stage progress, currency, owned items, alert settings, ad view counts, whether you purchased ad removal, etc.)", "Settings (such as sound)"]})
+    return g
+
+
+GAMES += [_planned(*a) for a in [
+    ("neoul", "너울", "Neoul"),
+    ("shooters", "슈터스", "Shooters"),
+    ("arcane-dusk", "아케인 더스크", "Arcane Dusk"),
+    ("pixel-car-crush", "픽셀 카 크러시", "Pixel Car Crush"),
+    ("marine-salvage", "마린 샐비지", "Marine Salvage"),
+    ("run-idle", "런 아이들", "Run Idle"),
+    ("mega-mechanic", "메가 메카닉", "Mega Mechanic"),
+    ("bloom-and-wishes", "블룸 앤 위시스", "Bloom &amp; Wishes"),
+]]

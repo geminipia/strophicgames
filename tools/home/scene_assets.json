@@ -285,93 +285,74 @@
   ]
  },
  "storm-arrow": {
-  "screens": [],
-  "main": [
-   "storm-arrow-main",
-   512,
-   550
-  ],
-  "sprites": [
+  "screens": [
    [
-    "storm-arrow-s1",
-    439,
-    480
+    "storm-arrow-screen1",
+    540,
+    1170
    ],
    [
-    "storm-arrow-s2",
-    442,
-    480
+    "storm-arrow-screen2",
+    540,
+    1170
    ],
    [
-    "storm-arrow-s3",
-    439,
-    480
-   ],
-   [
-    "storm-arrow-s4",
-    256,
-    282
-   ],
-   [
-    "storm-arrow-s5",
-    439,
-    480
-   ],
-   [
-    "storm-arrow-s6",
-    447,
-    480
+    "storm-arrow-screen3",
+    540,
+    1170
    ]
-  ]
+  ],
+  "main": null,
+  "sprites": []
  },
  "drone-idle": {
   "screens": [
    [
     "drone-idle-screen1",
-    960,
-    480
+    1280,
+    720
    ],
    [
     "drone-idle-screen2",
-    960,
-    480
+    844,
+    390
    ]
   ],
   "main": [
    "drone-idle-main",
-   441,
-   348
+   694,
+   301
   ],
   "sprites": [
    [
     "drone-idle-s1",
-    450,
-    312
+    699,
+    276
    ],
    [
     "drone-idle-s2",
-    459,
-    306
+    690,
+    329
    ],
    [
     "drone-idle-s3",
-    462,
-    345
+    696,
+    364
    ],
    [
     "drone-idle-s4",
-    307,
-    306
+    680,
+    396
    ],
    [
     "drone-idle-s5",
-    416,
-    214
+    691,
+    354
    ],
    [
     "drone-idle-s6",
-    360,
-    447
+    525,
+    202
    ]
   ]
  },
@@ -379,58 +360,22 @@
   "screens": [
    [
     "mars-screen1",
-    960,
-    540
+    1280,
+    720
    ],
    [
     "mars-screen2",
-    960,
-    541
+    1280,
+    720
    ],
    [
     "mars-screen3",
-    960,
-    480
+    1280,
+    720
    ]
   ],
   "main": null,
-  "sprites": [
-   [
-    "mars-s1",
-    384,
-    368
-   ],
-   [
-    "mars-s2",
-    400,
-    394
-   ],
-   [
-    "mars-s3",
-    384,
-    356
-   ],
-   [
-    "mars-s4",
-    400,
-    388
-   ],
-   [
-    "mars-s5",
-    438,
-    480
-   ],
-   [
-    "mars-s6",
-    400,
-    396
-   ],
-   [
-    "mars-s7",
-    456,
-    480
-   ]
-  ]
+  "sprites": []
  },
  "fireworks": {
   "screens": [
@@ -675,5 +620,107 @@
     310
    ]
   ]
+ },
+ "neoul": {
+  "screens": [
+   [
+    "neoul-screen1",
+    1280,
+    640
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "shooters": {
+  "screens": [
+   [
+    "shooters-screen1",
+    1280,
+    640
+   ],
+   [
+    "shooters-screen2",
+    1280,
+    640
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "arcane-dusk": {
+  "screens": [
+   [
+    "arcane-dusk-screen1",
+    1280,
+    640
+   ],
+   [
+    "arcane-dusk-screen2",
+    1280,
+    640
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "pixel-car-crush": {
+  "screens": [
+   [
+    "pixel-car-crush-screen1",
+    1280,
+    640
+   ],
+   [
+    "pixel-car-crush-screen2",
+    1280,
+    640
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "marine-salvage": {
+  "screens": [
+   [
+    "marine-salvage-screen1",
+    412,
+    832
+   ],
+   [
+    "marine-salvage-screen2",
+    412,
+    832
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "mega-mechanic": {
+  "screens": [
+   [
+    "mega-mechanic-screen1",
+    480,
+    1039
+   ],
+   [
+    "mega-mechanic-screen2",
+    480,
+    1039
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "bloom": {
+  "screens": [
+   [
+    "bloom-screen1",
+    540,
+    1170
+   ]
+  ],
+  "main": null,
+  "sprites": []
  }
 }
