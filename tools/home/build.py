@@ -89,11 +89,11 @@ G = [
   ("달에서 명왕성까지, 천체 7곳의 트랙을 로버로 달리는 3D 우주 레이싱·탐사 게임. 나라별 로버를 골라 경주하고 낯선 천체를 탐사해 보세요.",
    "A 3D space racing and exploration game where you drive rovers on tracks across seven worlds, from the Moon to Pluto. Pick a national rover, race and explore unfamiliar worlds."),
   ("shooters-card","50% 50%","달에서 명왕성까지 달리는 로버 레이싱","Rover racing from the Moon to Pluto","슈터스 게임 화면","Shooters gameplay")),
- ("arcane-dusk","arcane-dusk","아케인 더스크","Arcane Dusk",None,"arcane-dusk-card","defense",
+ ("magic-adventure","magic-adventure","매직 어드벤처","Magic Adventure",None,"magic-adventure-card","defense",
   (["액션", "1인칭", "마법"],["Action", "First person", "Magic"]),
   ("황혼의 폐허를 지키는 마법사가 되어 화염구, 번개, 서리 마법으로 몰려오는 적을 막아 내는 1인칭 액션 게임. 로우폴리와 픽셀 화면이 어우러진 세계를 누벼 보세요.",
    "A first-person action game where you guard the ruins at dusk as a mage, stopping waves of enemies with fireballs, lightning and frost. Roam a world of low-poly shapes and pixel rendering."),
-  ("arcane-dusk-card","50% 50%","황혼의 폐허를 지키는 1인칭 마법사","A first-person mage guarding the ruins at dusk","아케인 더스크 게임 화면","Arcane Dusk gameplay")),
+  ("magic-adventure-card","50% 50%","황혼의 폐허를 지키는 1인칭 마법사","A first-person mage guarding the ruins at dusk","매직 어드벤처 게임 화면","Magic Adventure gameplay")),
  ("pixel-car-crush","pixel-car-crush","픽셀 카 크러시","Pixel Car Crush",None,"pixel-car-crush-card","idle",
   (["아케이드", "픽셀", "자동차"],["Arcade", "Pixel art", "Cars"]),
   ("미니 자동차로 넓은 맵을 범퍼카처럼 달리며 부딪혀 재화를 모으는 픽셀 아케이드 게임. 모은 재화로 더 강한 차를 사서 다음 지역에 도전하세요.",
@@ -136,10 +136,10 @@ STORE = {
     "silver-route": "https://play.google.com/store/apps/details?id=com.strophic.silverroute",
 }
 # 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
-IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena", "gears", "sim-defense", "space-adv", "neoul", "shooters", "arcane-dusk", "pixel-car-crush", "marine-salvage", "run-idle", "mega-mechanic", "bloom-and-wishes"}
+IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena", "gears", "sim-defense", "space-adv", "neoul", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "run-idle", "mega-mechanic", "bloom-and-wishes"}
 # 사업자 정보 (하단 표시)
 BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}
-ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","gears","simdefense","spaceadv","neoul","shooters","arcane-dusk","pixel-car-crush","marine-salvage","runner","mega-mechanic","bloom","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
+ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","gears","simdefense","spaceadv","neoul","shooters","magic-adventure","pixel-car-crush","marine-salvage","runner","mega-mechanic","bloom","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
 # 출시된 게임(스토어 링크가 있는 게임)을 위로, 개발 중인 게임을 아래로. 같은 묶음 안에서는 기존 순서 유지
 ORDER.sort(key=lambda i: i not in STORE)
 G.sort(key=lambda g: g[0] not in STORE)

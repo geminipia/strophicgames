@@ -23,7 +23,7 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/space-adv/privacy.html`, `/space-adv/delete-data.html` | 스페이스 어드벤처 (Space ADV) |
 | `/neoul/privacy.html`, `/neoul/delete-data.html` | 너울 (Neoul) |
 | `/shooters/privacy.html`, `/shooters/delete-data.html` | 슈터스 (Shooters) |
-| `/arcane-dusk/privacy.html`, `/arcane-dusk/delete-data.html` | 아케인 더스크 (Arcane Dusk) |
+| `/magic-adventure/privacy.html`, `/magic-adventure/delete-data.html` | 매직 어드벤처 (Magic Adventure) |
 | `/pixel-car-crush/privacy.html`, `/pixel-car-crush/delete-data.html` | 픽셀 카 크러시 (Pixel Car Crush) |
 | `/marine-salvage/privacy.html`, `/marine-salvage/delete-data.html` | 마린 샐비지 (Marine Salvage) |
 | `/run-idle/privacy.html`, `/run-idle/delete-data.html` | 런 아이들 (Run Idle) |

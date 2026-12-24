@@ -255,7 +255,7 @@ def _planned(d, ko, en, iap_ko="광고 제거", iap_en="ad removal"):
 GAMES += [_planned(*a) for a in [
     ("neoul", "너울", "Neoul", "유료 상품", "paid items"),
     ("shooters", "슈터스", "Shooters", "유료 상품", "paid items"),
-    ("arcane-dusk", "아케인 더스크", "Arcane Dusk"),
+    ("magic-adventure", "매직 어드벤처", "Magic Adventure"),
     ("pixel-car-crush", "픽셀 카 크러시", "Pixel Car Crush"),
     ("marine-salvage", "마린 샐비지", "Marine Salvage"),
     ("run-idle", "런 아이들", "Run Idle", "광고 제거, 유료 상품", "ad removal and paid items"),

@@ -648,22 +648,6 @@
   "main": null,
   "sprites": []
  },
- "arcane-dusk": {
-  "screens": [
-   [
-    "arcane-dusk-screen1",
-    1280,
-    640
-   ],
-   [
-    "arcane-dusk-screen2",
-    1280,
-    640
-   ]
-  ],
-  "main": null,
-  "sprites": []
- },
  "pixel-car-crush": {
   "screens": [
    [
@@ -718,6 +702,17 @@
     "bloom-screen1",
     540,
     1170
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "magic-adventure": {
+  "screens": [
+   [
+    "magic-adventure-screen1",
+    1280,
+    640
    ]
   ],
   "main": null,
