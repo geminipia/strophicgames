@@ -262,7 +262,7 @@ GAMES += [_planned(*a) for a in [
     ("mega-mechanic", "메가 메카닉", "Mega Mechanic"),
     ("bloom-and-wishes", "블룸 앤 위시스", "Bloom &amp; Wishes"),
     ("perfect-storm", "퍼펙트 스톰", "Perfect Storm"),
-    ("towers", "와이퍼스", "Wipers"),
+    ("towers", "와이퍼스", "Wipers", "광고 제거, 유료 상품", "ad removal and paid items"),
     ("back-to-the-sf", "백 투 더 SF", "Back to the SF"),
-    ("cruise", "크루즈", "Cruise"),
+    ("cruise", "크루즈", "Cruise", "유료 상품", "paid items"),
 ]]
