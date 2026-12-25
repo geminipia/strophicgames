@@ -258,11 +258,11 @@ GAMES += [_planned(*a) for a in [
     ("magic-adventure", "매직 어드벤처", "Magic Adventure"),
     ("pixel-car-crush", "픽셀 카 크러시", "Pixel Car Crush"),
     ("marine-salvage", "마린 샐비지", "Marine Salvage"),
-    ("run-idle", "런 아이들", "Run Idle", "광고 제거, 유료 상품", "ad removal and paid items"),
+    ("run-idle", "퇴근 후 라이딩", "Riding After Work", "광고 제거, 유료 상품", "ad removal and paid items"),
     ("mega-mechanic", "메가 메카닉", "Mega Mechanic"),
     ("bloom-and-wishes", "블룸 앤 위시스", "Bloom &amp; Wishes"),
     ("perfect-storm", "퍼펙트 스톰", "Perfect Storm"),
-    ("towers", "타워스", "TOWERS"),
+    ("towers", "와이퍼스", "Wipers"),
     ("back-to-the-sf", "백 투 더 SF", "Back to the SF"),
     ("cruise", "크루즈", "Cruise"),
 ]]
