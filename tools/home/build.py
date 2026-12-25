@@ -104,7 +104,7 @@ G = [
   ("잠수정을 타고 심해로 내려가 가라앉은 배의 화물을 로봇팔로 건져 올리는 탐사 게임. 점으로 그린 바닷속에서 의뢰를 해결하고 잠수정을 정비해 더 깊이 내려가 보세요.",
    "An exploration game where you dive in a submersible and lift cargo from sunken ships with a robot arm. Take on jobs in a sea drawn with dots, then upgrade your sub to go deeper."),
   ("marine-salvage-card","50% 50%","심해에서 화물을 건져 올리는 잠수정 탐사","Submersible salvage in the deep sea","마린 샐비지 게임 화면","Marine Salvage gameplay")),
- ("runner","run-idle","퇴근 후 라이딩","Riding After Work",None,"run-idle-card","idle",
+ ("runner","riding-after-work","퇴근 후 라이딩","Riding After Work",None,"run-idle-card","idle",
   (["라이딩", "복셀", "힐링"],["Riding", "Voxel", "Relaxing"]),
   ("퇴근길 도심부터 새벽 해안까지, 복셀로 그린 밤거리를 혼자 달리는 바이크 라이딩 게임. 달릴수록 새 바이크와 지도가 열립니다.",
    "Ride alone through voxel night streets, from the downtown commute to the coast at dawn. The more you ride, the more bikes and maps you unlock."),
@@ -124,7 +124,7 @@ G = [
   ("폭풍이 몰아치는 밤바다에서 해난구조대가 되어 임무를 수행하는 3D 게임. 헬기 구조와 침몰선 수색, 킹크랩 조업과 폭풍 속 낚시로 자금을 모아 구조대를 키워 보세요.",
    "A 3D game where you run a sea rescue team on a stormy night sea. Fly helicopter rescues, search sinking ships, and fund your team with crab fishing and fishing in the storm."),
   ("perfect-storm-card","50% 50%","폭풍 속 밤바다의 해난구조대","A sea rescue team in the night storm","퍼펙트 스톰 게임 화면","Perfect Storm gameplay")),
- ("towers","towers","와이퍼스","Wipers",None,"towers-card","idle",
+ ("towers","wipers","와이퍼스","Wipers",None,"towers-card","idle",
   (["시뮬레이션", "3D", "힐링"],["Simulation", "3D", "Relaxing"]),
   ("로프에 매달려 고층 빌딩 유리창을 닦는 1인 게임. 물을 묻히고 스퀴지로 당기고 모서리를 훔치며, 실제 지도로 만든 40개 도시의 빌딩을 아침부터 야간까지 닦아 보세요.",
    "A solo game about cleaning skyscraper windows while hanging from a rope. Wet the glass, pull the squeegee and wipe the edges on towers in 40 cities built from real maps, from morning to night."),
@@ -157,7 +157,7 @@ STORE = {
     "storm-arrow": "https://play.google.com/store/apps/details?id=com.strophic.stormarrow",
 }
 # 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
-IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena", "gears", "sim-defense", "space-adv", "neoul", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "run-idle", "mega-mechanic", "bloom-and-wishes", "perfect-storm", "towers", "back-to-the-sf", "cruise"}
+IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena", "gears", "sim-defense", "space-adv", "neoul", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "riding-after-work", "mega-mechanic", "bloom-and-wishes", "perfect-storm", "wipers", "back-to-the-sf", "cruise"}
 # 사업자 정보 (하단 표시)
 BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}
 ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","gears","simdefense","spaceadv","neoul","shooters","magic-adventure","pixel-car-crush","marine-salvage","runner","mega-mechanic","bloom","perfect-storm","towers","back-to-the-sf","cruise","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
