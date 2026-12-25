@@ -231,7 +231,7 @@ GAMES = [
         "local_del_ko": "앱 삭제 또는 기기의 앱 데이터 삭제로 제거", "local_del_en": "Removed by uninstalling the App or clearing its data on your device",
     },
     {   # ads + IAP. PLANNED: the game has no ads, billing, login or cloud save in code yet (prototype).
-        "dir": "space-adv", "ko": "딥스페이스 어드벤처", "en": "Deep Space Adventure", "icon": "mukmul-icon",
+        "dir": "deep-space-adventure", "ko": "딥스페이스 어드벤처", "en": "Deep Space Adventure", "icon": "mukmul-icon",
         "effective": (2026, 12, 20), "modified": (2026, 12, 20), "ads": ["rewarded"], "iap": True, "iap_ko": "광고 제거", "iap_en": "ad removal", "ump": True, "perms": ["net", "adid", "billing"],
         "login": {"fields": ["email", "uid"], "save": "auto", "save_ko": "", "save_en": ""},
         "del_ko": "설정의 계정 삭제", "del_en": "Settings, using the account deletion option",
@@ -243,9 +243,9 @@ GAMES = [
     },
 ]
 
-# 2026-12-24 추가: 개발 중인 게임. 광고·결제·로그인은 계획 기준(코드 확인 전)이며 스페이스 어드벤처 항목을 틀로 쓴다.
+# 2026-12-24 추가: 개발 중인 게임. 광고·결제·로그인은 계획 기준(코드 확인 전)이며 딥스페이스 어드벤처 항목을 틀로 쓴다.
 def _planned(d, ko, en, iap_ko="광고 제거", iap_en="ad removal"):
-    g = dict(next(x for x in GAMES if x["dir"] == "space-adv"))
+    g = dict(next(x for x in GAMES if x["dir"] == "deep-space-adventure"))
     g.update({"dir": d, "ko": ko, "en": en, "iap_ko": iap_ko, "iap_en": iap_en, "effective": (2026, 12, 24), "modified": (2026, 12, 24),
               "local_ko": ["게임 진행 기록(진행 단계, 재화, 보유 항목, 알림 설정, 광고 시청 횟수, 광고 제거 구매 여부 등)", "설정 값(소리 등)"],
               "local_en": ["Game progress (stage progress, currency, owned items, alert settings, ad view counts, whether you purchased ad removal, etc.)", "Settings (such as sound)"]})

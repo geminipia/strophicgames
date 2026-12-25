@@ -563,15 +563,15 @@
    ]
   ]
  },
- "runner": {
+ "riding-after-work": {
   "screens": [
    [
-    "runner-screen1",
+    "riding-after-work-screen1",
     540,
     1102
    ],
    [
-    "runner-screen2",
+    "riding-after-work-screen2",
     540,
     1169
    ]
@@ -595,37 +595,37 @@
   "main": null,
   "sprites": []
  },
- "spaceadv": {
+ "deep-space-adventure": {
   "screens": [
    [
-    "spaceadv-screen1",
+    "deep-space-adventure-screen1",
     480,
     670
    ],
    [
-    "spaceadv-screen2",
+    "deep-space-adventure-screen2",
     480,
     670
    ]
   ],
   "main": [
-   "spaceadv-s1",
+   "deep-space-adventure-s1",
    310,
    310
   ],
   "sprites": [
    [
-    "spaceadv-s2",
+    "deep-space-adventure-s2",
     310,
     310
    ],
    [
-    "spaceadv-s3",
+    "deep-space-adventure-s3",
     300,
     300
    ],
    [
-    "spaceadv-s4",
+    "deep-space-adventure-s4",
     310,
     310
    ]
@@ -739,10 +739,10 @@
   "main": null,
   "sprites": []
  },
- "towers": {
+ "wipers": {
   "screens": [
    [
-    "towers-screen1",
+    "wipers-screen1",
     1280,
     640
    ]

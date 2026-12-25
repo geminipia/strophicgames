@@ -20,7 +20,7 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/nyangdoku/privacy.html`, `/nyangdoku/delete-data.html` | 냥도쿠 (Nyangdoku) |
 | `/gears/privacy.html`, `/gears/delete-data.html` | 기어즈 (Gears) |
 | `/sim-defense/privacy.html`, `/sim-defense/delete-data.html` | 심플 디펜스 (SimDefense) |
-| `/space-adv/privacy.html`, `/space-adv/delete-data.html` | 딥스페이스 어드벤처 (Deep Space Adventure) |
+| `/deep-space-adventure/privacy.html`, `/deep-space-adventure/delete-data.html` | 딥스페이스 어드벤처 (Deep Space Adventure) |
 | `/neoul/privacy.html`, `/neoul/delete-data.html` | 너울 (Neoul) |
 | `/shooters/privacy.html`, `/shooters/delete-data.html` | 슈터스 (Shooters) |
 | `/magic-adventure/privacy.html`, `/magic-adventure/delete-data.html` | 매직 어드벤처 (Magic Adventure) |

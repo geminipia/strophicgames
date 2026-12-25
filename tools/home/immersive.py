@@ -7,15 +7,15 @@ from build import G, ORDER, CATS, ICON, EMAIL, T, STORE
 
 ACCENT = {"cat": "#f2a24a", "bakery": "#ff8f5a", "catapult": "#6cc36a", "drone-storm": "#f0b03c", "silver-route": "#f3a58a", "match": "#ffb347",
           "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff",
-          "hamdoku": "#ff8fb8", "gears": "#ffb23e", "simdefense": "#8fd36a", "spaceadv": "#6fa8ff",
-          "neoul": "#3fa9f5", "shooters": "#9fb4d8", "magic-adventure": "#b58cff", "pixel-car-crush": "#ffd23e", "marine-salvage": "#39c6c0", "runner": "#35d0c0", "mega-mechanic": "#ff7a45", "bloom": "#ff9db0",
-          "perfect-storm": "#ff6a3d", "towers": "#f2c230", "back-to-the-sf": "#e9dfc8", "cruise": "#4fb3e8"}
+          "hamdoku": "#ff8fb8", "gears": "#ffb23e", "simdefense": "#8fd36a", "deep-space-adventure": "#6fa8ff",
+          "neoul": "#3fa9f5", "shooters": "#9fb4d8", "magic-adventure": "#b58cff", "pixel-car-crush": "#ffd23e", "marine-salvage": "#39c6c0", "riding-after-work": "#35d0c0", "mega-mechanic": "#ff7a45", "bloom": "#ff9db0",
+          "perfect-storm": "#ff6a3d", "wipers": "#f2c230", "back-to-the-sf": "#e9dfc8", "cruise": "#4fb3e8"}
 P = "../"
 # 메인 페이지에는 아직 없고 시안에만 넣는 새 게임: (id, 한글, 영문, 장르, 태그, 소개, 한 줄 소개, 대표 색)
 EXTRA = []
 LAST = "fantasy-arena"   # 개발 중인 판타지 아레나는 항상 맨 뒤
 ASSETS = json.load(open(os.path.join(os.path.dirname(__file__), "scene_assets.json"), encoding="utf-8"))
-PIX = {"pixel-car-crush", "runner", "mega-mechanic", "magic-adventure", "marine-salvage", "gears", "simdefense", "spaceadv", "fireworks", "catapult", "silver-route", "fantasy-arena"}        # 도트 그림은 또렷하게 확대
+PIX = {"pixel-car-crush", "riding-after-work", "mega-mechanic", "magic-adventure", "marine-salvage", "gears", "simdefense", "deep-space-adventure", "fireworks", "catapult", "silver-route", "fantasy-arena"}        # 도트 그림은 또렷하게 확대
 DROP = {"bakery-main"}                            # 쓰지 않는 그림
 MAIN = {"bakery": "bakery-s2"}                                       # 대표 캐릭터를 따로 지정
 OPAQUE = {"fireworks-s3", "fireworks-s4", "fireworks-s5", "fireworks-s6"}   # 배경이 있는 그림은 판으로 보여 준다
