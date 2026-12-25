@@ -289,17 +289,22 @@
    [
     "storm-arrow-screen1",
     540,
-    1170
+    960
    ],
    [
     "storm-arrow-screen2",
     540,
-    1170
+    960
    ],
    [
     "storm-arrow-screen3",
     540,
-    1170
+    960
+   ],
+   [
+    "storm-arrow-screen4",
+    540,
+    960
    ]
   ],
   "main": null,
