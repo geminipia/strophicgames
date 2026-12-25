@@ -314,8 +314,13 @@
    ],
    [
     "drone-idle-screen2",
-    844,
-    390
+    1280,
+    720
+   ],
+   [
+    "drone-idle-screen3",
+    1280,
+    720
    ]
   ],
   "main": [

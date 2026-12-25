@@ -160,7 +160,7 @@ GAMES = [
         "local_del_ko": f"설정 {GT} 데이터 {GT} <b>데이터 초기화</b>로 현재 진행 상황을 지울 수 있고, 저장 슬롯을 포함한 전체 데이터는 앱 삭제나 기기의 앱 데이터 삭제로 제거 (클라우드 삭제와는 별개)", "local_del_en": f"The current game can be erased with Settings {GT} Data {GT} <b>데이터 초기화</b> (Reset data); all data including save slots is removed by uninstalling the App or clearing its data on your device (separate from cloud deletion)",
     },
     {   # ads + IAP. PLANNED: IAP and Google login are stubs in code; consent form not implemented. Korean-only UI.
-        "dir": "storm-arrow", "ko": "스톰 애로우", "en": "Storm Arrow", "icon": "storm-arrow-icon-s",
+        "dir": "storm-arrow", "ko": "스톰 매직 애로우", "en": "Storm Magic Arrow", "icon": "storm-arrow-icon-s",
         "effective": (2026, 11, 25), "ads": ["rewarded"], "iap": True, "iap_ko": "코어 묶음, 스타터 팩, 광고 제거", "iap_en": "core packs, a starter pack and ad removal",
         "ump": True, "perms": ["net", "adid", "billing", "vibrate"],
         "login": {"fields": ["email", "uid"], "save": "manual",

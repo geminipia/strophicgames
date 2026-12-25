@@ -12,7 +12,7 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/drone-storm-defense/privacy.html`, `/drone-storm-defense/delete-data.html` | 드론 스톰 디펜스 (Play Console 의 개인정보처리방침 URL / 데이터 삭제 URL) |
 | `/silver-route/privacy.html`, `/silver-route/delete-data.html` | 은빛 항로 (The Silver Route) |
 | `/mukmul-match/privacy.html`, `/mukmul-match/delete-data.html` | 먹물 사천성 (Mukmul Match) |
-| `/storm-arrow/privacy.html`, `/storm-arrow/delete-data.html` | 스톰 애로우 (Storm Arrow) |
+| `/storm-arrow/privacy.html`, `/storm-arrow/delete-data.html` | 스톰 매직 애로우 (Storm Magic Arrow) |
 | `/drone-idle/privacy.html`, `/drone-idle/delete-data.html` | 드론 키우기 (The Age of Drone Ops) |
 | `/mars-escape/privacy.html`, `/mars-escape/delete-data.html` | 화성 탈출기 (Mars Escape) |
 | `/fireworks-idle/privacy.html`, `/fireworks-idle/delete-data.html` | 폭죽 키우기 (Fireworks Idle) |
