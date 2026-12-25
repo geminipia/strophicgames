@@ -727,5 +727,49 @@
   ],
   "main": null,
   "sprites": []
+ },
+ "cruise": {
+  "screens": [
+   [
+    "cruise-screen1",
+    1280,
+    640
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "towers": {
+  "screens": [
+   [
+    "towers-screen1",
+    1280,
+    640
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "back-to-the-sf": {
+  "screens": [
+   [
+    "back-to-the-sf-screen1",
+    1280,
+    640
+   ]
+  ],
+  "main": null,
+  "sprites": []
+ },
+ "perfect-storm": {
+  "screens": [
+   [
+    "perfect-storm-screen1",
+    1280,
+    640
+   ]
+  ],
+  "main": null,
+  "sprites": []
  }
 }

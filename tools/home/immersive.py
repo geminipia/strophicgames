@@ -8,7 +8,8 @@ from build import G, ORDER, CATS, ICON, EMAIL, T, STORE
 ACCENT = {"cat": "#f2a24a", "bakery": "#ff8f5a", "catapult": "#6cc36a", "drone-storm": "#f0b03c", "silver-route": "#f3a58a", "match": "#ffb347",
           "storm-arrow": "#a56bff", "drone-idle": "#3fd0e0", "mars": "#ff5a36", "fireworks": "#ffd447", "fantasy-arena": "#4f8dff",
           "hamdoku": "#ff8fb8", "gears": "#ffb23e", "simdefense": "#8fd36a", "spaceadv": "#6fa8ff",
-          "neoul": "#3fa9f5", "shooters": "#9fb4d8", "magic-adventure": "#b58cff", "pixel-car-crush": "#ffd23e", "marine-salvage": "#39c6c0", "runner": "#35d0c0", "mega-mechanic": "#ff7a45", "bloom": "#ff9db0"}
+          "neoul": "#3fa9f5", "shooters": "#9fb4d8", "magic-adventure": "#b58cff", "pixel-car-crush": "#ffd23e", "marine-salvage": "#39c6c0", "runner": "#35d0c0", "mega-mechanic": "#ff7a45", "bloom": "#ff9db0",
+          "perfect-storm": "#ff6a3d", "towers": "#f2c230", "back-to-the-sf": "#e9dfc8", "cruise": "#4fb3e8"}
 P = "../"
 # 메인 페이지에는 아직 없고 시안에만 넣는 새 게임: (id, 한글, 영문, 장르, 태그, 소개, 한 줄 소개, 대표 색)
 EXTRA = []

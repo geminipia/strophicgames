@@ -20,7 +20,7 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/nyangdoku/privacy.html`, `/nyangdoku/delete-data.html` | 냥도쿠 (Nyangdoku) |
 | `/gears/privacy.html`, `/gears/delete-data.html` | 기어즈 (Gears) |
 | `/sim-defense/privacy.html`, `/sim-defense/delete-data.html` | 심플 디펜스 (SimDefense) |
-| `/space-adv/privacy.html`, `/space-adv/delete-data.html` | 스페이스 어드벤처 (Space ADV) |
+| `/space-adv/privacy.html`, `/space-adv/delete-data.html` | 딥스페이스 어드벤처 (Deep Space Adventure) |
 | `/neoul/privacy.html`, `/neoul/delete-data.html` | 너울 (Neoul) |
 | `/shooters/privacy.html`, `/shooters/delete-data.html` | 슈터스 (Shooters) |
 | `/magic-adventure/privacy.html`, `/magic-adventure/delete-data.html` | 매직 어드벤처 (Magic Adventure) |
@@ -29,6 +29,10 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/run-idle/privacy.html`, `/run-idle/delete-data.html` | 런 아이들 (Run Idle) |
 | `/mega-mechanic/privacy.html`, `/mega-mechanic/delete-data.html` | 메가 메카닉 (Mega Mechanic) |
 | `/bloom-and-wishes/privacy.html`, `/bloom-and-wishes/delete-data.html` | 블룸 앤 위시스 (Bloom & Wishes) |
+| `/perfect-storm/privacy.html`, `/perfect-storm/delete-data.html` | 퍼펙트 스톰 (Perfect Storm) |
+| `/towers/privacy.html`, `/towers/delete-data.html` | 타워스 (TOWERS) |
+| `/back-to-the-sf/privacy.html`, `/back-to-the-sf/delete-data.html` | 백 투 더 SF (Back to the SF) |
+| `/cruise/privacy.html`, `/cruise/delete-data.html` | 크루즈 (Cruise) |
 | `/payment.html` | 결제·환불 및 이용 제한 안내 (청약철회 기준, 약관 위반·부정 이용 제재). 모든 게임 카드와 방침에서 연결 |
 | `/privacy.html` | 예전 주소 유지용(먹물 탐정의 숨은그림찾기 (Mukmul the Black Cat: Hidden Objects) 방침과 같은 내용) |
 

@@ -74,7 +74,7 @@ G = [
   ("길을 따라 대열로 밀려오는 적을 터렛으로 쓸어내는 픽셀 타워 디펜스. 15종의 SF 터렛을 키우고 승급시켜 물량을 막아 내세요.",
    "A pixel tower defense where turrets sweep away columns of enemies marching down the road. Grow and promote 15 sci-fi turrets to hold back the swarm."),
   ("simdefense-card","50% 50%","터렛으로 물량을 막는 픽셀 디펜스","Pixel defense against the swarm","심플 디펜스 전투 화면","SimDefense battle screen")),
- ("spaceadv","space-adv","스페이스 어드벤처","Space ADV",None,"spaceadv-card","adventure",
+ ("spaceadv","space-adv","딥스페이스 어드벤처","Deep Space Adventure",None,"spaceadv-card","adventure",
   (["우주 탐사","힐링","SF"],["Space exploration","Relaxing","Sci-fi"]),
   ("지구 관제센터가 되어 탐사선을 태양계 너머로 보내는 우주 탐사 게임. 알림이 올 때 잠깐 접속해 스윙바이와 착륙을 지시하고, 토성 웜홀 너머의 다른 우주까지 나아가 보세요.",
    "Run mission control on Earth and send probes beyond the solar system. Check in when an alert arrives to direct swing-bys and landings, and push on through the Saturn wormhole to another universe."),
@@ -119,6 +119,26 @@ G = [
   ("씨앗 온실에서 꽃을 키우고 정령의 주문을 들어주며 정원을 넓혀 가는 수채화 정원 게임. 전시회를 열고 온실을 꾸며 별빛 유리궁까지 키워 보세요.",
    "A watercolor garden game where you grow flowers in a seed greenhouse and fulfil the spirits’ wishes. Hold exhibitions, decorate, and grow your greenhouse into a starlit glass palace."),
   ("bloom-card","50% 50%","정령과 함께 가꾸는 수채화 온실","A watercolor greenhouse tended with spirits","블룸 앤 위시스 게임 화면","Bloom &amp; Wishes gameplay")),
+ ("perfect-storm","perfect-storm","퍼펙트 스톰","Perfect Storm",None,"perfect-storm-card","adventure",
+  (["구조", "3D", "바다"],["Rescue", "3D", "Sea"]),
+  ("폭풍이 몰아치는 밤바다에서 해난구조대가 되어 임무를 수행하는 3D 게임. 헬기 구조와 침몰선 수색, 킹크랩 조업과 폭풍 속 낚시로 자금을 모아 구조대를 키워 보세요.",
+   "A 3D game where you run a sea rescue team on a stormy night sea. Fly helicopter rescues, search sinking ships, and fund your team with crab fishing and fishing in the storm."),
+  ("perfect-storm-card","50% 50%","폭풍 속 밤바다의 해난구조대","A sea rescue team in the night storm","퍼펙트 스톰 게임 화면","Perfect Storm gameplay")),
+ ("towers","towers","타워스","TOWERS",None,"towers-card","idle",
+  (["시뮬레이션", "3D", "힐링"],["Simulation", "3D", "Relaxing"]),
+  ("로프에 매달려 고층 빌딩 유리창을 닦는 1인 게임. 물을 묻히고 스퀴지로 당기고 모서리를 훔치며, 실제 지도로 만든 40개 도시의 빌딩을 아침부터 야간까지 닦아 보세요.",
+   "A solo game about cleaning skyscraper windows while hanging from a rope. Wet the glass, pull the squeegee and wipe the edges on towers in 40 cities built from real maps, from morning to night."),
+  ("towers-card","50% 50%","로프에 매달려 닦는 고층 유리창","Skyscraper windows, cleaned from a rope","타워스 게임 화면","TOWERS gameplay")),
+ ("back-to-the-sf","back-to-the-sf","백 투 더 SF","Back to the SF",None,"back-to-the-sf-card","defense",
+  (["슈팅", "1인칭", "SF"],["Shooter", "First person", "Sci-fi"]),
+  ("고리 두른 행성이 뜬 세계에 떨어진 청부업자가 되어 다섯 대륙을 누비는 1인칭 슈팅 게임. 총을 모으고 던전 끝의 심장을 거둬, 첨탑 꼭대기의 문으로 돌아가세요.",
+   "A first-person shooter where a hired gun is dropped into a world under a ringed planet. Cross five continents, collect guns, take the heart at the end of each dungeon and return through the gate atop the spire."),
+  ("back-to-the-sf-card","50% 50%","낯선 행성에 떨어진 1인칭 슈팅","A first-person shooter on a strange world","백 투 더 SF 게임 화면","Back to the SF gameplay")),
+ ("cruise","cruise","크루즈","Cruise",None,"cruise-card","adventure",
+  (["시뮬레이션", "3D", "여행"],["Simulation", "3D", "Travel"]),
+  ("부산을 출발해 제주, 후쿠오카, 오키나와를 도는 3D 크루즈 여행 시뮬레이터. 배 안을 자유롭게 돌아다니며 활동을 즐기고, 항해 중 폭풍도 겪어 보세요.",
+   "A 3D cruise travel simulator that sails from Busan to Jeju, Fukuoka and Okinawa. Wander the ship freely, enjoy the activities on board and ride out a storm at sea."),
+  ("cruise-card","50% 50%","부산에서 떠나는 3D 크루즈 여행","A 3D cruise setting sail from Busan","크루즈 게임 화면","Cruise gameplay")),
  ("fantasy-arena","fantasy-arena","판타지 아레나","Fantasy Arena","fantasy-arena-icon-s","fantasy-arena-card","adventure",
   (["수집형 RPG","자동 전투","해적 모험"],["Collection RPG","Auto battle","Pirate adventure"]),
   ("보물선을 찾아 떠난 해적 선장의 항해. 선박 텔레그래프 레버를 당겨 카드를 뽑고, 항해 중 만난 동료들을 전장에 세우는 자동 전투 수집형 RPG.",
@@ -137,10 +157,10 @@ STORE = {
     "storm-arrow": "https://play.google.com/store/apps/details?id=com.strophic.stormarrow",
 }
 # 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
-IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena", "gears", "sim-defense", "space-adv", "neoul", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "run-idle", "mega-mechanic", "bloom-and-wishes"}
+IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena", "gears", "sim-defense", "space-adv", "neoul", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "run-idle", "mega-mechanic", "bloom-and-wishes", "perfect-storm", "towers", "back-to-the-sf", "cruise"}
 # 사업자 정보 (하단 표시)
 BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}
-ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","gears","simdefense","spaceadv","neoul","shooters","magic-adventure","pixel-car-crush","marine-salvage","runner","mega-mechanic","bloom","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
+ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","gears","simdefense","spaceadv","neoul","shooters","magic-adventure","pixel-car-crush","marine-salvage","runner","mega-mechanic","bloom","perfect-storm","towers","back-to-the-sf","cruise","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
 # 출시된 게임(스토어 링크가 있는 게임)을 위로, 개발 중인 게임을 아래로. 같은 묶음 안에서는 기존 순서 유지
 ORDER.sort(key=lambda i: i not in STORE)
 G.sort(key=lambda g: g[0] not in STORE)

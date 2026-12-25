@@ -231,7 +231,7 @@ GAMES = [
         "local_del_ko": "앱 삭제 또는 기기의 앱 데이터 삭제로 제거", "local_del_en": "Removed by uninstalling the App or clearing its data on your device",
     },
     {   # ads + IAP. PLANNED: the game has no ads, billing, login or cloud save in code yet (prototype).
-        "dir": "space-adv", "ko": "스페이스 어드벤처", "en": "Space ADV", "icon": "mukmul-icon",
+        "dir": "space-adv", "ko": "딥스페이스 어드벤처", "en": "Deep Space Adventure", "icon": "mukmul-icon",
         "effective": (2026, 12, 20), "modified": (2026, 12, 20), "ads": ["rewarded"], "iap": True, "iap_ko": "광고 제거", "iap_en": "ad removal", "ump": True, "perms": ["net", "adid", "billing"],
         "login": {"fields": ["email", "uid"], "save": "auto", "save_ko": "", "save_en": ""},
         "del_ko": "설정의 계정 삭제", "del_en": "Settings, using the account deletion option",
@@ -261,4 +261,8 @@ GAMES += [_planned(*a) for a in [
     ("run-idle", "런 아이들", "Run Idle", "광고 제거, 유료 상품", "ad removal and paid items"),
     ("mega-mechanic", "메가 메카닉", "Mega Mechanic"),
     ("bloom-and-wishes", "블룸 앤 위시스", "Bloom &amp; Wishes"),
+    ("perfect-storm", "퍼펙트 스톰", "Perfect Storm"),
+    ("towers", "타워스", "TOWERS"),
+    ("back-to-the-sf", "백 투 더 SF", "Back to the SF"),
+    ("cruise", "크루즈", "Cruise"),
 ]]
