@@ -53,7 +53,7 @@ G = [
   (["탈출 어드벤처","SF 생존","1인칭"],["Escape adventure","Sci-fi survival","First person"]),
   ("모래폭풍 사고 뒤 화성 기지 '마르스 7'에 홀로 남은 정비 엔지니어가 되어 보세요. 산소와 전력이 줄어드는 기지를 수리하고, 상승선을 발사해 화성을 탈출하는 1인칭 생존 어드벤처.",
    "You are the maintenance engineer left alone at Mars base 'Mars 7' after a dust storm. Repair a base that is running out of oxygen and power, then launch the ascent vehicle in this first-person survival adventure."),
-  ("mars-feature","50% 50%","홀로 남은 화성 기지에서 살아남기","Survive alone on a Mars base","화성 탈출기 스토어 배너","Mars Escape store banner")),
+  ("mars-feature|mars-feature-en","50% 50%","홀로 남은 화성 기지에서 살아남기","Survive alone on a Mars base","화성 탈출기 스토어 배너","Mars Escape store banner")),
  ("fireworks","fireworks-idle","폭죽 키우기","Fireworks Idle","fireworks-icon-s","fireworks-feature","idle",
   (["방치형","불꽃놀이","픽셀"],["Idle","Fireworks","Pixel art"]),
   ("셸과 별, 터짐 패턴을 조합해 나만의 폭죽을 만들고 밤하늘에 쏘아 올리는 방치형 게임. 공연을 키우고 불꽃 대회에서 심사위원의 마음을 사로잡아 보세요.",
