@@ -64,26 +64,26 @@ G = [
   ("고양이들과 함께 푸는 숫자 스도쿠. 방을 하나씩 풀어 가며 냥냥 하우스를 꾸며 보세요.",
    "Number sudoku with a house full of cats. Clear rooms one by one and decorate the cat house."),
   ("scene/hamdoku-card","50% 50%","고양이와 함께 푸는 숫자 스도쿠","Sudoku with a house full of cats","냥도쿠 콘셉트 이미지","Nyangdoku concept image")),
- ("gears","gears","기어즈","Gears",None,"scene/gears-card","puzzle",
-  (["메카 대전","퍼즐","픽셀"],["Mecha duel","Puzzle","Pixel art"]),
-  ("바람과 거리, 지형을 읽고 변수를 조율해 마지막 한 발로 승부하는 픽셀 메카 대전 퍼즐.",
-   "A pixel mecha duel puzzle: read the wind, range and terrain, tune the variables and settle it with one last shot."),
-  ("scene/gears-card","50% 50%","한 발로 끝내는 메카 대전 퍼즐","A mecha duel decided by one shot","기어즈 콘셉트 이미지","Gears concept image")),
+ ("aica","aica-metal-war","아이카: 메탈 워","Aica: Metal War",None,"scene/aica-card","adventure",
+  (["턴제","액션 RPG","3D"],["Turn-based","Action RPG","3D"]),
+  ("기체에 올라 한 턴씩 수를 겨루는 3D 턴제 액션 롤플레잉 게임. 100개의 판을 돌파하며 새 기체와 스킬을 얻고, 보스 기체에 맞서 보세요.",
+   "A 3D turn-based action RPG fought from inside a mech, one turn at a time. Clear 100 stages, earn new machines and skills, and face the boss mechs."),
+  ("scene/aica-card","50% 50%","한 턴씩 겨루는 3D 메카 액션 RPG","A 3D turn-based mecha action RPG","아이카: 메탈 워 콘셉트 이미지","Aica: Metal War concept image")),
  ("simdefense","sim-defense","심플 디펜스","SimDefense",None,"simdefense-card","defense",
   (["타워 디펜스","픽셀","SF"],["Tower defense","Pixel art","Sci-fi"]),
   ("길을 따라 대열로 밀려오는 적을 터렛으로 쓸어내는 픽셀 타워 디펜스. 15종의 SF 터렛을 키우고 승급시켜 물량을 막아 내세요.",
    "A pixel tower defense where turrets sweep away columns of enemies marching down the road. Grow and promote 15 sci-fi turrets to hold back the swarm."),
-  ("simdefense-card","50% 50%","터렛으로 물량을 막는 픽셀 디펜스","Pixel defense against the swarm","심플 디펜스 전투 화면","SimDefense battle screen")),
+  ("simdefense-card|simdefense-card-en","50% 50%","터렛으로 물량을 막는 픽셀 디펜스","Pixel defense against the swarm","심플 디펜스 전투 화면","SimDefense battle screen")),
  ("deep-space-adventure","deep-space-adventure","딥스페이스 어드벤처","Deep Space Adventure",None,"deep-space-adventure-card","adventure",
   (["우주 탐사","힐링","SF"],["Space exploration","Relaxing","Sci-fi"]),
   ("지구 관제센터가 되어 탐사선을 태양계 너머로 보내는 우주 탐사 게임. 알림이 올 때 잠깐 접속해 스윙바이와 착륙을 지시하고, 토성 웜홀 너머의 다른 우주까지 나아가 보세요.",
    "Run mission control on Earth and send probes beyond the solar system. Check in when an alert arrives to direct swing-bys and landings, and push on through the Saturn wormhole to another universe."),
-  ("deep-space-adventure-card","50% 50%","관제센터에서 지휘하는 우주 탐사","Space exploration from mission control","딥스페이스 어드벤처의 행성들","Planets of Space ADV")),
- ("neoul","neoul","너울","Neoul",None,"neoul-card","adventure",
+  ("deep-space-adventure-card|deep-space-adventure-card-en","50% 50%","관제센터에서 지휘하는 우주 탐사","Space exploration from mission control","딥스페이스 어드벤처 스토어 배너","Deep Space Adventure store banner")),
+ ("neoul","neoul","너울","SWELL",None,"neoul-card","adventure",
   (["레이싱", "3D", "바다"],["Racing", "3D", "Sea"]),
   ("제트스키와 모터보트 선수를 키워 세계의 항구에서 열리는 대회에 나가는 3D 해양 레이싱 게임. 실제 지도로 만든 항구를 달려 배를 사고, 강화하고, 꾸며 보세요.",
    "A 3D sea racing game where you raise a jet ski and powerboat racer and enter races held in ports around the world. Ride through ports built from real maps, then buy, upgrade and decorate your boats."),
-  ("neoul-card","50% 50%","세계의 항구를 달리는 제트스키 레이싱","Jet ski racing across the world’s ports","너울 게임 화면","Neoul gameplay")),
+  ("neoul-card","50% 50%","세계의 항구를 달리는 제트스키 레이싱","Jet ski racing across the world’s ports","너울 게임 화면","SWELL gameplay")),
  ("shooters","shooters","슈터스","Shooters",None,"shooters-card","adventure",
   (["레이싱", "3D", "우주"],["Racing", "3D", "Space"]),
   ("달에서 명왕성까지, 천체 7곳의 트랙을 로버로 달리는 3D 우주 레이싱·탐사 게임. 나라별 로버를 골라 경주하고 낯선 천체를 탐사해 보세요.",
@@ -99,21 +99,21 @@ G = [
   ("미니 자동차로 넓은 맵을 범퍼카처럼 달리며 부딪혀 재화를 모으는 픽셀 아케이드 게임. 모은 재화로 더 강한 차를 사서 다음 지역에 도전하세요.",
    "A pixel arcade game where a mini car roams a wide map like a bumper car, earning money with every crash. Buy stronger cars and take on the next area."),
   ("pixel-car-crush-card","50% 50%","부딪힐수록 강해지는 픽셀 범퍼카","Pixel bumper cars that grow with every crash","픽셀 카 크러시 게임 화면","Pixel Car Crush gameplay")),
- ("marine-salvage","marine-salvage","마린 샐비지","Marine Salvage",None,"marine-salvage-card","adventure",
+ ("marine-salvage","marine-salvage","보물선 탐험","Marine Salvage",None,"marine-salvage-card","adventure",
   (["탐사", "3D", "심해"],["Exploration", "3D", "Deep sea"]),
   ("잠수정을 타고 심해로 내려가 가라앉은 배의 화물을 로봇팔로 건져 올리는 탐사 게임. 점으로 그린 바닷속에서 의뢰를 해결하고 잠수정을 정비해 더 깊이 내려가 보세요.",
    "An exploration game where you dive in a submersible and lift cargo from sunken ships with a robot arm. Take on jobs in a sea drawn with dots, then upgrade your sub to go deeper."),
-  ("marine-salvage-card","50% 50%","심해에서 화물을 건져 올리는 잠수정 탐사","Submersible salvage in the deep sea","마린 샐비지 게임 화면","Marine Salvage gameplay")),
+  ("marine-salvage-card","50% 50%","심해에서 화물을 건져 올리는 잠수정 탐사","Submersible salvage in the deep sea","보물선 탐험 스토어 배너","Marine Salvage store banner")),
  ("riding-after-work","riding-after-work","퇴근 후 라이딩","Riding After Work",None,"riding-after-work-card","idle",
-  (["라이딩", "복셀", "힐링"],["Riding", "Voxel", "Relaxing"]),
-  ("퇴근길 도심부터 새벽 해안까지, 복셀로 그린 밤거리를 혼자 달리는 바이크 라이딩 게임. 달릴수록 새 바이크와 지도가 열립니다.",
-   "Ride alone through voxel night streets, from the downtown commute to the coast at dawn. The more you ride, the more bikes and maps you unlock."),
-  ("riding-after-work-card","50% 50%","밤거리를 달리는 솔로 바이크 라이딩","Solo night rides on a voxel bike","퇴근 후 라이딩 게임 화면","Riding After Work gameplay")),
+  (["라이딩", "3D", "힐링"],["Riding", "3D", "Relaxing"]),
+  ("퇴근길 도심부터 새벽 해안까지, 비에 젖은 3D 밤거리를 혼자 달리는 바이크 라이딩 게임. 달릴수록 새 바이크와 지도가 열립니다.",
+   "Ride alone through rain-soaked 3D night streets, from the downtown commute to the coast at dawn. The more you ride, the more bikes and maps you unlock."),
+  ("riding-after-work-card|riding-after-work-card-en","50% 50%","밤거리를 달리는 솔로 바이크 라이딩","Solo bike rides through the night city","퇴근 후 라이딩 스토어 배너","Riding After Work store banner")),
  ("mega-mechanic","mega-mechanic","메가 메카닉","Mega Mechanic",None,"mega-mechanic-card","defense",
   (["액션", "메카닉", "복셀"],["Action", "Mecha", "Voxel"]),
   ("조종석에 앉아 거대 메카닉을 직접 몰고 싸우는 복셀 액션 게임. 레이저와 캐논을 골라 쏘고, 기체 상태를 살피며 몰려오는 적 기체를 격파하세요.",
    "A voxel action game where you pilot a giant mech from the cockpit. Fire lasers and cannons, watch your hull and heat, and take down the enemy machines coming at you."),
-  ("mega-mechanic-card","50% 50%","조종석에서 싸우는 복셀 메카닉 액션","Voxel mech combat from the cockpit","메가 메카닉 게임 화면","Mega Mechanic gameplay")),
+  ("mega-mechanic-card|mega-mechanic-card-en","50% 50%","조종석에서 싸우는 복셀 메카닉 액션","Voxel mech combat from the cockpit","메가 메카닉 게임 화면","Mega Mechanic gameplay")),
  ("bloom","bloom-and-wishes","블룸 앤 위시스","Bloom &amp; Wishes",None,"bloom-card","idle",
   (["육성", "힐링", "정원"],["Growth", "Relaxing", "Garden"]),
   ("씨앗 온실에서 꽃을 키우고 정령의 주문을 들어주며 정원을 넓혀 가는 수채화 정원 게임. 전시회를 열고 온실을 꾸며 별빛 유리궁까지 키워 보세요.",
@@ -138,12 +138,12 @@ G = [
   (["시뮬레이션", "3D", "여행"],["Simulation", "3D", "Travel"]),
   ("부산을 출발해 제주, 후쿠오카, 오키나와를 도는 3D 크루즈 여행 시뮬레이터. 배 안을 자유롭게 돌아다니며 활동을 즐기고, 항해 중 폭풍도 겪어 보세요.",
    "A 3D cruise travel simulator that sails from Busan to Jeju, Fukuoka and Okinawa. Wander the ship freely, enjoy the activities on board and ride out a storm at sea."),
-  ("cruise-card","50% 50%","부산에서 떠나는 3D 크루즈 여행","A 3D cruise setting sail from Busan","크루즈 게임 화면","Cruise gameplay")),
- ("fantasy-arena","fantasy-arena","판타지 아레나","Fantasy Arena","fantasy-arena-icon-s","fantasy-arena-card","adventure",
+  ("cruise-card|cruise-card-en","50% 50%","부산에서 떠나는 3D 크루즈 여행","A 3D cruise setting sail from Busan","크루즈 게임 화면","Cruise gameplay")),
+ ("lucky-pirate","lucky-pirate","럭키 파이레트","Lucky Pirate","lucky-pirate-icon-s","lucky-pirate-card","adventure",
   (["수집형 RPG","자동 전투","해적 모험"],["Collection RPG","Auto battle","Pirate adventure"]),
   ("보물선을 찾아 떠난 해적 선장의 항해. 선박 텔레그래프 레버를 당겨 카드를 뽑고, 항해 중 만난 동료들을 전장에 세우는 자동 전투 수집형 RPG.",
    "The voyage of a pirate captain in search of a treasure ship. Pull the ship's telegraph lever to draw cards and send the companions you meet into auto battles."),
-  ("fantasy-arena-card","50% 30%","레버를 당겨 동료를 부르는 해적 RPG","A pirate RPG where a lever calls your crew","권총을 든 해적 선장 일러스트","Illustration of a pirate captain holding a pistol")),
+  ("lucky-pirate-card","50% 50%","레버를 당겨 동료를 부르는 해적 RPG","A pirate RPG where a lever calls your crew","럭키 파이레트 스토어 배너","Lucky Pirate store banner")),
 ]
 # 출시된 게임의 Google Play 주소 (게임 id 기준). 출시할 때마다 여기에 추가한다
 STORE = {
@@ -157,13 +157,15 @@ STORE = {
     "storm-arrow": "https://play.google.com/store/apps/details?id=com.strophic.stormarrow",
 }
 # 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
-IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "fantasy-arena", "gears", "sim-defense", "deep-space-adventure", "neoul", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "riding-after-work", "mega-mechanic", "bloom-and-wishes", "perfect-storm", "wipers", "back-to-the-sf", "cruise"}
+IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "lucky-pirate", "aica-metal-war", "sim-defense", "deep-space-adventure", "neoul", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "riding-after-work", "mega-mechanic", "bloom-and-wishes", "perfect-storm", "wipers", "back-to-the-sf", "cruise"}
 # 사업자 정보 (하단 표시)
 BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}
-ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","gears","simdefense","deep-space-adventure","neoul","shooters","magic-adventure","pixel-car-crush","marine-salvage","riding-after-work","mega-mechanic","bloom","perfect-storm","wipers","back-to-the-sf","cruise","fantasy-arena"]  # 판타지 아레나는 개발 중이라 항상 맨 뒤
-# 출시된 게임(스토어 링크가 있는 게임)을 위로, 개발 중인 게임을 아래로. 같은 묶음 안에서는 기존 순서 유지
-ORDER.sort(key=lambda i: i not in STORE)
-G.sort(key=lambda g: g[0] not in STORE)
+ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","aica","simdefense","deep-space-adventure","neoul","shooters","magic-adventure","pixel-car-crush","marine-salvage","riding-after-work","mega-mechanic","bloom","perfect-storm","wipers","back-to-the-sf","cruise","lucky-pirate"]
+# 맨 위: 앞세울 게임(적은 순서대로) → 출시된 게임(스토어 링크) → 개발 중인 게임 → 맨 아래 고정. 같은 묶음 안에서는 기존 순서 유지
+TOP = ["perfect-storm", "wipers", "back-to-the-sf", "cruise"]
+BOTTOM = ["lucky-pirate", "bakery", "bloom"]
+ORDER.sort(key=lambda i: (0, TOP.index(i)) if i in TOP else (3, BOTTOM.index(i)) if i in BOTTOM else (1, 0) if i in STORE else (2, 0))
+G.sort(key=lambda g: ORDER.index(g[0]))
 EMAIL = "strophicgames@gmail.com"
 
 ICON = {

@@ -186,7 +186,7 @@ GAMES = [
         "local_del_ko": f"설정 {GT} 데이터 {GT} <b>데이터 초기화</b>, 또는 앱 삭제나 기기의 앱 데이터 삭제로 제거", "local_del_en": f"Removed with Settings {GT} Data {GT} <b>Reset data</b>, or by uninstalling the App or clearing its data on your device",
     },
     {   # ads + IAP. PLANNED: the game has no ads, billing, login or settings in code yet (design docs only).
-        "dir": "fantasy-arena", "ko": "판타지 아레나", "en": "Fantasy Arena", "icon": "mukmul-icon",
+        "dir": "lucky-pirate", "ko": "럭키 파이레트", "en": "Lucky Pirate", "icon": "mukmul-icon",
         "effective": (2026, 11, 25), "ads": ["rewarded"], "iap": True, "iap_ko": "광고 제거, 크리스탈 묶음", "iap_en": "ad removal and crystal packs",
         "ump": True, "perms": ["net", "adid", "billing"],
         "login": {"fields": ["email", "uid"], "save": "auto", "save_ko": "", "save_en": ""},
@@ -209,7 +209,7 @@ GAMES = [
         "local_del_ko": f"설정 {GT} <b>데이터 초기화</b>, 또는 앱 삭제나 기기의 앱 데이터 삭제로 제거", "local_del_en": f"Removed with Settings {GT} <b>Reset data</b>, or by uninstalling the App or clearing its data on your device",
     },
     {   # ads + IAP. PLANNED: the game has no ads, billing, login or cloud save in code yet (prototype).
-        "dir": "gears", "ko": "기어즈", "en": "Gears", "icon": "mukmul-icon",
+        "dir": "aica-metal-war", "ko": "아이카: 메탈 워", "en": "Aica: Metal War", "icon": "mukmul-icon",
         "effective": (2026, 12, 20), "modified": (2026, 12, 20), "ads": ["rewarded"], "iap": True, "iap_ko": "유료 아이템", "iap_en": "paid items", "ump": True, "perms": ["net", "adid", "billing"],
         "login": {"fields": ["email", "uid"], "save": "auto", "save_ko": "", "save_en": ""},
         "del_ko": "설정의 계정 삭제", "del_en": "Settings, using the account deletion option",
@@ -253,11 +253,11 @@ def _planned(d, ko, en, iap_ko="광고 제거", iap_en="ad removal"):
 
 
 GAMES += [_planned(*a) for a in [
-    ("neoul", "너울", "Neoul", "유료 상품", "paid items"),
+    ("neoul", "너울", "SWELL", "유료 상품", "paid items"),
     ("shooters", "슈터스", "Shooters", "유료 상품", "paid items"),
     ("magic-adventure", "매직 어드벤처", "Magic Adventure"),
     ("pixel-car-crush", "픽셀 카 크러시", "Pixel Car Crush"),
-    ("marine-salvage", "마린 샐비지", "Marine Salvage"),
+    ("marine-salvage", "보물선 탐험", "Marine Salvage"),
     ("riding-after-work", "퇴근 후 라이딩", "Riding After Work", "광고 제거, 유료 상품", "ad removal and paid items"),
     ("mega-mechanic", "메가 메카닉", "Mega Mechanic"),
     ("bloom-and-wishes", "블룸 앤 위시스", "Bloom &amp; Wishes"),

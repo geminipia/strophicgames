@@ -434,52 +434,52 @@
    ]
   ]
  },
- "fantasy-arena": {
+ "lucky-pirate": {
   "screens": [
    [
-    "fantasy-arena-screen1",
+    "lucky-pirate-screen1",
     960,
     440
    ]
   ],
   "main": [
-   "fantasy-arena-main",
+   "lucky-pirate-main",
    420,
    420
   ],
   "sprites": [
    [
-    "fantasy-arena-s1",
+    "lucky-pirate-s1",
     406,
     350
    ],
    [
-    "fantasy-arena-s2",
+    "lucky-pirate-s2",
     384,
     432
    ],
    [
-    "fantasy-arena-s3",
+    "lucky-pirate-s3",
     420,
     360
    ],
    [
-    "fantasy-arena-s4",
+    "lucky-pirate-s4",
     408,
     425
    ],
    [
-    "fantasy-arena-s5",
+    "lucky-pirate-s5",
     453,
     294
    ],
    [
-    "fantasy-arena-s6",
+    "lucky-pirate-s6",
     416,
     400
    ],
    [
-    "fantasy-arena-s7",
+    "lucky-pirate-s7",
     420,
     322
    ]
@@ -541,10 +541,10 @@
    ]
   ]
  },
- "gears": {
+ "aica": {
   "screens": [
    [
-    "gears-screen1",
+    "aica-screen1",
     540,
     1169
    ]
@@ -552,12 +552,12 @@
   "main": null,
   "sprites": [
    [
-    "gears-s1",
+    "aica-s1",
     282,
     390
    ],
    [
-    "gears-s2",
+    "aica-s2",
     300,
     420
    ]

@@ -17,16 +17,16 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/mars-escape/privacy.html`, `/mars-escape/delete-data.html` | 화성 탈출기 (Mars Escape) |
 | `/mars-escape/credits.html` | 화성 탈출기 사진·모형 출처 (게임 설정에서 연결, 직접 수정) |
 | `/fireworks-idle/privacy.html`, `/fireworks-idle/delete-data.html` | 폭죽 키우기 (Fireworks Idle) |
-| `/fantasy-arena/privacy.html`, `/fantasy-arena/delete-data.html` | 판타지 아레나 (Fantasy Arena) |
+| `/lucky-pirate/privacy.html`, `/lucky-pirate/delete-data.html` | 럭키 파이레트 (Lucky Pirate) |
 | `/nyangdoku/privacy.html`, `/nyangdoku/delete-data.html` | 냥도쿠 (Nyangdoku) |
-| `/gears/privacy.html`, `/gears/delete-data.html` | 기어즈 (Gears) |
+| `/aica-metal-war/privacy.html`, `/aica-metal-war/delete-data.html` | 아이카: 메탈 워 (Aica: Metal War) |
 | `/sim-defense/privacy.html`, `/sim-defense/delete-data.html` | 심플 디펜스 (SimDefense) |
 | `/deep-space-adventure/privacy.html`, `/deep-space-adventure/delete-data.html` | 딥스페이스 어드벤처 (Deep Space Adventure) |
-| `/neoul/privacy.html`, `/neoul/delete-data.html` | 너울 (Neoul) |
+| `/neoul/privacy.html`, `/neoul/delete-data.html` | 너울 (SWELL) |
 | `/shooters/privacy.html`, `/shooters/delete-data.html` | 슈터스 (Shooters) |
 | `/magic-adventure/privacy.html`, `/magic-adventure/delete-data.html` | 매직 어드벤처 (Magic Adventure) |
 | `/pixel-car-crush/privacy.html`, `/pixel-car-crush/delete-data.html` | 픽셀 카 크러시 (Pixel Car Crush) |
-| `/marine-salvage/privacy.html`, `/marine-salvage/delete-data.html` | 마린 샐비지 (Marine Salvage) |
+| `/marine-salvage/privacy.html`, `/marine-salvage/delete-data.html` | 보물선 탐험 (Marine Salvage) |
 | `/riding-after-work/privacy.html`, `/riding-after-work/delete-data.html` | 퇴근 후 라이딩 (Riding After Work) |
 | `/mega-mechanic/privacy.html`, `/mega-mechanic/delete-data.html` | 메가 메카닉 (Mega Mechanic) |
 | `/bloom-and-wishes/privacy.html`, `/bloom-and-wishes/delete-data.html` | 블룸 앤 위시스 (Bloom & Wishes) |
