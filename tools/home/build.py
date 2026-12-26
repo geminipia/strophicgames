@@ -93,7 +93,7 @@ G = [
   (["액션", "1인칭", "마법"],["Action", "First person", "Magic"]),
   ("황혼의 폐허를 지키는 마법사가 되어 화염구, 번개, 서리 마법으로 몰려오는 적을 막아 내는 1인칭 액션 게임. 로우폴리와 픽셀 화면이 어우러진 세계를 누벼 보세요.",
    "A first-person action game where you guard the ruins at dusk as a mage, stopping waves of enemies with fireballs, lightning and frost. Roam a world of low-poly shapes and pixel rendering."),
-  ("magic-adventure-card","50% 50%","황혼의 폐허를 지키는 1인칭 마법사","A first-person mage guarding the ruins at dusk","매직 어드벤처 게임 화면","Magic Adventure gameplay")),
+  ("magic-adventure-card","50% 50%","황혼의 폐허를 지키는 1인칭 마법사","A first-person mage guarding the ruins at dusk","매직 어드벤처 스토어 배너","Magic Adventure store banner")),
  ("pixel-car-crush","pixel-car-crush","픽셀 카 크러시","Pixel Car Crush",None,"pixel-car-crush-card","idle",
   (["아케이드", "픽셀", "자동차"],["Arcade", "Pixel art", "Cars"]),
   ("미니 자동차로 넓은 맵을 범퍼카처럼 달리며 부딪혀 재화를 모으는 픽셀 아케이드 게임. 모은 재화로 더 강한 차를 사서 다음 지역에 도전하세요.",
