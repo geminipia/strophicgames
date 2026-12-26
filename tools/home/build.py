@@ -68,7 +68,7 @@ G = [
   (["턴제","액션 RPG","3D"],["Turn-based","Action RPG","3D"]),
   ("기체에 올라 한 턴씩 수를 겨루는 3D 턴제 액션 롤플레잉 게임. 100개의 판을 돌파하며 새 기체와 스킬을 얻고, 보스 기체에 맞서 보세요.",
    "A 3D turn-based action RPG fought from inside a mech, one turn at a time. Clear 100 stages, earn new machines and skills, and face the boss mechs."),
-  ("scene/aica-card","50% 50%","한 턴씩 겨루는 3D 메카 액션 RPG","A 3D turn-based mecha action RPG","아이카: 메탈 워 콘셉트 이미지","Aica: Metal War concept image")),
+  ("scene/aica-card","50% 50%","한 턴씩 겨루는 3D 메카 액션 RPG","A 3D turn-based mecha action RPG","아이카: 메탈 워 스토어 배너","Aica: Metal War store banner")),
  ("simdefense","sim-defense","심플 디펜스","SimDefense",None,"simdefense-card","defense",
   (["타워 디펜스","픽셀","SF"],["Tower defense","Pixel art","Sci-fi"]),
   ("길을 따라 대열로 밀려오는 적을 터렛으로 쓸어내는 픽셀 타워 디펜스. 15종의 SF 터렛을 키우고 승급시켜 물량을 막아 내세요.",
