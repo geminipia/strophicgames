@@ -15,6 +15,7 @@ GitHub Pages 로 올리는 정적 사이트입니다. 빌드 과정이 없습니
 | `/storm-arrow/privacy.html`, `/storm-arrow/delete-data.html` | 스톰 매직 애로우 (Storm Magic Arrow) |
 | `/drone-idle/privacy.html`, `/drone-idle/delete-data.html` | 드론 키우기 (The Age of Drone Ops) |
 | `/mars-escape/privacy.html`, `/mars-escape/delete-data.html` | 화성 탈출기 (Mars Escape) |
+| `/mars-escape/credits.html` | 화성 탈출기 사진·모형 출처 (게임 설정에서 연결, 직접 수정) |
 | `/fireworks-idle/privacy.html`, `/fireworks-idle/delete-data.html` | 폭죽 키우기 (Fireworks Idle) |
 | `/fantasy-arena/privacy.html`, `/fantasy-arena/delete-data.html` | 판타지 아레나 (Fantasy Arena) |
 | `/nyangdoku/privacy.html`, `/nyangdoku/delete-data.html` | 냥도쿠 (Nyangdoku) |
