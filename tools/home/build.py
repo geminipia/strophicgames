@@ -98,7 +98,7 @@ G = [
   (["아케이드", "픽셀", "자동차"],["Arcade", "Pixel art", "Cars"]),
   ("미니 자동차로 넓은 맵을 범퍼카처럼 달리며 부딪혀 재화를 모으는 픽셀 아케이드 게임. 모은 재화로 더 강한 차를 사서 다음 지역에 도전하세요.",
    "A pixel arcade game where a mini car roams a wide map like a bumper car, earning money with every crash. Buy stronger cars and take on the next area."),
-  ("pixel-car-crush-card","50% 50%","부딪힐수록 강해지는 픽셀 범퍼카","Pixel bumper cars that grow with every crash","픽셀 카 크러시 게임 화면","Pixel Car Crush gameplay")),
+  ("pixel-car-crush-card","50% 50%","부딪힐수록 강해지는 픽셀 범퍼카","Pixel bumper cars that grow with every crash","픽셀 카 크러시 스토어 배너","Pixel Car Crush store banner")),
  ("marine-salvage","marine-salvage","보물선 탐험","Marine Salvage",None,"marine-salvage-card","adventure",
   (["탐사", "3D", "심해"],["Exploration", "3D", "Deep sea"]),
   ("잠수정을 타고 심해로 내려가 가라앉은 배의 화물을 로봇팔로 건져 올리는 탐사 게임. 점으로 그린 바닷속에서 의뢰를 해결하고 잠수정을 정비해 더 깊이 내려가 보세요.",
