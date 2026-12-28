@@ -631,10 +631,10 @@
    ]
   ]
  },
- "neoul": {
+ "swell-racing": {
   "screens": [
    [
-    "neoul-screen1",
+    "swell-racing-screen1",
     1280,
     640
    ]
@@ -728,10 +728,10 @@
   "main": null,
   "sprites": []
  },
- "cruise": {
+ "cruise-manager": {
   "screens": [
    [
-    "cruise-screen1",
+    "cruise-manager-screen1",
     1280,
     640
    ]

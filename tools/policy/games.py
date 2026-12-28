@@ -253,7 +253,7 @@ def _planned(d, ko, en, iap_ko="광고 제거", iap_en="ad removal"):
 
 
 GAMES += [_planned(*a) for a in [
-    ("neoul", "너울", "SWELL", "유료 상품", "paid items"),
+    ("swell-racing", "스웰 레이싱", "SWELL Racing", "유료 상품", "paid items"),
     ("shooters", "슈터스", "Shooters", "유료 상품", "paid items"),
     ("magic-adventure", "매직 어드벤처", "Magic Adventure"),
     ("pixel-car-crush", "픽셀 카 크러시", "Pixel Car Crush"),
@@ -264,5 +264,5 @@ GAMES += [_planned(*a) for a in [
     ("perfect-storm", "퍼펙트 스톰", "Perfect Storm"),
     ("wipers", "와이퍼스", "Wipers", "광고 제거, 유료 상품", "ad removal and paid items"),
     ("back-to-the-sf", "백 투 더 SF", "Back to the SF"),
-    ("cruise", "크루즈", "Cruise", "유료 상품", "paid items"),
+    ("cruise-manager", "크루즈 지배인", "Cruise Manager", "유료 상품", "paid items"),
 ]]

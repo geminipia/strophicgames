@@ -79,11 +79,11 @@ G = [
   ("지구 관제센터가 되어 탐사선을 태양계 너머로 보내는 우주 탐사 게임. 알림이 올 때 잠깐 접속해 스윙바이와 착륙을 지시하고, 토성 웜홀 너머의 다른 우주까지 나아가 보세요.",
    "Run mission control on Earth and send probes beyond the solar system. Check in when an alert arrives to direct swing-bys and landings, and push on through the Saturn wormhole to another universe."),
   ("deep-space-adventure-card|deep-space-adventure-card-en","50% 50%","관제센터에서 지휘하는 우주 탐사","Space exploration from mission control","딥스페이스 어드벤처 스토어 배너","Deep Space Adventure store banner")),
- ("neoul","neoul","너울","SWELL",None,"neoul-card","adventure",
+ ("swell-racing","swell-racing","스웰 레이싱","SWELL Racing",None,"swell-racing-card","adventure",
   (["레이싱", "3D", "바다"],["Racing", "3D", "Sea"]),
   ("제트스키와 모터보트 선수를 키워 세계의 항구에서 열리는 대회에 나가는 3D 해양 레이싱 게임. 실제 지도로 만든 항구를 달려 배를 사고, 강화하고, 꾸며 보세요.",
    "A 3D sea racing game where you raise a jet ski and powerboat racer and enter races held in ports around the world. Ride through ports built from real maps, then buy, upgrade and decorate your boats."),
-  ("neoul-card","50% 50%","세계의 항구를 달리는 제트스키 레이싱","Jet ski racing across the world’s ports","너울 게임 화면","SWELL gameplay")),
+  ("swell-racing-card","50% 50%","세계의 항구를 달리는 제트스키 레이싱","Jet ski racing across the world’s ports","스웰 레이싱 게임 화면","SWELL Racing gameplay")),
  ("shooters","shooters","슈터스","Shooters",None,"shooters-card","adventure",
   (["레이싱", "3D", "우주"],["Racing", "3D", "Space"]),
   ("달에서 명왕성까지, 천체 7곳의 트랙을 로버로 달리는 3D 우주 레이싱·탐사 게임. 나라별 로버를 골라 경주하고 낯선 천체를 탐사해 보세요.",
@@ -134,11 +134,11 @@ G = [
   ("고리 두른 행성이 뜬 세계에 떨어진 청부업자가 되어 다섯 대륙을 누비는 1인칭 슈팅 게임. 총을 모으고 던전 끝의 심장을 거둬, 첨탑 꼭대기의 문으로 돌아가세요.",
    "A first-person shooter where a hired gun is dropped into a world under a ringed planet. Cross five continents, collect guns, take the heart at the end of each dungeon and return through the gate atop the spire."),
   ("back-to-the-sf-card","50% 50%","낯선 행성에 떨어진 1인칭 슈팅","A first-person shooter on a strange world","백 투 더 SF 게임 화면","Back to the SF gameplay")),
- ("cruise","cruise","크루즈","Cruise",None,"cruise-card","adventure",
+ ("cruise-manager","cruise-manager","크루즈 지배인","Cruise Manager",None,"cruise-manager-card","adventure",
   (["시뮬레이션", "3D", "여행"],["Simulation", "3D", "Travel"]),
   ("부산을 출발해 제주, 후쿠오카, 오키나와를 도는 3D 크루즈 여행 시뮬레이터. 배 안을 자유롭게 돌아다니며 활동을 즐기고, 항해 중 폭풍도 겪어 보세요.",
    "A 3D cruise travel simulator that sails from Busan to Jeju, Fukuoka and Okinawa. Wander the ship freely, enjoy the activities on board and ride out a storm at sea."),
-  ("cruise-card|cruise-card-en","50% 50%","부산에서 떠나는 3D 크루즈 여행","A 3D cruise setting sail from Busan","크루즈 게임 화면","Cruise gameplay")),
+  ("cruise-manager-card|cruise-manager-card-en","50% 50%","부산에서 떠나는 3D 크루즈 여행","A 3D cruise setting sail from Busan","크루즈 지배인 스토어 배너","Cruise Manager store banner")),
  ("lucky-pirate","lucky-pirate","럭키 파이레트","Lucky Pirate","lucky-pirate-icon-s","lucky-pirate-card","adventure",
   (["수집형 RPG","자동 전투","해적 모험"],["Collection RPG","Auto battle","Pirate adventure"]),
   ("보물선을 찾아 떠난 해적 선장의 항해. 선박 텔레그래프 레버를 당겨 카드를 뽑고, 항해 중 만난 동료들을 전장에 세우는 자동 전투 수집형 RPG.",
@@ -157,13 +157,14 @@ STORE = {
     "storm-arrow": "https://play.google.com/store/apps/details?id=com.strophic.stormarrow",
 }
 # 인앱결제가 있는 게임(폴더 이름): 카드에 결제·환불 안내 링크를 붙인다
-IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "lucky-pirate", "aica-metal-war", "sim-defense", "deep-space-adventure", "neoul", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "riding-after-work", "mega-mechanic", "bloom-and-wishes", "perfect-storm", "wipers", "back-to-the-sf", "cruise"}
+IAP = {"catapult-idle", "drone-storm-defense", "silver-route", "mukmul-match", "storm-arrow", "drone-idle", "fireworks-idle", "lucky-pirate", "aica-metal-war", "sim-defense", "deep-space-adventure", "swell-racing", "shooters", "magic-adventure", "pixel-car-crush", "marine-salvage", "riding-after-work", "mega-mechanic", "bloom-and-wishes", "perfect-storm", "wipers", "back-to-the-sf", "cruise-manager"}
 # 사업자 정보 (하단 표시)
 BIZ = {"name": "G&amp;C Company", "owner": "최재현", "reg": "214-15-29560", "sales": "제2021-화성봉담-0002호"}
-ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","aica","simdefense","deep-space-adventure","neoul","shooters","magic-adventure","pixel-car-crush","marine-salvage","riding-after-work","mega-mechanic","bloom","perfect-storm","wipers","back-to-the-sf","cruise","lucky-pirate"]
-# 맨 위: 앞세울 게임(적은 순서대로) → 출시된 게임(스토어 링크) → 개발 중인 게임 → 맨 아래 고정. 같은 묶음 안에서는 기존 순서 유지
-TOP = ["perfect-storm", "wipers", "back-to-the-sf", "cruise"]
-BOTTOM = ["lucky-pirate", "bakery", "bloom"]
+ORDER = ["cat","bakery","catapult","drone-storm","silver-route","match","storm-arrow","drone-idle","mars","fireworks","hamdoku","aica","simdefense","deep-space-adventure","swell-racing","shooters","magic-adventure","pixel-car-crush","marine-salvage","riding-after-work","mega-mechanic","bloom","perfect-storm","wipers","back-to-the-sf","cruise-manager","lucky-pirate"]
+# 맨 위: 앞세울 게임(적은 순서대로) → 나머지 출시 게임 → 나머지 개발 중인 게임 → 맨 아래 고정. 같은 묶음 안에서는 기존 순서 유지
+TOP = ["perfect-storm", "wipers", "back-to-the-sf", "cruise-manager", "deep-space-adventure", "swell-racing", "shooters", "riding-after-work", "mega-mechanic",
+       "magic-adventure", "lucky-pirate", "marine-salvage", "simdefense", "aica", "hamdoku", "mars", "drone-idle", "storm-arrow", "silver-route"]
+BOTTOM = ["bakery", "bloom"]
 ORDER.sort(key=lambda i: (0, TOP.index(i)) if i in TOP else (3, BOTTOM.index(i)) if i in BOTTOM else (1, 0) if i in STORE else (2, 0))
 G.sort(key=lambda g: ORDER.index(g[0]))
 EMAIL = "strophicgames@gmail.com"
